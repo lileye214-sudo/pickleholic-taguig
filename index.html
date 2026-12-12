@@ -295,7 +295,7 @@
       margin-bottom: 16px;
     }
 
-    /* Enlarged hero rally strip while keeping crisp edges and loop flash suppression */
+    /* Enlarged hero rally strip with solid #121215 backing on both strip and img to prevent GIF loop black flashes */
     .hero-rally-strip {
       display: inline-flex;
       align-items: center;
@@ -310,35 +310,20 @@
       box-shadow: none;
       overflow: hidden;
       position: relative;
-      isolation: isolate;
-      transform: translateZ(0);
-      backface-visibility: hidden;
-    }
-
-    .hero-rally-strip::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: #121215;
-      z-index: 0;
-      pointer-events: none;
     }
 
     .hero-rally-strip img {
       position: relative;
-      z-index: 1;
       height: 100%;
       max-width: 100%;
       width: auto;
       object-fit: contain;
-      background-color: transparent;
+      background-color: #121215;
       display: block;
       image-rendering: auto;
       opacity: 1;
       transition: none;
       animation: none;
-      transform: translateZ(0);
-      backface-visibility: hidden;
     }
 
     .eyebrow {
