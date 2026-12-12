@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play</title>
   <meta name="description" content="Three standard indoor pickleball courts, Open Play sessions, and court rentals at Shell Cayetano Boulevard, Taguig City." />
+  <meta property="og:title" content="Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play" />
+  <meta property="og:description" content="Three standard indoor pickleball courts at Shell Cayetano Boulevard, Taguig City. Non-Peak &#8369;700/hr, Peak (6PM-11PM) &#8369;900/hr, Open Play &amp; Graveyard OP via Reclub." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pickleholic-taguig.pages.dev/" />
+  <meta property="og:image" content="https://pickleholic-taguig.pages.dev/court.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='6' y='5' width='11' height='14' rx='5' transform='rotate(-28 6 5)' fill='%23ef4444' stroke='%23ffffff' stroke-width='1.4'/%3E%3Crect x='15' y='1' width='11' height='14' rx='5' transform='rotate(28 15 1)' fill='%23334155' stroke='%23ffffff' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='23' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-page: #f8fafc;
@@ -1081,6 +1087,143 @@
     }
 
 
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preset-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid #323238;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.active {
+      background: var(--brand-red);
+      color: #ffffff;
+      border-color: var(--brand-red);
+    }
+
+    .thumb-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-nav {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lightbox-nav-btn {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-nav-btn:hover {
+      background: #334155;
+    }
+
+    .schedule-table-wrap {
+      overflow-x: auto;
+      margin-top: 22px;
+      border: 1px solid #27272c;
+      border-radius: var(--radius-md);
+      background: #141417;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #222227;
+      color: var(--text-secondary);
+    }
+
+    .schedule-table th {
+      background: #18181c;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .schedule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mobile-quick-bar {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding-bottom: 64px;
+      }
+
+      .mobile-quick-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px 10px;
+        background: rgba(10, 10, 11, 0.96);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid #27272c;
+      }
+
+      .mobile-quick-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 6px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        background: #1c1c20;
+        color: #f4f4f6;
+        border: 1px solid #323238;
+        text-align: center;
+      }
+
+      .mobile-quick-bar a.quick-primary {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: #ffffff;
+      }
+    }
+
     /* Black & Gray Dark Theme Override */
     :root {
       --bg-page: #0a0a0b;
@@ -1399,15 +1542,24 @@
           </div>
 
           <div class="court-thumbs" aria-label="Court photos">
-            <button type="button" class="thumb-btn active" data-src="court.jpg" data-caption="Main Indoor Court (court.jpg)">
-              <img src="court.jpg" alt="Main indoor court thumbnail" />
-            </button>
-            <button type="button" class="thumb-btn" data-src="court2.jpg" data-caption="Second Court View (court2.jpg)">
-              <img src="court2.jpg" alt="Second court view thumbnail" />
-            </button>
-            <button type="button" class="thumb-btn" data-src="side court.jpg" data-caption="Side Court View (side court.jpg)">
-              <img src="side court.jpg" alt="Side court view thumbnail" />
-            </button>
+            <div>
+              <button type="button" class="thumb-btn active" data-src="court.jpg" data-caption="Main Indoor Court (court.jpg)">
+                <img src="court.jpg" alt="Main indoor court thumbnail" />
+              </button>
+              <span class="thumb-label">Main Court</span>
+            </div>
+            <div>
+              <button type="button" class="thumb-btn" data-src="court2.jpg" data-caption="Second Court View (court2.jpg)">
+                <img src="court2.jpg" alt="Second court view thumbnail" />
+              </button>
+              <span class="thumb-label">Court View 2</span>
+            </div>
+            <div>
+              <button type="button" class="thumb-btn" data-src="side court.jpg" data-caption="Side Court View (side court.jpg)">
+                <img src="side court.jpg" alt="Side court view thumbnail" />
+              </button>
+              <span class="thumb-label">Side Court</span>
+            </div>
           </div>
 
           <div class="arena-specs">
@@ -1570,6 +1722,40 @@
           </div>
         </div>
 
+        <div class="schedule-table-wrap" aria-label="Session Schedule &amp; Booking Channels">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Session / Rental</th>
+                <th>Rate / Policy</th>
+                <th>Where Posted &amp; Booked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Non-Peak Court Rental</strong></td>
+                <td>&#8369;700/hr &bull; Max 8 (1 court) / Max 16 (2 courts) / No max (3 courts)</td>
+                <td>FB Page (<code>Pickleholic Taguig</code>) or Quick Booking Builder</td>
+              </tr>
+              <tr>
+                <td><strong>Peak Court Rental (6:00 PM – 11:00 PM)</strong></td>
+                <td>&#8369;900/hr &bull; &#8369;50/head exceeding pax on 1–2 courts</td>
+                <td>FB Page (<code>Pickleholic Taguig</code>) or Quick Booking Builder</td>
+              </tr>
+              <tr>
+                <td><strong>Open Play (With Levelling)</strong></td>
+                <td>Per Reclub event &bull; Top 3 = 1 Free OP promo</td>
+                <td>Reclub (<code>reclub.co/clubs/@pickleholic-taguig</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Graveyard Open Play</strong></td>
+                <td>Late-night indoor sessions &bull; Check active event slot</td>
+                <td>Reclub &amp; FB (<code>Pickleholic Taguig</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="promo-callout">
           <div>
             <span class="promo-callout-badge">Community Promo</span>
@@ -1650,6 +1836,41 @@
             <summary>Where can I join Open Play sessions?</summary>
             <div class="faq-answer">
               Join <strong>PICKLEHOLIC TAGUIG</strong> on Reclub (<code>reclub.co/clubs/@pickleholic-taguig</code>) or check updates on Facebook (<code>Pickleholic Taguig</code>).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What should I bring (paddles, balls, and shoes)?</summary>
+            <div class="faq-answer">
+              Bring comfortable athletic wear and proper indoor/court shoes. For paddle availability, balls, or gear requests during your slot, include a note in the booking message or confirm with <strong>Pickleholic Taguig</strong> on Facebook/Reclub.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are beginners welcome, and how do Open Play &amp; rotation work?</summary>
+            <div class="faq-answer">
+              Yes—sessions on <strong>PICKLEHOLIC TAGUIG</strong> include Open Play with levelling as well as private court rentals for groups. Check each Reclub event listing for levelling notes and rotation flow.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What are the court etiquette, house rules, and payment reminders?</summary>
+            <div class="faq-answer">
+              Keep indoor courts clean and safe: avoid leaving trash or spills on the playing surface, wait for rallies on adjacent courts to pause before crossing, and coordinate payment/reservation confirmation directly with <strong>Pickleholic Taguig</strong> via Messenger or Reclub.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I get to Shell Cayetano Boulevard, Taguig City?</summary>
+            <div class="faq-answer">
+              Located along <strong>Shell Cayetano Boulevard, Taguig City</strong>. Tap the <strong>Google Maps</strong> button in the Location &amp; Contact section for turn-by-turn directions from your current location.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does the Top 3 Players = 1 Free Open Play promo work?</summary>
+            <div class="faq-answer">
+              Top 3 players per qualifying Open Play session earn <strong>1 Free Open Play</strong>. Check <strong>PICKLEHOLIC TAGUIG</strong> on Reclub and <strong>Pickleholic Taguig</strong> on Facebook for session dates and claiming details.
             </div>
           </details>
         </div>
@@ -1737,12 +1958,34 @@
                     <option value="5 hrs">5 hrs</option>
                     <option value="Open Play Session">Open Play Session</option>
                   </select>
+                  <div class="preset-row" aria-label="Quick hour and time presets">
+                    <button type="button" class="preset-chip" data-preset-hrs="1 hr">1 hr</button>
+                    <button type="button" class="preset-chip" data-preset-hrs="2 hrs">2 hrs</button>
+                    <button type="button" class="preset-chip" data-preset-hrs="3 hrs">3 hrs</button>
+                    <button type="button" class="preset-chip" data-preset-start="18:00" data-preset-hrs="2 hrs">6:00 PM (2h)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="courtCount">Courts Needed</label>
+                  <select class="form-control" id="courtCount">
+                    <option value="1 Court (Max 8 pax)" selected>1 Court (Max 8 pax)</option>
+                    <option value="2 Courts (Max 16 pax)">2 Courts (Max 16 pax)</option>
+                    <option value="3 Courts (No max pax)">3 Courts (No max pax)</option>
+                    <option value="Open Play / N/A">Open Play / N/A</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="playerCount">Number of Players (Pax)</label>
+                  <input class="form-control" type="number" id="playerCount" min="1" max="60" placeholder="e.g. 8" />
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="playerNotes">Courts &amp; Number of Players</label>
-                <input class="form-control" type="text" id="playerNotes" placeholder="e.g. 1 court, 8 players" />
+                <label for="playerNotes">Gear / Custom Request / Payment Note</label>
+                <input class="form-control" type="text" id="playerNotes" placeholder="e.g. Paddle inquiry, beginner group, ready for payment confirmation" />
               </div>
 
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1782,9 +2025,19 @@
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-bar">
         <span id="lightboxCaption"></span>
-        <button type="button" class="lightbox-close" id="closeLightboxBtn">Close (Esc)</button>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-nav-btn" id="prevPhotoBtn">Prev</button>
+          <button type="button" class="lightbox-nav-btn" id="nextPhotoBtn">Next</button>
+          <button type="button" class="lightbox-close" id="closeLightboxBtn">Close (Esc)</button>
+        </div>
       </div>
     </div>
+  </div>
+
+  <div class="mobile-quick-bar" aria-label="Quick Actions">
+    <a href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Reclub</a>
+    <a href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">FB Page</a>
+    <a class="quick-primary" href="#location">Book Now</a>
   </div>
 
   <script>
@@ -1854,12 +2107,32 @@
       return endH12 + ":" + endM + " " + period;
     }
 
+    function getPaxReminder(courtVal, paxNum) {
+      if (!paxNum || Number.isNaN(paxNum) || paxNum <= 0) return "";
+      if (courtVal.indexOf("1 Court") === 0) {
+        return paxNum > 8
+          ? " (Exceeds 8 pax limit by " + (paxNum - 8) + " -> +P" + ((paxNum - 8) * 50) + " at P50/head)"
+          : " (Within 8 pax limit)";
+      }
+      if (courtVal.indexOf("2 Courts") === 0) {
+        return paxNum > 16
+          ? " (Exceeds 16 pax limit by " + (paxNum - 16) + " -> +P" + ((paxNum - 16) * 50) + " at P50/head)"
+          : " (Within 16 pax limit)";
+      }
+      if (courtVal.indexOf("3 Courts") === 0) {
+        return " (No max player limit)";
+      }
+      return "";
+    }
+
     function buildInquiryMessage() {
       const name = document.getElementById("playerName").value.trim() || "Player";
       const type = document.getElementById("bookingType").value;
       const date = document.getElementById("playDate").value || "Flexible date";
       const rawStart = document.getElementById("playStartTime").value;
       const duration = document.getElementById("playDuration").value;
+      const courtVal = document.getElementById("courtCount").value;
+      const paxRaw = parseInt(document.getElementById("playerCount").value, 10);
       const notes = document.getElementById("playerNotes").value.trim() || "None";
 
       const start12 = formatTime12h(rawStart);
@@ -1876,15 +2149,32 @@
         time = duration;
       }
 
+      const paxDisplay = !Number.isNaN(paxRaw) && paxRaw > 0
+        ? paxRaw + " pax" + getPaxReminder(courtVal, paxRaw)
+        : "Not specified";
+
       return [
         "Hi Pickleholic Taguig! Booking inquiry:",
         "- Name / Group: " + name,
         "- Type: " + type,
         "- Date: " + date,
         "- Time / Hours: " + time,
-        "- Courts / Players: " + notes
+        "- Courts: " + courtVal,
+        "- Players: " + paxDisplay,
+        "- Notes / Gear / Payment: " + notes
       ].join("\n");
     }
+
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const hrs = chip.getAttribute("data-preset-hrs");
+        const startVal = chip.getAttribute("data-preset-start");
+        const durEl = document.getElementById("playDuration");
+        const startEl = document.getElementById("playStartTime");
+        if (hrs && durEl) durEl.value = hrs;
+        if (startVal && startEl) startEl.value = startVal;
+      });
+    });
 
     async function copyInquiryToClipboard() {
       const msg = buildInquiryMessage();
@@ -1923,20 +2213,50 @@
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
     const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
 
+    const thumbArray = Array.from(thumbButtons);
+    let activePhotoIdx = 0;
     let currentCaption = "Main Indoor Court (court.jpg)";
 
-    thumbButtons.forEach((btn) => {
+    function selectPhotoByIndex(idx) {
+      if (!thumbArray.length) return;
+      activePhotoIdx = (idx + thumbArray.length) % thumbArray.length;
+      const btn = thumbArray[activePhotoIdx];
+      const nextSrc = btn.getAttribute("data-src");
+      currentCaption = btn.getAttribute("data-caption") || nextSrc;
+      if (mainCourtImg && nextSrc) {
+        mainCourtImg.src = nextSrc;
+        mainCourtImg.alt = currentCaption;
+      }
+      thumbArray.forEach((b, i) => b.classList.toggle("active", i === activePhotoIdx));
+      if (photoLightbox && photoLightbox.classList.contains("open") && lightboxImg) {
+        lightboxImg.src = nextSrc;
+        lightboxImg.alt = currentCaption;
+        if (lightboxCaption) lightboxCaption.textContent = currentCaption;
+      }
+    }
+
+    thumbArray.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
-        const nextSrc = btn.getAttribute("data-src");
-        currentCaption = btn.getAttribute("data-caption") || nextSrc;
-        if (mainCourtImg && nextSrc) {
-          mainCourtImg.src = nextSrc;
-          mainCourtImg.alt = currentCaption;
-        }
-        thumbButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        selectPhotoByIndex(idx);
       });
     });
+
+    if (prevPhotoBtn) {
+      prevPhotoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectPhotoByIndex(activePhotoIdx - 1);
+      });
+    }
+
+    if (nextPhotoBtn) {
+      nextPhotoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectPhotoByIndex(activePhotoIdx + 1);
+      });
+    }
 
     function openLightbox() {
       if (!photoLightbox || !lightboxImg || !mainCourtImg) return;
