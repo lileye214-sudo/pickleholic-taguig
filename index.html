@@ -2007,7 +2007,7 @@
                 </svg>
                 <span>Google Maps</span>
               </a>
-              <a class="social-pill mail-pill" href="mailto:pickleholic.taguig@gmail.com">
+              <a class="social-pill mail-pill" id="emailUsPill" href="https://mail.google.com/mail/?view=cm&fs=1&to=pickleholic.taguig@gmail.com" target="_blank" rel="noopener noreferrer" title="Open Gmail compose or copy email">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#fca5a5" d="M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zm8 6.2L4.8 7.8v8.4h14.4V7.8L12 12.2zm0-1.7 7.1-3H4.9l7.1 3z"/>
                 </svg>
@@ -2464,6 +2464,19 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
+
+    const emailUsPill = document.getElementById("emailUsPill");
+    if (emailUsPill) {
+      emailUsPill.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("pickleholic.taguig@gmail.com").catch(() => {});
+        }
+        if (copyFeedback) {
+          copyFeedback.textContent = "Opening Gmail compose for pickleholic.taguig@gmail.com (email address also copied).";
+          copyFeedback.classList.add("show");
+        }
+      });
+    }
 
     ["playDate", "playStartTime"].forEach((id) => {
       const el = document.getElementById(id);
