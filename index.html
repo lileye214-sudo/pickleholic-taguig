@@ -2356,9 +2356,8 @@
     const startTimeInput = document.getElementById("playStartTime");
     const durationSelectInput = document.getElementById("playDuration");
     let manualPeakOverride = false;
-        explicitRateChoice = null;
-    const bookingTypeSelect = document.getElementById("bookingType");
     let explicitRateChoice = null; // "peak" | "nonpeak" | null
+    const bookingTypeSelect = document.getElementById("bookingType");
     if (bookingTypeSelect) {
       bookingTypeSelect.addEventListener("change", () => {
         if (bookingTypeSelect.value === "Court Rental - Peak 6PM-11PM (P900/hr)") {
@@ -2367,11 +2366,9 @@
         } else if (bookingTypeSelect.value === "Court Rental - Non-Peak (P700/hr)") {
           explicitRateChoice = "nonpeak";
           manualPeakOverride = false;
-        explicitRateChoice = null;
         } else {
           explicitRateChoice = null;
           manualPeakOverride = false;
-        explicitRateChoice = null;
         }
         refreshLivePreview();
       });
@@ -2390,8 +2387,18 @@
         typeSelect.value = "Court Rental - Non-Peak (P700/hr)";
       }
     }
-    if (startTimeInput) startTimeInput.addEventListener("change", syncPeakDropdownOnTimeChange);
-    if (durationSelectInput) durationSelectInput.addEventListener("change", syncPeakDropdownOnTimeChange);
+    if (startTimeInput) {
+      startTimeInput.addEventListener("change", () => {
+        syncPeakDropdownOnTimeChange();
+        refreshLivePreview();
+      });
+    }
+    if (durationSelectInput) {
+      durationSelectInput.addEventListener("change", () => {
+        syncPeakDropdownOnTimeChange();
+        refreshLivePreview();
+      });
+    }
 
     document.querySelectorAll(".preset-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
