@@ -2564,16 +2564,7 @@
       });
     }
 
-    ["playDate", "playStartTime"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && typeof el.showPicker === "function") {
-        el.addEventListener("click", () => {
-          try {
-            el.showPicker();
-          } catch (_) {}
-        });
-      }
-    });
+
 
   </script>
 </body>
