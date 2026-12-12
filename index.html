@@ -825,7 +825,7 @@
     .social-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.85rem;
@@ -833,11 +833,45 @@
       background: var(--bg-subtle);
       color: var(--text-primary);
       border: 1px solid var(--border-light);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, color 0.14s ease;
+    }
+
+    .social-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .social-pill:hover {
+      transform: translateY(-1px);
       border-color: var(--brand-red);
       color: var(--brand-red);
+    }
+
+    .social-pill.fb-pill {
+      background: rgba(24, 119, 242, 0.14);
+      border-color: rgba(24, 119, 242, 0.45);
+      color: #93c5fd;
+    }
+
+    .social-pill.fb-pill:hover {
+      background: #1877f2;
+      border-color: #1877f2;
+      color: #ffffff;
+    }
+
+    .social-pill.tt-pill {
+      background: #141418;
+      border-color: rgba(37, 244, 238, 0.35);
+      color: #f4f4f6;
+      box-shadow: 2px 0 0 rgba(254, 44, 85, 0.45), -2px 0 0 rgba(37, 244, 238, 0.45);
+    }
+
+    .social-pill.tt-pill:hover {
+      background: #1b1b21;
+      border-color: #fe2c55;
+      color: #ffffff;
+      box-shadow: 2.5px 0 0 #fe2c55, -2.5px 0 0 #25f4ee;
     }
 
     .form-group {
@@ -1415,13 +1449,13 @@
       border-bottom-color: #222227;
     }
 
-    .social-pill {
+    .social-pill:not(.fb-pill):not(.tt-pill) {
       background: #1c1c20;
       color: #e4e4e7;
       border-color: #323238;
     }
 
-    .social-pill:hover {
+    .social-pill:not(.fb-pill):not(.tt-pill):hover {
       background: #27272c;
       color: #ffffff;
       border-color: #52525b;
@@ -1909,8 +1943,21 @@
             </div>
 
             <div class="social-pills">
-              <a class="social-pill" href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">FB: Pickleholic Taguig</a>
-              <a class="social-pill" href="https://www.tiktok.com/@pickleholic_taguig" target="_blank" rel="noopener noreferrer">TikTok: @pickleholic_taguig</a>
+              <a class="social-pill fb-pill" href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#1877f2"/>
+                  <path fill="#ffffff" d="M13.5 19.5v-6.7h2.2l.3-2.6h-2.5V8.5c0-.8.2-1.3 1.3-1.3h1.4V4.9c-.2 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2H8.5v2.6h2.2v6.7h2.8z"/>
+                </svg>
+                <span>FB: Pickleholic Taguig</span>
+              </a>
+              <a class="social-pill tt-pill" href="https://www.tiktok.com/@pickleholic_taguig" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#25f4ee" d="M16.6 3.5c.6 1.4 1.7 2.4 3.1 2.7v2.7c-1.2 0-2.3-.4-3.2-1v6.2a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.8a2.8 2.8 0 1 0 1.9 2.7V3.5h2.8z"/>
+                  <path fill="#fe2c55" d="M17.3 3.5c.6 1.4 1.7 2.4 3.1 2.7v1.4c-1.3-.2-2.4-.8-3.1-1.7v7.5a5.5 5.5 0 0 1-5.5 5.5 5.5 5.5 0 0 1-4.8-2.8 5.5 5.5 0 0 0 7.6-2.7V3.5h2.7z"/>
+                  <path fill="#ffffff" d="M16.6 3.5h.7v10.7a5.5 5.5 0 0 1-5.5 5.5c-.8 0-1.6-.2-2.3-.5a5.5 5.5 0 0 0 4.4-5.4V5.6c.8.6 1.8 1 2.9 1.1V3.5z"/>
+                </svg>
+                <span>TikTok: @pickleholic_taguig</span>
+              </a>
               <a class="social-pill" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">Google Maps</a>
             </div>
           </div>
