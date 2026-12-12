@@ -1716,14 +1716,27 @@
                 </div>
               </div>
 
+              <div class="form-group">
+                <label for="playDate">Preferred Date</label>
+                <input class="form-control" type="date" id="playDate" />
+              </div>
+
               <div class="form-row-2">
                 <div class="form-group">
-                  <label for="playDate">Preferred Date</label>
-                  <input class="form-control" type="date" id="playDate" />
+                  <label for="playStartTime">Start Time</label>
+                  <input class="form-control" type="time" id="playStartTime" />
                 </div>
                 <div class="form-group">
-                  <label for="playTime">Time / Hours</label>
-                  <input class="form-control" type="text" id="playTime" placeholder="e.g. 7:00 PM - 9:00 PM (2 hrs)" />
+                  <label for="playDuration">Hours</label>
+                  <select class="form-control" id="playDuration">
+                    <option value="">Select hours...</option>
+                    <option value="1 hr">1 hr</option>
+                    <option value="2 hrs" selected>2 hrs</option>
+                    <option value="3 hrs">3 hrs</option>
+                    <option value="4 hrs">4 hrs</option>
+                    <option value="5 hrs">5 hrs</option>
+                    <option value="Open Play Session">Open Play Session</option>
+                  </select>
                 </div>
               </div>
 
@@ -1813,12 +1826,55 @@
     const copyOnlyBtn = document.getElementById("copyOnlyBtn");
     const copyFeedback = document.getElementById("copyFeedback");
 
+    function formatTime12h(time24) {
+      if (!time24 || !time24.includes(":")) return "";
+      const parts = time24.split(":");
+      const hours24 = parseInt(parts[0], 10);
+      const mins = parts[1].slice(0, 2);
+      if (Number.isNaN(hours24)) return "";
+      const period = hours24 >= 12 ? "PM" : "AM";
+      const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+      return hours12 + ":" + mins + " " + period;
+    }
+
+    function computeEndTime12h(time24, durationStr) {
+      if (!time24 || !time24.includes(":") || !durationStr) return "";
+      const match = durationStr.match(/^(\d+)\s*hr/i);
+      if (!match) return "";
+      const addHours = parseInt(match[1], 10);
+      const parts = time24.split(":");
+      const startH = parseInt(parts[0], 10);
+      const startM = parseInt(parts[1].slice(0, 2), 10);
+      if (Number.isNaN(startH) || Number.isNaN(startM) || Number.isNaN(addHours)) return "";
+      const totalMinutes = (startH * 60 + startM + addHours * 60) % (24 * 60);
+      const endH24 = Math.floor(totalMinutes / 60);
+      const endM = String(totalMinutes % 60).padStart(2, "0");
+      const period = endH24 >= 12 ? "PM" : "AM";
+      const endH12 = endH24 % 12 === 0 ? 12 : endH24 % 12;
+      return endH12 + ":" + endM + " " + period;
+    }
+
     function buildInquiryMessage() {
       const name = document.getElementById("playerName").value.trim() || "Player";
       const type = document.getElementById("bookingType").value;
       const date = document.getElementById("playDate").value || "Flexible date";
-      const time = document.getElementById("playTime").value.trim() || "Flexible time";
+      const rawStart = document.getElementById("playStartTime").value;
+      const duration = document.getElementById("playDuration").value;
       const notes = document.getElementById("playerNotes").value.trim() || "None";
+
+      const start12 = formatTime12h(rawStart);
+      const end12 = computeEndTime12h(rawStart, duration);
+
+      let time = "Flexible time";
+      if (start12 && end12 && duration) {
+        time = start12 + " - " + end12 + " (" + duration + ")";
+      } else if (start12 && duration) {
+        time = start12 + " (" + duration + ")";
+      } else if (start12) {
+        time = start12;
+      } else if (duration) {
+        time = duration;
+      }
 
       return [
         "Hi Pickleholic Taguig! Booking inquiry:",
@@ -1909,6 +1965,17 @@
     }
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
+    });
+
+    ["playDate", "playStartTime"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && typeof el.showPicker === "function") {
+        el.addEventListener("click", () => {
+          try {
+            el.showPicker();
+          } catch (_) {}
+        });
+      }
     });
 
   </script>
