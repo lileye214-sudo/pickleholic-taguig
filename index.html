@@ -2100,6 +2100,14 @@
                 <input class="form-control" type="text" id="playerNotes" placeholder="e.g. Paddle inquiry, beginner group, ready for payment confirmation" />
               </div>
 
+              <div style="margin-bottom: 14px; background: var(--bg-subtle); border: 1px solid #323238; border-radius: 10px; padding: 12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:8px;">
+                  <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Live Message Preview</span>
+                  <button type="button" id="resetBuilderBtn" style="background:transparent; border:1px solid #3f3f46; color:var(--text-secondary); border-radius:6px; padding:3px 9px; font-size:0.74rem; font-weight:700; cursor:pointer;">Reset</button>
+                </div>
+                <pre id="liveMsgPreview" style="white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:0.82rem; color:var(--text-primary); line-height:1.45; margin:0;"></pre>
+              </div>
+
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button type="submit" class="btn btn-primary">Copy &amp; Open FB Page</button>
                 <button type="button" class="btn btn-secondary" id="copyOnlyBtn">Copy Message Only</button>
@@ -2381,8 +2389,39 @@
       }
     }
 
+    const liveMsgPreview = document.getElementById("liveMsgPreview");
+    const resetBuilderBtn = document.getElementById("resetBuilderBtn");
+
+    function refreshLivePreview() {
+      if (liveMsgPreview) {
+        liveMsgPreview.textContent = buildInquiryMessage();
+      }
+    }
+
+    if (inquiryForm) {
+      inquiryForm.addEventListener("input", refreshLivePreview);
+      inquiryForm.addEventListener("change", refreshLivePreview);
+    }
+
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", refreshLivePreview);
+    });
+
+    if (resetBuilderBtn && inquiryForm) {
+      resetBuilderBtn.addEventListener("click", () => {
+        inquiryForm.reset();
+        if (copyFeedback) copyFeedback.classList.remove("show");
+        refreshLivePreview();
+      });
+    }
+
+    refreshLivePreview();
+
     if (copyOnlyBtn) {
-      copyOnlyBtn.addEventListener("click", copyInquiryToClipboard);
+      copyOnlyBtn.addEventListener("click", () => {
+        refreshLivePreview();
+        copyInquiryToClipboard();
+      });
     }
 
     if (inquiryForm) {
