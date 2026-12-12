@@ -232,6 +232,19 @@
       color: #ffffff;
     }
 
+    .btn-fb-theme {
+      background: linear-gradient(135deg, #2589ff 0%, #1877f2 100%);
+      color: #ffffff;
+      border-color: #1877f2;
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.28);
+    }
+
+    .btn-fb-theme:hover {
+      background: linear-gradient(135deg, #1877f2 0%, #125ec4 100%);
+      border-color: #125ec4;
+      color: #ffffff;
+    }
+
     .btn-secondary {
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -1047,8 +1060,9 @@
         display: inline-flex;
       }
 
-      .nav-actions .btn-secondary {
-        display: none;
+      .nav-actions .btn-fb-theme {
+        padding: 9px 12px;
+        font-size: 0.82rem;
       }
 
       .hero-meta-strip,
@@ -1583,7 +1597,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-secondary" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Message FB</a>
+        <a class="btn btn-fb-theme" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Message FB</a>
         <a class="btn btn-primary" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join Reclub</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">Menu</button>
       </div>
