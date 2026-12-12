@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play" />
   <meta name="twitter:description" content="Three standard indoor pickleball courts at Shell Cayetano Boulevard, Taguig City. Non-Peak &#8369;700/hr, Peak (6PM-11PM) &#8369;900/hr, Open Play &amp; Graveyard OP via Reclub." />
   <meta name="twitter:image" content="https://pickleholic-taguig.pages.dev/court.jpg" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='6' y='5' width='11' height='14' rx='5' transform='rotate(-28 6 5)' fill='%23ef4444' stroke='%23ffffff' stroke-width='1.4'/%3E%3Crect x='15' y='1' width='11' height='14' rx='5' transform='rotate(28 15 1)' fill='%23334155' stroke='%23ffffff' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='23' r='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="Pickleholic%20Logo.png" />
   <style>
     :root {
       --bg-page: #f8fafc;
@@ -123,15 +123,19 @@
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-dark);
+      height: 42px;
+      width: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1.5px solid var(--brand-red);
+    }
+
+    .brand-badge img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-text span {
@@ -1061,6 +1065,17 @@
       cursor: pointer;
     }
 
+    .court-logo-stamp {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      height: 38px;
+      width: auto;
+      opacity: 0.92;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
     .expand-btn {
       position: absolute;
       right: 10px;
@@ -1358,8 +1373,8 @@
     }
 
     .brand-badge {
-      background: #18181b;
-      border-color: #ef4444;
+      background: transparent;
+      border: none;
     }
 
     .nav-links {
@@ -1545,11 +1560,7 @@
     <div class="container navbar-inner">
       <a class="brand" href="#top" aria-label="Pickleholic Taguig Home">
         <span class="brand-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="5" width="11" height="14" rx="5" transform="rotate(-28 6 5)" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
-            <rect x="15" y="1" width="11" height="14" rx="5" transform="rotate(28 15 1)" fill="#334155" stroke="#ffffff" stroke-width="1.4"/>
-            <circle cx="16" cy="23" r="4" fill="#ffffff"/>
-          </svg>
+          <img src="Pickleholic%20Logo.png" alt="Pickleholic Logo" />
         </span>
         <span class="brand-text">
           PICKLEHOLIC
@@ -1615,6 +1626,7 @@
 
           <div class="court-photo-frame" id="mainPhotoBox" title="Click to enlarge">
             <img id="mainCourtImg" src="court.jpg" alt="Pickleholic Taguig main indoor pickleball court" />
+            <img class="court-logo-stamp" src="Pickleholic%20Logo.png" alt="" aria-hidden="true" />
             <button type="button" class="expand-btn" id="expandMainBtn" aria-label="View larger photo">View Larger</button>
           </div>
 
@@ -1655,6 +1667,13 @@
             <div class="spec-box">
               <small>Exceeding Pax</small>
               <strong>&#8369;50 / head</strong>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:var(--bg-dark-card);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:12px;">
+            <img src="Pickleholic%20Logo.png" alt="Official Pickleholic Logo" style="height:46px;width:auto;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.5));" />
+            <div>
+              <small style="display:block;font-size:0.72rem;color:#94a3b8;">Official Club Emblem</small>
+              <strong style="font-size:0.88rem;color:#ffffff;">PICKLEHOLIC Official Logo</strong>
             </div>
           </div>
         </aside>
