@@ -2348,6 +2348,14 @@
 
     const startTimeInput = document.getElementById("playStartTime");
     const durationSelectInput = document.getElementById("playDuration");
+    let manualPeakOverride = false;
+    const bookingTypeSelect = document.getElementById("bookingType");
+    if (bookingTypeSelect) {
+      bookingTypeSelect.addEventListener("change", () => {
+        manualPeakOverride = (bookingTypeSelect.value === "Court Rental - Peak 6PM-11PM (P900/hr)");
+      });
+    }
+
     function syncPeakDropdownOnTimeChange() {
       const typeSelect = document.getElementById("bookingType");
       if (!typeSelect || !startTimeInput || !durationSelectInput) return;
@@ -2355,6 +2363,8 @@
       if (val.indexOf("Court Rental") !== 0) return;
       if (overlapsPeakHours(startTimeInput.value, durationSelectInput.value)) {
         typeSelect.value = "Court Rental - Peak 6PM-11PM (P900/hr)";
+      } else if (!manualPeakOverride) {
+        typeSelect.value = "Court Rental - Non-Peak (P700/hr)";
       }
     }
     if (startTimeInput) startTimeInput.addEventListener("change", syncPeakDropdownOnTimeChange);
@@ -2368,6 +2378,7 @@
         const startEl = document.getElementById("playStartTime");
         if (hrs && durEl) durEl.value = hrs;
         if (startVal && startEl) startEl.value = startVal;
+        if (hrs && !startVal) manualPeakOverride = false;
         syncPeakDropdownOnTimeChange();
       });
     });
@@ -2410,6 +2421,7 @@
     if (resetBuilderBtn && inquiryForm) {
       resetBuilderBtn.addEventListener("click", () => {
         inquiryForm.reset();
+        manualPeakOverride = false;
         if (copyFeedback) copyFeedback.classList.remove("show");
         refreshLivePreview();
       });
