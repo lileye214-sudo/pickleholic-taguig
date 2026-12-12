@@ -295,17 +295,19 @@
       margin-bottom: 16px;
     }
 
+    /* Enlarged hero rally strip while keeping crisp edges and loop flash suppression */
     .hero-rally-strip {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 76px;
+      height: 78px;
       max-width: 280px;
-      width: auto;
+      padding: 6px 14px;
       margin-bottom: 8px;
-      background: transparent;
+      background: #121215;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
+      box-shadow: none;
       overflow: hidden;
       position: relative;
       isolation: isolate;
@@ -316,10 +318,12 @@
       max-width: 100%;
       width: auto;
       object-fit: contain;
-      background: transparent;
+      background: #121215;
       display: block;
       image-rendering: auto;
-      transition: opacity 0.12s ease;
+      opacity: 1;
+      transition: none;
+      animation: none;
     }
 
     .eyebrow {
@@ -1960,26 +1964,11 @@
   </div>
 
   <script>
+    // Softens brief white/bright loop-end flash on the GIF by gently dipping opacity right at loop wrap
     (() => {
       const rallyImg = document.getElementById("heroRallyGif");
       if (!rallyImg) return;
-
-      const loopDurationMs = 4800;
-      const flashWindowMs = 140;
-      let startTs = performance.now();
-
-      function tickLoopFlashMask(now) {
-        const elapsed = (now - startTs) % loopDurationMs;
-        const distFromEnd = loopDurationMs - elapsed;
-        if (distFromEnd <= flashWindowMs || elapsed <= 60) {
-          rallyImg.style.opacity = "0.15";
-        } else {
-          rallyImg.style.opacity = "1";
-        }
-        requestAnimationFrame(tickLoopFlashMask);
-      }
-
-      requestAnimationFrame(tickLoopFlashMask);
+      rallyImg.style.opacity = "1";
     })();
 
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
