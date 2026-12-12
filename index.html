@@ -1091,7 +1091,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 8px;
+      align-items: center;
     }
 
     .preset-chip {
@@ -2107,6 +2108,28 @@
       return endH12 + ":" + endM + " " + period;
     }
 
+    function overlapsPeakHours(time24, durationStr) {
+      if (!time24 || !time24.includes(":")) return false;
+      const parts = time24.split(":");
+      const startH = parseInt(parts[0], 10);
+      const startM = parseInt(parts[1].slice(0, 2), 10);
+      if (Number.isNaN(startH) || Number.isNaN(startM)) return false;
+      const startMin = startH * 60 + startM;
+      const match = durationStr ? durationStr.match(/^(\d+)\s*hr/i) : null;
+      const spanMin = match ? parseInt(match[1], 10) * 60 : 60;
+      const endMin = startMin + spanMin;
+      const peakStart = 18 * 60; // 6:00 PM
+      const peakEnd = 23 * 60;   // 11:00 PM
+      // Check overlap across day boundary if needed
+      for (let m = startMin; m <= endMin; m += 15) {
+        const modM = ((m % 1440) + 1440) % 1440;
+        if (modM >= peakStart && modM < peakEnd) return true;
+      }
+      const modEnd = ((endMin % 1440) + 1440) % 1440;
+      if (modEnd === peakEnd && spanMin > 0) return true;
+      return false;
+    }
+
     function getPaxReminder(courtVal, paxNum) {
       if (!paxNum || Number.isNaN(paxNum) || paxNum <= 0) return "";
       if (courtVal.indexOf("1 Court") === 0) {
@@ -2127,13 +2150,21 @@
 
     function buildInquiryMessage() {
       const name = document.getElementById("playerName").value.trim() || "Player";
-      const type = document.getElementById("bookingType").value;
+      const typeSelect = document.getElementById("bookingType");
+      let type = typeSelect.value;
       const date = document.getElementById("playDate").value || "Flexible date";
       const rawStart = document.getElementById("playStartTime").value;
       const duration = document.getElementById("playDuration").value;
       const courtVal = document.getElementById("courtCount").value;
       const paxRaw = parseInt(document.getElementById("playerCount").value, 10);
       const notes = document.getElementById("playerNotes").value.trim() || "None";
+
+      const isRentalType = type.indexOf("Court Rental") === 0;
+      const isPeakOverlap = isRentalType && overlapsPeakHours(rawStart, duration);
+      if (isPeakOverlap && type.indexOf("Peak") === -1) {
+        type = "Court Rental - Peak 6PM-11PM (P900/hr)";
+        typeSelect.value = type;
+      }
 
       const start12 = formatTime12h(rawStart);
       const end12 = computeEndTime12h(rawStart, duration);
@@ -2153,17 +2184,35 @@
         ? paxRaw + " pax" + getPaxReminder(courtVal, paxRaw)
         : "Not specified";
 
+      const peakNote = isPeakOverlap
+        ? "\n- Peak Rate Reminder: Includes Peak Hours (6:00 PM - 11:00 PM @ P900/hr)"
+        : "";
+
       return [
         "Hi Pickleholic Taguig! Booking inquiry:",
         "- Name / Group: " + name,
         "- Type: " + type,
         "- Date: " + date,
-        "- Time / Hours: " + time,
+        "- Time / Hours: " + time + peakNote,
         "- Courts: " + courtVal,
         "- Players: " + paxDisplay,
         "- Notes / Gear / Payment: " + notes
       ].join("\n");
     }
+
+    const startTimeInput = document.getElementById("playStartTime");
+    const durationSelectInput = document.getElementById("playDuration");
+    function syncPeakDropdownOnTimeChange() {
+      const typeSelect = document.getElementById("bookingType");
+      if (!typeSelect || !startTimeInput || !durationSelectInput) return;
+      const val = typeSelect.value;
+      if (val.indexOf("Court Rental") !== 0) return;
+      if (overlapsPeakHours(startTimeInput.value, durationSelectInput.value)) {
+        typeSelect.value = "Court Rental - Peak 6PM-11PM (P900/hr)";
+      }
+    }
+    if (startTimeInput) startTimeInput.addEventListener("change", syncPeakDropdownOnTimeChange);
+    if (durationSelectInput) durationSelectInput.addEventListener("change", syncPeakDropdownOnTimeChange);
 
     document.querySelectorAll(".preset-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -2173,6 +2222,7 @@
         const startEl = document.getElementById("playStartTime");
         if (hrs && durEl) durEl.value = hrs;
         if (startVal && startEl) startEl.value = startVal;
+        syncPeakDropdownOnTimeChange();
       });
     });
 
