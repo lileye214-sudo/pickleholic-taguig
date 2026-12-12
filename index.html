@@ -173,13 +173,49 @@
     }
 
     .btn-primary {
-      background: var(--brand-red);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
     }
 
     .btn-primary:hover {
-      background: var(--brand-red-dark);
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
+
+    .social-pill.reclub-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .social-pill.reclub-pill:hover {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e16;
+    }
+
+    .social-pill.maps-pill {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+    }
+
+    .social-pill.maps-pill:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .social-pill.mail-pill {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+    }
+
+    .social-pill.mail-pill:hover {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
     }
 
     .btn-secondary {
@@ -1449,13 +1485,13 @@
       border-bottom-color: #222227;
     }
 
-    .social-pill:not(.fb-pill):not(.tt-pill) {
+    .social-pill:not(.fb-pill):not(.tt-pill):not(.reclub-pill):not(.maps-pill):not(.mail-pill) {
       background: #1c1c20;
       color: #e4e4e7;
       border-color: #323238;
     }
 
-    .social-pill:not(.fb-pill):not(.tt-pill):hover {
+    .social-pill:not(.fb-pill):not(.tt-pill):not(.reclub-pill):not(.maps-pill):not(.mail-pill):hover {
       background: #27272c;
       color: #ffffff;
       border-color: #52525b;
@@ -1958,7 +1994,25 @@
                 </svg>
                 <span>TikTok: @pickleholic_taguig</span>
               </a>
-              <a class="social-pill" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a class="social-pill reclub-pill" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="#10b981"/>
+                  <path fill="#052e16" d="M8.5 7.5h4.4c2.1 0 3.4 1.1 3.4 2.8 0 1.3-.7 2.2-1.9 2.6l2.2 3.6h-2.5l-1.9-3.2h-1.8v3.2H8.5v-9zm2.3 1.9v2.2h1.9c.9 0 1.4-.4 1.4-1.1s-.5-1.1-1.4-1.1h-1.9z"/>
+                </svg>
+                <span>Reclub Club</span>
+              </a>
+              <a class="social-pill maps-pill" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#60a5fa" d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 12.5 6.5 12.5s6.5-7.6 6.5-12.5A6.5 6.5 0 0 0 12 2.5zm0 8.8a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/>
+                </svg>
+                <span>Google Maps</span>
+              </a>
+              <a class="social-pill mail-pill" href="mailto:pickleholic.taguig@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#fca5a5" d="M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zm8 6.2L4.8 7.8v8.4h14.4V7.8L12 12.2zm0-1.7 7.1-3H4.9l7.1 3z"/>
+                </svg>
+                <span>Email Us</span>
+              </a>
             </div>
           </div>
 
@@ -2177,22 +2231,48 @@
       return false;
     }
 
-    function getPaxReminder(courtVal, paxNum) {
-      if (!paxNum || Number.isNaN(paxNum) || paxNum <= 0) return "";
+    function getPaxSurchargeInfo(courtVal, paxNum) {
+      if (!paxNum || Number.isNaN(paxNum) || paxNum <= 0) return { text: "", fee: 0 };
       if (courtVal.indexOf("1 Court") === 0) {
-        return paxNum > 8
-          ? " (Exceeds 8 pax limit by " + (paxNum - 8) + " -> +P" + ((paxNum - 8) * 50) + " at P50/head)"
-          : " (Within 8 pax limit)";
+        if (paxNum > 8) {
+          const extra = paxNum - 8;
+          const fee = extra * 50;
+          return { text: " (Exceeds 8 pax limit by " + extra + " -> +P" + fee + " at P50/head)", fee };
+        }
+        return { text: " (Within 8 pax limit)", fee: 0 };
       }
       if (courtVal.indexOf("2 Courts") === 0) {
-        return paxNum > 16
-          ? " (Exceeds 16 pax limit by " + (paxNum - 16) + " -> +P" + ((paxNum - 16) * 50) + " at P50/head)"
-          : " (Within 16 pax limit)";
+        if (paxNum > 16) {
+          const extra = paxNum - 16;
+          const fee = extra * 50;
+          return { text: " (Exceeds 16 pax limit by " + extra + " -> +P" + fee + " at P50/head)", fee };
+        }
+        return { text: " (Within 16 pax limit)", fee: 0 };
       }
       if (courtVal.indexOf("3 Courts") === 0) {
-        return " (No max player limit)";
+        return { text: " (No max player limit)", fee: 0 };
       }
-      return "";
+      return { text: "", fee: 0 };
+    }
+
+    function getPaxReminder(courtVal, paxNum) {
+      return getPaxSurchargeInfo(courtVal, paxNum).text;
+    }
+
+    function getRentalEstimateLine(typeVal, courtVal, durationStr, paxNum, isPeakOverlap) {
+      if (typeVal.indexOf("Court Rental") !== 0) return "";
+      const match = durationStr ? durationStr.match(/^(\d+)\s*hr/i) : null;
+      const hrs = match ? parseInt(match[1], 10) : 0;
+      const courtsCount = courtVal.indexOf("3 Courts") === 0 ? 3 : (courtVal.indexOf("2 Courts") === 0 ? 2 : 1);
+      const hourlyRate = (typeVal.indexOf("Peak") !== -1 || isPeakOverlap) ? 900 : 700;
+      const paxInfo = getPaxSurchargeInfo(courtVal, paxNum);
+      if (hrs > 0) {
+        const baseTotal = hourlyRate * hrs * courtsCount;
+        const grandTotal = baseTotal + paxInfo.fee;
+        const extraLabel = paxInfo.fee > 0 ? " + P" + paxInfo.fee + " pax surcharge = P" + grandTotal : "";
+        return "\n- Estimated Rate: P" + hourlyRate + "/hr x " + hrs + " hr(s) x " + courtsCount + " court(s) = P" + baseTotal + extraLabel + " (Subject to admin confirmation)";
+      }
+      return "\n- Hourly Rate: P" + hourlyRate + "/hr per court" + (paxInfo.fee > 0 ? " (+P" + paxInfo.fee + " pax surcharge)" : "");
     }
 
     function buildInquiryMessage() {
@@ -2234,6 +2314,7 @@
       const peakNote = isPeakOverlap
         ? "\n- Peak Rate Reminder: Includes Peak Hours (6:00 PM - 11:00 PM @ P900/hr)"
         : "";
+      const estimateLine = getRentalEstimateLine(type, courtVal, duration, paxRaw, isPeakOverlap);
 
       return [
         "Hi Pickleholic Taguig! Booking inquiry:",
@@ -2243,7 +2324,7 @@
         "- Time / Hours: " + time + peakNote,
         "- Courts: " + courtVal,
         "- Players: " + paxDisplay,
-        "- Notes / Gear / Payment: " + notes
+        "- Notes / Gear / Payment: " + notes + estimateLine
       ].join("\n");
     }
 
