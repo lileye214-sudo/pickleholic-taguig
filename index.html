@@ -304,26 +304,41 @@
       max-width: 280px;
       padding: 6px 14px;
       margin-bottom: 8px;
-      background: #121215;
+      background-color: #121215;
       border: none;
       border-radius: 14px;
       box-shadow: none;
       overflow: hidden;
       position: relative;
       isolation: isolate;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .hero-rally-strip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #121215;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .hero-rally-strip img {
+      position: relative;
+      z-index: 1;
       height: 100%;
       max-width: 100%;
       width: auto;
       object-fit: contain;
-      background: #121215;
+      background-color: transparent;
       display: block;
       image-rendering: auto;
       opacity: 1;
       transition: none;
       animation: none;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     .eyebrow {
@@ -1964,7 +1979,7 @@
   </div>
 
   <script>
-    // Softens brief white/bright loop-end flash on the GIF by gently dipping opacity right at loop wrap
+    // Keep rally GIF visible with steady opacity and zero border
     (() => {
       const rallyImg = document.getElementById("heroRallyGif");
       if (!rallyImg) return;
