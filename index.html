@@ -2283,11 +2283,11 @@
       const hrs = match ? parseInt(match[1], 10) : 0;
       const courtsCount = courtVal.indexOf("3 Courts") === 0 ? 3 : (courtVal.indexOf("2 Courts") === 0 ? 2 : 1);
       let hourlyRate = 700;
-      if (explicitRateChoice === "nonpeak") {
-        hourlyRate = 700;
-      } else if (explicitRateChoice === "peak") {
+      if (typeVal.indexOf("Peak") !== -1 && typeVal.indexOf("Non-Peak") === -1) {
         hourlyRate = 900;
-      } else if (typeVal.indexOf("Peak") !== -1 || isPeakOverlap) {
+      } else if (typeVal.indexOf("Non-Peak") !== -1) {
+        hourlyRate = 700;
+      } else if (explicitRateChoice === "peak" || isPeakOverlap) {
         hourlyRate = 900;
       }
       const paxInfo = getPaxSurchargeInfo(courtVal, paxNum);
@@ -2313,7 +2313,7 @@
 
       const isRentalType = type.indexOf("Court Rental") === 0;
       const isPeakOverlap = isRentalType && overlapsPeakHours(rawStart, duration);
-      if (isPeakOverlap && type.indexOf("Peak") === -1 && !manualPeakOverride) {
+      if (isPeakOverlap && type.indexOf("Peak") === -1 && !manualPeakOverride && explicitRateChoice !== "nonpeak") {
         type = "Court Rental - Peak 6PM-11PM (P900/hr)";
         typeSelect.value = type;
       }
@@ -2408,9 +2408,15 @@
         const startEl = document.getElementById("playStartTime");
         if (hrs && durEl) durEl.value = hrs;
         if (startVal && startEl) startEl.value = startVal;
-        if (hrs && !startVal) manualPeakOverride = false;
-        explicitRateChoice = null;
+        if (startVal) {
+          explicitRateChoice = "peak";
+          manualPeakOverride = true;
+        } else if (hrs) {
+          manualPeakOverride = false;
+          explicitRateChoice = null;
+        }
         syncPeakDropdownOnTimeChange();
+        refreshLivePreview();
       });
     });
 
