@@ -284,8 +284,8 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: var(--court-blue-soft);
       color: var(--court-blue);
@@ -296,11 +296,11 @@
       border: 1px solid #bfdbfe;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-green);
+    .eyebrow-pin {
+      width: 14px;
+      height: 14px;
+      color: var(--brand-red);
+      flex-shrink: 0;
     }
 
     .hero h1 {
@@ -1609,7 +1609,9 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <svg class="eyebrow-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/>
+            </svg>
             Shell Cayetano Boulevard, Taguig City
           </div>
           <p class="hero-tagline">Faster serves. Louder rallies. Stronger players.</p>
