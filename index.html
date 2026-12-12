@@ -1067,15 +1067,17 @@
 
     .court-logo-stamp {
       position: absolute;
-      left: 12px;
-      bottom: 12px;
+      left: 10px;
+      bottom: 10px;
+      width: 24px;
       height: 24px;
-      max-width: 96px;
-      width: auto;
-      object-fit: contain;
-      opacity: 0.72;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      opacity: 0.78;
       pointer-events: none;
-      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .expand-btn {
