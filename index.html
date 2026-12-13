@@ -541,6 +541,60 @@
       white-space: pre-line;
     }
 
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      background: #09090b;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .lightbox-close {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     @media (max-width: 940px) {
       .hero-grid, .grid-3, .grid-2 {
         grid-template-columns: 1fr;
@@ -585,11 +639,14 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div style="margin-bottom:10px;">
-            <img src="pickleholic_transparent_hard_rally.gif" alt="Pickleball Player Animation" style="height:44px; width:auto; object-fit:contain;" />
+          <div style="display:flex; justify-content:center; width:100%; max-width:520px; margin-bottom:10px;">
+            <img src="pickleholic_transparent_hard_rally.gif" alt="Pickleball Player Animation" style="height:44px; width:auto; object-fit:contain; display:block;" />
           </div>
           <div class="loc-pill">
-            <span class="loc-dot"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
             Shell Cayetano Boulevard, Taguig City
           </div>
 
@@ -630,7 +687,7 @@
 
           <div class="preview-stage">
             <img id="heroMainImg" src="side%20court.jpg" alt="Pickleholic Taguig Indoor Court" />
-            <a class="view-larger-btn" id="viewLargerLink" href="side%20court.jpg" target="_blank" rel="noopener noreferrer">View Larger</a>
+            <button type="button" class="view-larger-btn" id="viewLargerBtn" data-src="side%20court.jpg">View Larger</button>
           </div>
 
           <div class="thumbs-row">
@@ -739,9 +796,9 @@
     </section>
 
     <section class="sec" id="contact">
-      <div class="container grid-2">
+      <div class="container" style="max-width: 780px;">
         <div class="card">
-          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Pickleholic Taguig</h2>
+          <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">Pickleholic Taguig</h2>
 
           <div class="info-label">LOCATION</div>
           <div class="info-val">Shell Cayetano Boulevard, Taguig City</div>
@@ -762,155 +819,70 @@
             <a class="btn btn-amber" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">Google Maps</a>
           </div>
         </div>
-
-        <div class="card">
-          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:2px;">Quick Booking Message Builder</h2>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Generate a clean booking message and copy it for Messenger.</p>
-
-          <div class="field">
-            <label for="qbName">Your Name / Group</label>
-            <input type="text" class="input" id="qbName" placeholder="e.g. Carlo Santos" />
-          </div>
-
-          <div class="field">
-            <label for="qbType">Session / Rental Type</label>
-            <select class="select" id="qbType">
-              <option value="Court Rental - Non-Peak (P700/hr)">Non-Peak Court Rental (&#8369;700/hr)</option>
-              <option value="Court Rental - Peak (P900/hr)">Peak Court Rental 6PM–11PM (&#8369;900/hr)</option>
-              <option value="Open Play Session">Open Play Session</option>
-            </select>
-          </div>
-
-          <div class="grid-2" style="gap:10px;">
-            <div class="field">
-              <label for="qbDate">Preferred Date</label>
-              <input type="date" class="input" id="qbDate" />
-            </div>
-            <div class="field">
-              <label for="qbHours">Start Time &amp; Hours</label>
-              <select class="select" id="qbHours">
-                <option value="1 hr">1 hr</option>
-                <option value="2 hrs" selected>2 hrs</option>
-                <option value="3 hrs">3 hrs</option>
-              </select>
-              <div class="chip-row">
-                <button type="button" class="hour-chip" data-hrs="1 hr">1 hr</button>
-                <button type="button" class="hour-chip" data-hrs="2 hrs">2 hrs</button>
-                <button type="button" class="hour-chip" data-hrs="3 hrs">3 hrs</button>
-                <button type="button" class="hour-chip" data-hrs="6:00 PM (2h)">6:00 PM (2h)</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2" style="gap:10px;">
-            <div class="field">
-              <label for="qbCourts">Courts Needed</label>
-              <select class="select" id="qbCourts">
-                <option value="1 Court (Max 8 pax)" selected>1 Court (Max 8 pax)</option>
-                <option value="2 Courts (Max 16 pax)">2 Courts (Max 16 pax)</option>
-                <option value="3 Courts">3 Courts</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="qbPax">Number of Players (Pax)</label>
-              <input type="text" class="input" id="qbPax" placeholder="e.g. 8" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="qbNote">Gear / Custom Request / Payment Note</label>
-            <input type="text" class="input" id="qbNote" placeholder="e.g. Paddle inquiry, beginner group, ready for payment confirmation" />
-          </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.72rem; font-weight:800; color:var(--dim); letter-spacing:0.05em;">
-            <span>LIVE MESSAGE PREVIEW</span>
-            <button type="button" id="qbResetBtn" style="background:none; border:none; color:#a1a1aa; font-weight:700; cursor:pointer;">Reset</button>
-          </div>
-          <div class="preview-box" id="qbPreview">Hi Pickleholic Taguig! Booking inquiry:
-- Name / Group: Player
-- Type: Court Rental - Non-Peak (P700/hr)
-- Date: Flexible date
-- Time / Hours: 2 hrs</div>
-        </div>
       </div>
     </section>
   </main>
 
-  <script>
+    <div class="lightbox-backdrop" id="courtLightbox" aria-hidden="true">
+    <div class="lightbox-box">
+      <div class="lightbox-bar">
+        <strong id="lightboxCaption" style="font-size:0.88rem;">Side Court</strong>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" src="side%20court.jpg" alt="Zoomed Court Preview" />
+    </div>
+  </div>
+
+<script>
     (function () {
       const mainImg = document.getElementById("heroMainImg");
-      const viewBtn = document.getElementById("viewLargerLink");
+      const viewBtn = document.getElementById("viewLargerBtn");
+      const lightbox = document.getElementById("courtLightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      let currentLabel = "Side Court";
+
       document.querySelectorAll(".thumb-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const src = btn.getAttribute("data-src");
+          const label = btn.getAttribute("data-label") || "Court View";
+          if (!src || !mainImg) return;
           mainImg.src = src;
-          viewBtn.href = src;
+          currentLabel = label;
+          if (viewBtn) viewBtn.setAttribute("data-src", src);
           document.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
         });
       });
 
-      const nameEl = document.getElementById("qbName");
-      const typeEl = document.getElementById("qbType");
-      const dateEl = document.getElementById("qbDate");
-      const hoursEl = document.getElementById("qbHours");
-      const courtsEl = document.getElementById("qbCourts");
-      const paxEl = document.getElementById("qbPax");
-      const noteEl = document.getElementById("qbNote");
-      const previewEl = document.getElementById("qbPreview");
-
-      function updatePreview() {
-        const name = (nameEl.value || "").trim() || "Player";
-        const type = typeEl.value;
-        const dt = dateEl.value || "Flexible date";
-        const hrs = hoursEl.value;
-        const courts = courtsEl.value;
-        const pax = (paxEl.value || "").trim();
-        const note = (noteEl.value || "").trim();
-
-        const lines = [
-          "Hi Pickleholic Taguig! Booking inquiry:",
-          "- Name / Group: " + name,
-          "- Type: " + type,
-          "- Date: " + dt,
-          "- Time / Hours: " + hrs,
-          "- Courts: " + courts
-        ];
-        if (pax) lines.push("- Players (Pax): " + pax);
-        if (note) lines.push("- Note: " + note);
-        previewEl.textContent = lines.join("
-");
+      function openLightbox() {
+        const activeSrc = (viewBtn && viewBtn.getAttribute("data-src")) || (mainImg && mainImg.src) || "side%20court.jpg";
+        if (lightboxImg) lightboxImg.src = activeSrc;
+        if (lightboxCaption) lightboxCaption.textContent = currentLabel;
+        if (lightbox) {
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        }
       }
 
-      [nameEl, typeEl, dateEl, hoursEl, courtsEl, paxEl, noteEl].forEach((el) => {
-        el.addEventListener("input", updatePreview);
-        el.addEventListener("change", updatePreview);
-      });
+      function closeLightbox() {
+        if (lightbox) {
+          lightbox.classList.remove("open");
+          lightbox.setAttribute("aria-hidden", "true");
+        }
+      }
 
-      document.querySelectorAll(".hour-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const val = chip.getAttribute("data-hrs");
-          let opt = Array.from(hoursEl.options).find((o) => o.value === val);
-          if (!opt) {
-            opt = document.createElement("option");
-            opt.value = val;
-            opt.textContent = val;
-            hoursEl.appendChild(opt);
-          }
-          hoursEl.value = val;
-          updatePreview();
+      if (viewBtn) viewBtn.addEventListener("click", openLightbox);
+      if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
         });
-      });
-
-      document.getElementById("qbResetBtn").addEventListener("click", () => {
-        nameEl.value = "";
-        typeEl.selectedIndex = 0;
-        dateEl.value = "";
-        hoursEl.value = "2 hrs";
-        courtsEl.selectedIndex = 0;
-        paxEl.value = "";
-        noteEl.value = "";
-        updatePreview();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
       });
     })();
   </script>
