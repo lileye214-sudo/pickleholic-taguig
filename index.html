@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pickleholic Taguig | Indoor Pickleball Courts at Shell Cayetano Blvd</title>
+  <title>Pickleholic Taguig | Three Standard Indoor Courts</title>
   <link rel="icon" type="image/png" href="Pickleholic%20Logo.png" />
   <style>
     :root {
       --bg: #09090b;
-      --panel: #121216;
-      --panel-2: #18181d;
-      --line: #27272e;
-      --line-soft: #1f1f25;
+      --panel: #111115;
+      --panel-2: #17171c;
+      --line: #26262e;
+      --line-soft: #1d1d24;
       --text: #f4f4f6;
       --muted: #a1a1aa;
       --dim: #71717a;
@@ -19,13 +19,9 @@
       --red-dark: #dc2626;
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.15);
       --radius: 14px;
-      --radius-sm: 9px;
-      --shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      --radius-sm: 8px;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,26 +30,40 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font-family: inherit; }
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
-    /* Navbar */
+    /* Top Promo Bar */
+    .promo-bar {
+      background: #141419;
+      border-bottom: 1px solid var(--line-soft);
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .promo-bar strong { color: #fca5a5; }
+    .promo-bar a { color: #f87171; font-weight: 700; margin-left: 4px; }
+    .promo-bar a:hover { text-decoration: underline; }
+
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(12, 12, 15, 0.95);
+      z-index: 40;
+      background: rgba(11, 11, 14, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -62,7 +72,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 66px;
+      min-height: 64px;
       gap: 12px;
       flex-wrap: wrap;
       padding: 6px 0;
@@ -73,23 +83,23 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.04rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
     .brand-logo {
-      height: 40px;
+      height: 36px;
       width: auto;
       object-fit: contain;
+      display: block;
       background: transparent;
       border: none;
-      border-radius: 0;
     }
 
-    .brand-title span {
+    .brand-text span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -97,42 +107,38 @@
       line-height: 1.1;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: nowrap;
       overflow-x: auto;
     }
 
-    .nav-link {
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 700;
+    .nav-item {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--muted);
-      border: 1px solid transparent;
       white-space: nowrap;
+      border: 1px solid transparent;
       transition: all 0.15s ease;
     }
 
-    .nav-link:hover {
+    .nav-item:hover {
       color: var(--text);
       background: var(--panel-2);
     }
 
-    .nav-link.booking-tab {
+    .nav-item.booking-highlight {
       color: #fff;
-      background: var(--panel-2);
-      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      font-weight: 700;
     }
 
-    .nav-link.booking-tab:hover {
-      border-color: var(--red);
-      background: #23232a;
-    }
-
-    .nav-cta {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -143,10 +149,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 10px 15px;
+      gap: 6px;
+      padding: 8px 13px;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
@@ -154,189 +160,269 @@
       transition: all 0.15s ease;
     }
 
-    .btn-primary {
+    .btn-red {
       background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #fff;
     }
 
-    .btn-primary:hover {
+    .btn-red:hover {
       background: linear-gradient(135deg, #dc2626, #b91c1c);
     }
 
-    .btn-secondary {
+    .btn-dark {
       background: var(--panel-2);
       color: var(--text);
       border-color: var(--line);
     }
 
-    .btn-secondary:hover {
-      background: #23232a;
-      border-color: #3f3f49;
-    }
-
-    /* Quick Strip */
-    .quick-strip {
-      background: #0e0e12;
-      border-bottom: 1px solid var(--line-soft);
-      padding: 9px 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .quick-strip-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .quick-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .quick-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-
-    .quick-chip.highlight {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
+    .btn-dark:hover {
+      background: #222229;
+      border-color: #3a3a45;
     }
 
     /* Hero */
     .hero {
-      padding: 34px 0 28px;
+      padding: 36px 0 34px;
       border-bottom: 1px solid var(--line-soft);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: start;
     }
 
-    .badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .pill {
+    .loc-pill {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      background: var(--panel-2);
       border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 14px;
     }
 
-    .pill.green { background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-    .pill.amber { background: var(--amber-soft); color: #fbbf24; border-color: rgba(251, 191, 36, 0.55); }
-    .pill.blue { background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .loc-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    .tagline {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 8px;
+    }
 
     h1 {
-      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.14;
-      margin-bottom: 12px;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
 
-    .hero p {
+    h1 .accent {
+      color: #ef4444;
+    }
+
+    .hero-desc {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
-      max-width: 580px;
+      font-size: 0.95rem;
+      max-width: 520px;
+      margin-bottom: 20px;
     }
 
-    .hero-actions {
+    .cta-row {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
     }
 
-    .hero-note {
-      font-size: 0.8rem;
-      color: #fde68a;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      max-width: 580px;
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      max-width: 540px;
     }
 
-    .hero-media {
+    .stat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    /* Right Court Showcase Card */
+    .showcase-card {
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 14px;
       box-shadow: var(--shadow);
     }
 
-    .hero-media img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-
-    .hero-media-bar {
-      padding: 12px 14px;
+    .showcase-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--panel-2);
-      border-top: 1px solid var(--line-soft);
-      font-size: 0.82rem;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    /* Sections */
-    section.block {
+    .always-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.72rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .preview-stage {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      background: #0c0c0f;
+    }
+
+    .preview-stage img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .view-larger-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(15, 15, 19, 0.88);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .thumbs-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      padding: 0;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--red);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-label {
+      padding: 4px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mini-rates {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-tile {
+      background: var(--panel-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .mini-tile small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+
+    .mini-tile strong {
+      font-size: 0.84rem;
+      color: #fff;
+    }
+
+    /* Page Sections */
+    section.sec {
       padding: 36px 0;
       border-bottom: 1px solid var(--line-soft);
     }
 
-    .sec-head {
-      margin-bottom: 18px;
-    }
-
-    .sec-head h2 {
-      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    .sec-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .sec-head p {
+    .sec-sub {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -347,198 +433,443 @@
       box-shadow: var(--shadow);
     }
 
-    .card h3 {
-      font-size: 1rem;
+    .info-label {
+      font-size: 0.68rem;
       font-weight: 800;
-      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dim);
+      margin-top: 12px;
+      margin-bottom: 2px;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
+    .info-label:first-child { margin-top: 0; }
+    .info-val { font-size: 0.88rem; font-weight: 700; color: #f4f4f6; }
 
-    .price-big {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin: 8px 0 6px;
-    }
-
-    .gallery-grid {
+    .social-links {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .gallery-item {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-    }
-
-    .gallery-cap {
-      padding: 10px 12px;
-      font-size: 0.82rem;
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    footer {
-      padding: 24px 0 36px;
-      font-size: 0.82rem;
-      color: var(--dim);
+    .input, .select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0b0b0e;
+      color: var(--text);
+      font-size: 0.84rem;
     }
 
-    .footer-inner {
+    .chip-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 6px;
       flex-wrap: wrap;
+      margin-top: 6px;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid, .grid-3, .gallery-grid {
+    .hour-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-box {
+      background: #0c0c10;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px;
+      font-size: 0.78rem;
+      color: #d4d4d8;
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid, .grid-3, .grid-2 {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <div class="promo-bar">
+    <strong>Community Promo:</strong> Top 3 Players every Open Play get 1 Free Open Play!
+    <a href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay &rarr;</a>
+    <a href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join PICKLEHOLIC TAGUIG on Reclub &rarr;</a>
+  </div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="./index.html">
         <img class="brand-logo" src="Pickleholic%20Logo.png" alt="Pickleholic Logo" />
-        <span class="brand-title">
+        <span class="brand-text">
           PICKLEHOLIC
-          <span>Shell Cayetano Blvd, Taguig</span>
+          <span>TAGUIG CITY</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a class="nav-link booking-tab" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
-        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-queue">2. Open Play Queue</a>
-        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-waiver">3. Waiver</a>
-        <a class="nav-link" href="#rates">Rates</a>
-        <a class="nav-link" href="#venue">Courts &amp; Venue</a>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a class="nav-item booking-highlight" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
+        <a class="nav-item" href="#facility">Courts &amp; Facility</a>
+        <a class="nav-item" href="#rates">Court Rental &amp; Play</a>
+        <a class="nav-item" href="#how-to-book">How to Book</a>
+        <a class="nav-item" href="#faq">FAQ</a>
+        <a class="nav-item" href="#contact">Location &amp; Contact</a>
       </nav>
 
-      <div class="nav-cta">
-        <a class="btn btn-primary" href="./pickleholic-taguig-webapp.html">Book a Court</a>
-        <a class="btn btn-secondary" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Messenger</a>
+      <div class="header-actions">
+        <a class="btn btn-dark" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Message FB</a>
+        <a class="btn btn-red" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join Reclub</a>
       </div>
     </div>
   </header>
-
-  <div class="quick-strip">
-    <div class="container quick-strip-inner">
-      <div class="quick-links">
-        <a class="quick-chip highlight" href="./pickleholic-taguig-webapp.html">Open Court Matrix &amp; Booking</a>
-        <a class="quick-chip" href="./pickleholic-taguig-webapp.html#view-queue">Join Open Play Queue</a>
-        <a class="quick-chip" href="./pickleholic-taguig-webapp.html#view-waiver">Sign Waiver</a>
-      </div>
-      <div>3 Indoor Courts &bull; On-Site Paddles &bull; Next to Shell</div>
-    </div>
-  </div>
 
   <main>
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badges">
-            <span class="pill green">3 Indoor Pickleball Courts</span>
-            <span class="pill amber">Peak (6PM–11PM): &#8369;900/hr</span>
-            <span class="pill blue">On-Site Paddles &bull; Next to Shell</span>
+          <div class="loc-pill">
+            <span class="loc-dot"></span>
+            Shell Cayetano Boulevard, Taguig City
           </div>
-          <h1>Covered Indoor Pickleball in Taguig City</h1>
-          <p>
-            Play rain or shine at Pickleholic Taguig along Cayetano Boulevard. Reserve private court slots, join Open Play rotation, sign your digital waiver, and grab drinks or snacks right beside Shell.
+
+          <div class="tagline">Faster serves. Louder rallies. Stronger players.</div>
+          <h1>Play in Style on <span class="accent">Three Standard Courts.</span></h1>
+          <p class="hero-desc">
+            Indoor pickleball facility at Pickleholic Taguig. Book private court rentals or join Open Play and Graveyard Open Play sessions with our 5,187-member Reclub community.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay (Live Matrix)</a>
-            <a class="btn btn-secondary" href="#rates">View Court Rates</a>
+
+          <div class="cta-row">
+            <a class="btn btn-red" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
+            <a class="btn btn-dark" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join on Reclub</a>
+            <a class="btn btn-dark" href="#rates">View Court Rental Rates</a>
+            <a class="btn btn-dark" href="#contact">Location &amp; Contact</a>
           </div>
-          <div class="hero-note">
-            <strong>Court Assignment Notice:</strong> Court numbers selected or requested are subject to live floor availability and staff/admin confirmation prior to play.
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-val">3 Standard Courts</div>
+              <div class="stat-sub">Covered Indoor Arena</div>
+            </div>
+            <div>
+              <div class="stat-val">&#8369;700 / &#8369;900 per hr</div>
+              <div class="stat-sub">Non-Peak &amp; Peak (6PM–11PM)</div>
+            </div>
+            <div>
+              <div class="stat-val">Always Open</div>
+              <div class="stat-sub">Reclub: @pickleholic-taguig</div>
+            </div>
           </div>
         </div>
 
-        <div class="hero-media">
-          <img src="court.jpg" alt="Pickleholic Taguig Indoor Court" />
-          <div class="hero-media-bar">
-            <span><strong>Shell Cayetano Blvd, Taguig</strong> &bull; 3 Indoor Courts</span>
-            <img src="pickleholic_transparent_hard_rally.gif" alt="Pickleball Rally" style="height:32px; width:auto;" />
+        <div class="showcase-card">
+          <div class="showcase-head">
+            <span>PICKLEHOLIC TAGUIG INDOOR COURTS</span>
+            <span class="always-open-pill">&bull; Always Open</span>
+          </div>
+
+          <div class="preview-stage">
+            <img id="heroMainImg" src="side%20court.jpg" alt="Pickleholic Taguig Indoor Court" />
+            <a class="view-larger-btn" id="viewLargerLink" href="side%20court.jpg" target="_blank" rel="noopener noreferrer">View Larger</a>
+          </div>
+
+          <div class="thumbs-row">
+            <button type="button" class="thumb-btn" data-src="court.jpg" data-label="Main Court">
+              <img src="court.jpg" alt="Main Court" />
+              <div class="thumb-label">Main Court</div>
+            </button>
+            <button type="button" class="thumb-btn" data-src="court2.jpg" data-label="Court View 2">
+              <img src="court2.jpg" alt="Court View 2" />
+              <div class="thumb-label">Court View 2</div>
+            </button>
+            <button type="button" class="thumb-btn active" data-src="side%20court.jpg" data-label="Side Court">
+              <img src="side%20court.jpg" alt="Side Court" />
+              <div class="thumb-label">Side Court</div>
+            </button>
+          </div>
+
+          <div class="mini-rates">
+            <div class="mini-tile">
+              <small>Courts Available</small>
+              <strong>3 Standard Indoor Courts</strong>
+            </div>
+            <div class="mini-tile">
+              <small>Peak Rental (6PM–11PM)</small>
+              <strong>&#8369;900 / hour</strong>
+            </div>
+            <div class="mini-tile">
+              <small>Non-Peak Rental</small>
+              <strong>&#8369;700 / hour</strong>
+            </div>
+            <div class="mini-tile">
+              <small>Exceeding Pax</small>
+              <strong>&#8369;50 / head</strong>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="rates">
+    <section class="sec" id="facility">
       <div class="container">
-        <div class="sec-head">
-          <h2>Simple Hourly Court Rates</h2>
-          <p>Transparent hourly pricing for private court bookings and group play.</p>
-        </div>
+        <h2 class="sec-title">Courts &amp; Facility</h2>
+        <p class="sec-sub">Three indoor courts at Shell Cayetano Boulevard with on-site paddle support and next-door Shell store access.</p>
         <div class="grid-3">
           <div class="card">
-            <span class="pill">Non-Peak Hours</span>
-            <div class="price-big">&#8369;700 <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">/ hour</span></div>
-            <p>Available outside peak evening hours across Courts 1–3. Great for daytime and late-night sessions.</p>
+            <h3 style="margin-bottom:6px;">3 Covered Indoor Courts</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Play anytime regardless of weather, with evening peak and flexible off-peak hours.</p>
           </div>
           <div class="card">
-            <span class="pill amber">Peak Hours (6PM–11PM)</span>
-            <div class="price-big" style="color:#fbbf24;">&#8369;900 <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">/ hour</span></div>
-            <p>Evening prime-time slots from 6:00 PM to 11:00 PM. Confirm details before payment reference submission.</p>
+            <h3 style="margin-bottom:6px;">Open Play &amp; Graveyard Sessions</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Join hosted rotation games or book private court hours for your group via the booking web app or Reclub.</p>
           </div>
           <div class="card">
-            <span class="pill blue">Group Pax &amp; Gear</span>
-            <div class="price-big">&#8369;50 <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">/ exceeding head</span></div>
-            <p>Up to 8 players per court (3-court blocks have open group capacity). Paddle rentals available on-site.</p>
+            <h3 style="margin-bottom:6px;">On-Site Gear &amp; Shell Next Door</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Paddles available on-site, plus snacks, drinks, and station convenience right beside the courts.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="venue">
+    <section class="sec" id="rates">
       <div class="container">
-        <div class="sec-head">
-          <h2>Indoor Courts &amp; Venue Convenience</h2>
-          <p>All-weather indoor play with on-site paddle rentals and next-door Shell station convenience.</p>
+        <h2 class="sec-title">Court Rental &amp; Play Rates</h2>
+        <p class="sec-sub">Standard hourly rates for private court bookings and group play.</p>
+        <div class="grid-3">
+          <div class="card">
+            <small style="color:var(--muted); font-weight:700;">Non-Peak Rental</small>
+            <div style="font-size:1.5rem; font-weight:800; margin:6px 0;">&#8369;700 / hour</div>
+            <p style="font-size:0.84rem; color:var(--muted);">Standard daytime and late-night court rental rate.</p>
+          </div>
+          <div class="card">
+            <small style="color:#fbbf24; font-weight:700;">Peak Rental (6:00 PM – 11:00 PM)</small>
+            <div style="font-size:1.5rem; font-weight:800; margin:6px 0; color:#fbbf24;">&#8369;900 / hour</div>
+            <p style="font-size:0.84rem; color:var(--muted);">Prime evening court hours across Courts 1–3.</p>
+          </div>
+          <div class="card">
+            <small style="color:#7dd3fc; font-weight:700;">Exceeding Pax Fee</small>
+            <div style="font-size:1.5rem; font-weight:800; margin:6px 0;">&#8369;50 / head</div>
+            <p style="font-size:0.84rem; color:var(--muted);">Applies beyond standard per-court group headcount; final court assignment confirmed by staff/admin.</p>
+          </div>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-item">
-            <img src="court.jpg" alt="Main Indoor Court" />
-            <div class="gallery-cap">Main Indoor Court &bull; Covered Play</div>
+      </div>
+    </section>
+
+    <section class="sec" id="how-to-book">
+      <div class="container">
+        <h2 class="sec-title">How to Book</h2>
+        <p class="sec-sub">Use the full <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">1. Booking &amp; Pay</a> web app for the slot matrix, queue, and waiver, or build a quick message below.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="container">
+        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:5px; font-size:0.95rem;">Are court numbers guaranteed upon selection?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Exact court numbers are subject to live floor availability and staff/admin confirmation prior to play.</p>
           </div>
-          <div class="gallery-item">
-            <img src="court2.jpg" alt="Second Indoor Court View" />
-            <div class="gallery-cap">Court Layout &amp; Lighting</div>
+          <div class="card">
+            <h3 style="margin-bottom:5px; font-size:0.95rem;">Where can I book slots, manage Open Play queue, and sign waivers?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Click <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">1. Booking &amp; Pay</a> in the top menu to open the full web app.</p>
           </div>
-          <div class="gallery-item">
-            <img src="side%20court.jpg" alt="Side Court and Arena Access" />
-            <div class="gallery-cap">Side Court &bull; Near Shell Store &amp; Parking</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="contact">
+      <div class="container grid-2">
+        <div class="card">
+          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Pickleholic Taguig</h2>
+
+          <div class="info-label">LOCATION</div>
+          <div class="info-val">Shell Cayetano Boulevard, Taguig City</div>
+
+          <div class="info-label">OPERATING HOURS</div>
+          <div class="info-val">Always Open (Peak Court Rental: 6:00 PM – 11:00 PM)</div>
+
+          <div class="info-label">EMAIL</div>
+          <div class="info-val">pickleholic.taguig@gmail.com</div>
+
+          <div class="info-label">RECLUB CLUB</div>
+          <div class="info-val">reclub.co/clubs/@pickleholic-taguig</div>
+
+          <div class="social-links">
+            <a class="btn btn-dark" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">FB: Pickleholic Taguig</a>
+            <a class="btn btn-dark" href="https://www.tiktok.com/@pickleholic_taguig" target="_blank" rel="noopener noreferrer">TikTok: @pickleholic_taguig</a>
+            <a class="btn btn-dark" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Reclub Club</a>
+            <a class="btn btn-dark" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">Google Maps</a>
           </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.1rem; font-weight:800; margin-bottom:2px;">Quick Booking Message Builder</h2>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Generate a clean booking message and copy it for Messenger.</p>
+
+          <div class="field">
+            <label for="qbName">Your Name / Group</label>
+            <input type="text" class="input" id="qbName" placeholder="e.g. Carlo Santos" />
+          </div>
+
+          <div class="field">
+            <label for="qbType">Session / Rental Type</label>
+            <select class="select" id="qbType">
+              <option value="Court Rental - Non-Peak (P700/hr)">Non-Peak Court Rental (&#8369;700/hr)</option>
+              <option value="Court Rental - Peak (P900/hr)">Peak Court Rental 6PM–11PM (&#8369;900/hr)</option>
+              <option value="Open Play Session">Open Play Session</option>
+            </select>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="qbDate">Preferred Date</label>
+              <input type="date" class="input" id="qbDate" />
+            </div>
+            <div class="field">
+              <label for="qbHours">Start Time &amp; Hours</label>
+              <select class="select" id="qbHours">
+                <option value="1 hr">1 hr</option>
+                <option value="2 hrs" selected>2 hrs</option>
+                <option value="3 hrs">3 hrs</option>
+              </select>
+              <div class="chip-row">
+                <button type="button" class="hour-chip" data-hrs="1 hr">1 hr</button>
+                <button type="button" class="hour-chip" data-hrs="2 hrs">2 hrs</button>
+                <button type="button" class="hour-chip" data-hrs="3 hrs">3 hrs</button>
+                <button type="button" class="hour-chip" data-hrs="6:00 PM (2h)">6:00 PM (2h)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="qbCourts">Courts Needed</label>
+              <select class="select" id="qbCourts">
+                <option value="1 Court (Max 8 pax)" selected>1 Court (Max 8 pax)</option>
+                <option value="2 Courts (Max 16 pax)">2 Courts (Max 16 pax)</option>
+                <option value="3 Courts">3 Courts</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qbPax">Number of Players (Pax)</label>
+              <input type="text" class="input" id="qbPax" placeholder="e.g. 8" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="qbNote">Gear / Custom Request / Payment Note</label>
+            <input type="text" class="input" id="qbNote" placeholder="e.g. Paddle inquiry, beginner group, ready for payment confirmation" />
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.72rem; font-weight:800; color:var(--dim); letter-spacing:0.05em;">
+            <span>LIVE MESSAGE PREVIEW</span>
+            <button type="button" id="qbResetBtn" style="background:none; border:none; color:#a1a1aa; font-weight:700; cursor:pointer;">Reset</button>
+          </div>
+          <div class="preview-box" id="qbPreview">Hi Pickleholic Taguig! Booking inquiry:
+- Name / Group: Player
+- Type: Court Rental - Non-Peak (P700/hr)
+- Date: Flexible date
+- Time / Hours: 2 hrs</div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div><strong>Pickleholic Taguig</strong> &bull; Shell Cayetano Blvd, Taguig City</div>
-      <div style="display:flex; gap:14px; flex-wrap:wrap;">
-        <a href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
-        <a href="./pickleholic-taguig-webapp.html#view-waiver">Digital Waiver</a>
-        <a href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Messenger</a>
-      </div>
-    </div>
-  </footer>
+  <script>
+    (function () {
+      const mainImg = document.getElementById("heroMainImg");
+      const viewBtn = document.getElementById("viewLargerLink");
+      document.querySelectorAll(".thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const src = btn.getAttribute("data-src");
+          mainImg.src = src;
+          viewBtn.href = src;
+          document.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      const nameEl = document.getElementById("qbName");
+      const typeEl = document.getElementById("qbType");
+      const dateEl = document.getElementById("qbDate");
+      const hoursEl = document.getElementById("qbHours");
+      const courtsEl = document.getElementById("qbCourts");
+      const paxEl = document.getElementById("qbPax");
+      const noteEl = document.getElementById("qbNote");
+      const previewEl = document.getElementById("qbPreview");
+
+      function updatePreview() {
+        const name = (nameEl.value || "").trim() || "Player";
+        const type = typeEl.value;
+        const dt = dateEl.value || "Flexible date";
+        const hrs = hoursEl.value;
+        const courts = courtsEl.value;
+        const pax = (paxEl.value || "").trim();
+        const note = (noteEl.value || "").trim();
+
+        const lines = [
+          "Hi Pickleholic Taguig! Booking inquiry:",
+          "- Name / Group: " + name,
+          "- Type: " + type,
+          "- Date: " + dt,
+          "- Time / Hours: " + hrs,
+          "- Courts: " + courts
+        ];
+        if (pax) lines.push("- Players (Pax): " + pax);
+        if (note) lines.push("- Note: " + note);
+        previewEl.textContent = lines.join("
+");
+      }
+
+      [nameEl, typeEl, dateEl, hoursEl, courtsEl, paxEl, noteEl].forEach((el) => {
+        el.addEventListener("input", updatePreview);
+        el.addEventListener("change", updatePreview);
+      });
+
+      document.querySelectorAll(".hour-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const val = chip.getAttribute("data-hrs");
+          let opt = Array.from(hoursEl.options).find((o) => o.value === val);
+          if (!opt) {
+            opt = document.createElement("option");
+            opt.value = val;
+            opt.textContent = val;
+            hoursEl.appendChild(opt);
+          }
+          hoursEl.value = val;
+          updatePreview();
+        });
+      });
+
+      document.getElementById("qbResetBtn").addEventListener("click", () => {
+        nameEl.value = "";
+        typeEl.selectedIndex = 0;
+        dateEl.value = "";
+        hoursEl.value = "2 hrs";
+        courtsEl.selectedIndex = 0;
+        paxEl.value = "";
+        noteEl.value = "";
+        updatePreview();
+      });
+    })();
+  </script>
 </body>
 </html>
