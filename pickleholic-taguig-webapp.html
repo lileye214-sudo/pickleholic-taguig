@@ -324,7 +324,7 @@
 
     .rules-box ul {
       padding-left: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 0;
     }
 
     .rules-box li {
@@ -332,44 +332,8 @@
       font-size: 0.9rem;
     }
 
-    .link-edit {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-    }
-
-    .link-edit label {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .link-edit input {
-      flex: 1 1 220px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.85rem;
-    }
-
-    .link-edit button {
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .link-edit button:hover {
-      border-color: var(--lime);
+    .rules-box li:last-child {
+      margin-bottom: 0;
     }
 
     footer {
@@ -425,9 +389,6 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a id="mainPageLink" href="../">Main Page</a>
-        <a href="#calculator">Rates &amp; Split</a>
-        <a href="#queue">Open Play</a>
-        <a href="#rules">Rules &amp; Guide</a>
         <a id="topCourtMasterLink" class="primary" href="https://example.com/court-master" target="_blank" rel="noopener noreferrer">Court Master</a>
         <a id="messengerLink" class="danger-cta" href="https://m.me/" target="_blank" rel="noopener noreferrer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -584,12 +545,6 @@
         <li>Pause play briefly if a ball rolls onto an adjacent court.</li>
         <li>Confirm your final court number, schedule, and payment on Court Master or with staff.</li>
       </ul>
-
-      <div class="link-edit">
-        <label for="courtMasterUrlInput">Court Master Link:</label>
-        <input id="courtMasterUrlInput" type="url" value="https://example.com/court-master" placeholder="https://..." />
-        <button id="updateLinkBtn" type="button">Update Link</button>
-      </div>
     </section>
 
     <footer>
@@ -617,11 +572,6 @@
     const activePerRoundEl = document.getElementById("activePerRound");
     const waitingCountEl = document.getElementById("waitingCount");
     const estWaitTimeEl = document.getElementById("estWaitTime");
-
-    const courtMasterUrlInput = document.getElementById("courtMasterUrlInput");
-    const updateLinkBtn = document.getElementById("updateLinkBtn");
-    const topCourtMasterLink = document.getElementById("topCourtMasterLink");
-    const calcCourtMasterLink = document.getElementById("calcCourtMasterLink");
 
     function formatPeso(amount) {
       return "₱" + Math.round(amount).toLocaleString("en-PH");
@@ -660,20 +610,6 @@
       estWaitTimeEl.textContent = waiting === 0 ? "No wait (all playing)" : `~${waitMins} mins`;
     }
 
-    function applyCourtMasterLink() {
-      const raw = courtMasterUrlInput.value.trim();
-      if (!raw) return;
-      try {
-        const parsed = new URL(raw);
-        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-          topCourtMasterLink.href = parsed.href;
-          calcCourtMasterLink.href = parsed.href;
-        }
-      } catch (_) {
-        // Keep existing valid URL if input is incomplete
-      }
-    }
-
     [rateWindowEl, hoursEl, playersEl, basePaxEl].forEach((el) => {
       el.addEventListener("input", updateCalculator);
       el.addEventListener("change", updateCalculator);
@@ -683,8 +619,6 @@
       el.addEventListener("input", updateQueue);
       el.addEventListener("change", updateQueue);
     });
-
-    updateLinkBtn.addEventListener("click", applyCourtMasterLink);
 
     updateCalculator();
     updateQueue();
