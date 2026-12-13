@@ -797,6 +797,7 @@
 
           <div class="summary-box" id="bookingSummary">
             <div class="summary-line"><span>Selected Slots</span><strong id="sumSlots">None</strong></div>
+            <div class="summary-line"><span>Court Cap (1C: 8 / 2C: 16 / 3C: No Max)</span><strong id="sumPaxCap">Select a slot</strong></div>
             <div class="summary-line"><span>Court Subtotal</span><strong id="sumCourtTotal">&#8369;0</strong></div>
             <div class="summary-line"><span>Exceeding Pax Fee (&#8369;50/head)</span><strong id="sumPaxFee">&#8369;0</strong></div>
             <div class="summary-line summary-total"><span>Estimated Total</span><span id="sumGrandTotal">&#8369;0</span></div>
@@ -1209,6 +1210,7 @@
     function updateSummary() {
       const countEl = document.getElementById("selectedCountPill");
       const slotsEl = document.getElementById("sumSlots");
+      const capEl = document.getElementById("sumPaxCap");
       const courtTotalEl = document.getElementById("sumCourtTotal");
       const paxFeeEl = document.getElementById("sumPaxFee");
       const grandEl = document.getElementById("sumGrandTotal");
@@ -1218,6 +1220,7 @@
 
       if (!selectedSlots.length) {
         slotsEl.textContent = "None";
+        if (capEl) capEl.textContent = "Select a slot";
         courtTotalEl.textContent = "₱0";
         paxFeeEl.textContent = "₱0";
         grandEl.textContent = "₱0";
@@ -1230,6 +1233,9 @@
 
       const courtSubtotal = selectedSlots.reduce((sum, s) => sum + s.rate, 0);
       const distinctCourts = new Set(selectedSlots.map((s) => s.court)).size;
+      if (capEl) {
+        capEl.textContent = distinctCourts >= 3 ? "No Max (3 Courts)" : ("Max " + (distinctCourts * 8) + " players (" + distinctCourts + "C)");
+      }
       const pax = Math.max(1, parseInt(document.getElementById("custPax").value, 10) || 1);
       const paxFee = computePaxSurcharge(distinctCourts, pax);
       const total = courtSubtotal + paxFee;
