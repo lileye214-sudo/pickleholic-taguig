@@ -1497,7 +1497,7 @@
         return;
       }
       box.innerHTML = appState.bookings.map((b) => (
-        '<div class="queue-item"><div><strong>' + escapeHTML(b.customer) + '</strong> &bull; ' + escapeHTML(b.date) + ' &bull; C' + escapeHTML(b.court) + ' (' + escapeHTML(b.slot) + ') <span class="pill">' + escapeHTML(b.status) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="deleteBookingEntry('" + escapeHTML(b.id) + "')">Delete</button></div>'
+        '<div class="queue-item"><div><strong>' + escapeHTML(b.customer) + '</strong> &bull; ' + escapeHTML(b.date) + ' &bull; C' + escapeHTML(b.court) + ' (' + escapeHTML(b.slot) + ') <span class="pill">' + escapeHTML(b.status) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="deleteBookingEntry(&quot;' + escapeHTML(b.id) + '&quot;)">Delete</button></div>'
       )).join("");
     }
 
