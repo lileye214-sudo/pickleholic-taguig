@@ -3,168 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pickleholic Taguig | Court Booking, Open Play Queue &amp; Arena Web App</title>
-  <meta name="description" content="Pickleholic Taguig Web App — Live Court Availability, Recurring Block Bookings, Automated Payment Setup, Split-Bill Calculator, Open Play Queue Board, Digital Waiver, and Tournaments." />
+  <title>Pickleholic Taguig | Live Court Booking, Queue &amp; Arena Web App</title>
   <link rel="icon" type="image/png" href="Pickleholic%20Logo.png" />
   <style>
     :root {
-      --bg-page: #0a0a0b;
-      --bg-surface: #141416;
-      --bg-subtle: #1e1e22;
-      --bg-dark: #09090b;
-      --bg-dark-card: #1c1c20;
-      --text-primary: #f4f4f6;
-      --text-secondary: #b4b4bc;
-      --text-muted: #8a8a93;
-      --border-light: #27272c;
-      --brand-red: #ef4444;
-      --brand-red-dark: #dc2626;
-      --brand-red-soft: rgba(239, 68, 68, 0.14);
-      --accent-green: #22c55e;
-      --accent-green-soft: rgba(34, 197, 94, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
-      --accent-blue: #3b82f6;
-      --accent-blue-soft: rgba(59, 130, 246, 0.14);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.65);
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --bg: #09090b;
+      --panel: #121216;
+      --panel-2: #18181d;
+      --line: #27272e;
+      --line-soft: #1f1f25;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
 
     .container {
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
-    /* Navbar */
-    .navbar {
+    /* Top Navbar */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 15, 18, 0.95);
+      background: rgba(12, 12, 15, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--line);
     }
 
-    .navbar-inner {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       min-height: 66px;
       gap: 12px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       padding: 6px 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
       flex-shrink: 0;
     }
 
-    .brand-badge {
-      height: 44px;
-      min-width: 44px;
-      background: transparent;
-      border-radius: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      color: #fff;
-      flex-shrink: 0;
-      overflow: visible;
-    }
-
-    .brand-badge img {
-      height: 100%;
+    .brand-logo {
+      height: 40px;
       width: auto;
-      max-width: 130px;
       object-fit: contain;
+      display: block;
       background: transparent;
+      border: none;
+      border-radius: 0;
     }
 
-    .brand-text span {
+    .brand-title span {
       display: block;
       font-size: 0.7rem;
       font-weight: 700;
-      color: var(--brand-red);
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: var(--red);
       line-height: 1.1;
     }
 
-    .nav-tabs {
+    .app-tabs {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex: 1 1 auto;
+      gap: 6px;
       flex-wrap: nowrap;
-      gap: 4px;
+      overflow-x: auto;
       padding: 2px 0;
-      min-width: 0;
     }
 
-    .nav-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 6px 9px;
+    .app-tab {
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.16s ease;
+      transition: all 0.15s ease;
     }
 
-    .nav-tab:hover {
-      color: var(--text-primary);
-      background: #1c1c20;
+    .app-tab:hover {
+      color: var(--text);
+      background: var(--panel-2);
     }
 
-    .nav-tab.active {
-      background: var(--brand-red-soft);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+    .app-tab.active {
+      color: #fff;
+      background: var(--panel-2);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
-    .nav-actions {
+    .top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -176,451 +144,435 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
       font-weight: 700;
-      cursor: pointer;
       border: 1px solid transparent;
-      transition: 0.16s ease;
+      cursor: pointer;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
     .btn-primary {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
     }
 
     .btn-secondary {
-      background: #1c1c20;
-      color: #e4e4e7;
-      border-color: #323238;
+      background: var(--panel-2);
+      color: var(--text);
+      border-color: var(--line);
     }
 
     .btn-secondary:hover {
-      background: #27272c;
-      border-color: #52525b;
+      background: #23232a;
+      border-color: #3f3f49;
     }
 
-    .btn-green {
-      background: rgba(34, 197, 94, 0.16);
+    .btn-success {
+      background: rgba(34, 197, 94, 0.18);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.4);
+      border-color: rgba(34, 197, 94, 0.45);
     }
 
-    .btn-green:hover {
-      background: #16a34a;
-      color: #fff;
+    .btn-success:hover {
+      background: rgba(34, 197, 94, 0.28);
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      font-size: 0.76rem;
       border-radius: 7px;
     }
 
-    /* App Banner / Status Strip */
+    /* Info Strip */
     .status-strip {
-      background: #111114;
-      border-bottom: 1px solid var(--border-light);
-      padding: 10px 0;
-      font-size: 0.82rem;
+      background: #0e0e12;
+      border-bottom: 1px solid var(--line-soft);
+      padding: 9px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .status-strip-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .status-badges {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
     }
 
-    .pill-green {
-      background: var(--accent-green-soft);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-    }
+    .pill.green { background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .pill.amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.42); }
+    .pill.blue { background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .pill.red { background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    .pill-red {
-      background: var(--brand-red-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .pill-amber {
-      background: var(--accent-amber-soft);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .pill-blue {
-      background: var(--accent-blue-soft);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-    }
-
-    /* Views */
-    .app-view {
-      display: none;
-      padding: 28px 0 64px;
-    }
-
-    .app-view.active {
-      display: block;
-    }
+    /* Sections & Cards */
+    main { padding: 26px 0 64px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
 
     .section-head {
+      margin-bottom: 18px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .kicker {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-red);
-      margin-bottom: 4px;
+      flex-wrap: wrap;
     }
 
     .section-head h1, .section-head h2 {
-      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+      margin-bottom: 4px;
     }
 
     .section-head p {
-      color: var(--text-secondary);
+      color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .grid-2-eq {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-sub {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    /* Forms */
-    .form-group {
-      margin-bottom: 13px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid #323238;
-      background: #0e0e11;
-      color: var(--text-primary);
-      font-size: 0.88rem;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--brand-red);
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    /* Court Availability Matrix */
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
       margin-bottom: 14px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
     }
 
-    .legend-dot {
-      display: inline-block;
+    .notice-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .notice-box.info {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .notice-box.success {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #bbf7d0;
+    }
+
+    /* Booking Grid Layout */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
       width: 10px;
       height: 10px;
       border-radius: 3px;
-      margin-right: 5px;
+      display: inline-block;
     }
 
-    .matrix-wrap {
+    .dot.avail { background: var(--green); }
+    .dot.selected { background: var(--red); }
+    .dot.openplay { background: var(--blue); }
+    .dot.reserved { background: #52525b; }
+
+    .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: #101013;
+      border: 1px solid var(--line);
+      border-radius: 11px;
     }
 
-    .matrix-table {
+    table.matrix {
       width: 100%;
       border-collapse: collapse;
-      min-width: 580px;
       font-size: 0.82rem;
+      min-width: 540px;
     }
 
-    .matrix-table th, .matrix-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid #222227;
-      border-right: 1px solid #1d1d22;
+    table.matrix th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
       text-align: center;
     }
 
-    .matrix-table th {
-      background: #18181c;
-      color: var(--text-primary);
-      font-weight: 800;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    table.matrix th:first-child,
+    table.matrix td:first-child {
+      text-align: left;
+      padding-left: 11px;
+      white-space: nowrap;
     }
 
-    .matrix-table td:first-child {
-      text-align: left;
-      font-weight: 700;
-      color: var(--text-primary);
-      background: #131317;
+    table.matrix td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    table.matrix tr:last-child td { border-bottom: none; }
+
+    .rate-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
       white-space: nowrap;
+    }
+
+    .rate-badge.nonpeak {
+      background: rgba(161, 161, 170, 0.14);
+      color: #d4d4d8;
+      border: 1px solid rgba(161, 161, 170, 0.28);
+    }
+
+    /* Crisp Amber / Gold Peak Rate Tier Badge */
+    .rate-badge.peak {
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.55);
     }
 
     .slot-btn {
       width: 100%;
-      padding: 7px 8px;
+      padding: 6px 8px;
       border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
       border: 1px solid transparent;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: 0.14s ease;
+      transition: transform 0.1s ease, filter 0.12s ease;
     }
 
-    .slot-avail {
-      background: rgba(34, 197, 94, 0.12);
+    .slot-btn:active { transform: scale(0.98); }
+
+    .slot-btn.avail {
+      background: rgba(34, 197, 94, 0.14);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.3);
+      border-color: rgba(34, 197, 94, 0.35);
     }
 
-    .slot-avail:hover {
+    .slot-btn.avail:hover {
       background: rgba(34, 197, 94, 0.25);
     }
 
-    .slot-selected {
-      background: var(--brand-red);
+    .slot-btn.selected {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
       color: #fff;
-      border-color: #fca5a5;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+      border-color: #f87171;
     }
 
-    .slot-reserved {
-      background: #232329;
-      color: #71717a;
-      border-color: #2e2e36;
+    .slot-btn.openplay {
+      background: var(--blue-soft);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
       cursor: not-allowed;
     }
 
-    .slot-pending {
-      background: var(--accent-amber-soft);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.35);
+    .slot-btn.reserved {
+      background: #222228;
+      color: var(--dim);
+      border-color: #32323b;
       cursor: not-allowed;
     }
 
-    .slot-openplay {
-      background: var(--accent-blue-soft);
-      color: #93c5fd;
-      border-color: rgba(59, 130, 246, 0.35);
-      cursor: not-allowed;
-    }
-
-    /* Payment Cards & QR */
-    .pay-method-grid {
+    /* Checkout & Confirmation Flow */
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .pay-option {
-      background: #1a1a1f;
-      border: 1px solid #2e2e36;
-      border-radius: 9px;
-      padding: 10px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text-secondary);
-      transition: 0.15s ease;
-    }
-
-    .pay-option.active {
-      border-color: var(--brand-red);
-      background: rgba(239, 68, 68, 0.1);
-      color: var(--text-primary);
-    }
-
-    .pay-option strong {
+    .field { margin-bottom: 10px; }
+    .field label {
       display: block;
-      font-size: 0.82rem;
-      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .pay-option small {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .payment-box {
-      background: #111115;
-      border: 1px solid #2c2c34;
-      border-radius: 11px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .qr-preview-frame {
-      width: 150px;
-      height: 150px;
-      margin: 10px auto;
-      background: #fff;
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #09090b;
-      font-weight: 800;
-      font-size: 0.75rem;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .qr-preview-frame img {
+    .input, .select, .textarea {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0b0b0e;
+      color: var(--text);
+      font-size: 0.84rem;
     }
 
-    /* Summary Box */
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: #71717a;
+    }
+
     .summary-box {
-      background: #18181d;
-      border: 1px solid #2f2f37;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 13px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.82rem;
     }
 
     .summary-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 6px;
-      color: var(--text-secondary);
+      gap: 10px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .summary-line.total {
-      border-top: 1px solid #2f2f37;
-      padding-top: 8px;
-      margin-top: 8px;
-      font-weight: 800;
+    .summary-line:last-child { border-bottom: none; }
+    .summary-total {
       font-size: 0.96rem;
-      color: var(--text-primary);
+      font-weight: 800;
+      color: #fff;
+      padding-top: 6px;
     }
 
-    /* Open Play Queue Board */
-    .court-live-card {
-      background: #121216;
-      border: 1px solid #2a2a32;
-      border-radius: var(--radius-md);
-      padding: 16px;
+    .confirm-gate {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
     }
 
-    .court-live-card.playing {
-      border-color: var(--accent-green);
+    .confirm-gate.confirmed {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.45);
     }
 
-    .match-vs {
-      background: #1a1a20;
-      border-radius: 9px;
-      padding: 10px;
-      margin: 10px 0;
-      font-size: 0.84rem;
+    .payment-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0d0d11;
+      border: 1px solid var(--line);
+    }
+
+    .payment-panel.locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .pay-btn {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pay-btn.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* Queue & Other Tabs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .queue-item {
@@ -628,275 +580,178 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #19191e;
-      border: 1px solid #292930;
-      padding: 10px 12px;
+      padding: 9px 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-soft);
       border-radius: 9px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
-    /* Signature Pad */
-    .sig-pad-wrap {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid #323238;
+    .court-match-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px;
     }
 
-    canvas#waiverCanvas {
-      display: block;
-      width: 100%;
-      height: 150px;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    /* Tournament Bracket */
-    .bracket-grid {
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    .bracket-col h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--brand-red);
-      margin-bottom: 10px;
-    }
-
-    .match-card {
-      background: #18181d;
-      border: 1px solid #2b2b33;
+    .gallery-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
+      overflow: hidden;
     }
 
-    .match-team {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px solid #24242b;
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
     }
 
-    .match-team:last-child {
-      border-bottom: none;
+    .gallery-card .cap {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    /* Ticket Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.88);
+      background: rgba(0, 0, 0, 0.78);
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #141418;
-      border: 1px solid #32323a;
-      border-radius: 16px;
-      max-width: 520px;
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
       width: 100%;
-      padding: 22px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-md);
-    }
-
-    .ticket-card {
-      background: linear-gradient(180deg, #1b1b21 0%, #111115 100%);
-      border: 1px dashed #4b5563;
-      border-radius: 14px;
-      padding: 18px;
-      margin: 14px 0;
-    }
-
-    .ticket-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      word-break: break-word;
-    }
-
-    .ticket-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    /* Table */
-    .data-table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border-light);
-      border-radius: 11px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      text-align: left;
-    }
-
-    .data-table th, .data-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #222228;
-    }
-
-    .data-table th {
-      background: #18181d;
-      color: var(--text-primary);
-      font-size: 0.75rem;
-      text-transform: uppercase;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 120;
-      background: #18181d;
-      border: 1px solid var(--accent-green);
-      color: #f4f4f6;
-      padding: 12px 16px;
+      background: #141418;
+      color: #fff;
+      border: 1px solid rgba(34, 197, 94, 0.45);
       border-radius: 10px;
-      font-size: 0.85rem;
+      padding: 11px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow);
       display: none;
+      max-width: 340px;
     }
 
-    .toast.show {
-      display: block;
-    }
+    .toast.show { display: block; }
 
     @media (max-width: 960px) {
-      .grid-2, .grid-2-eq, .grid-3, .bracket-grid {
+      .booking-layout, .grid-2, .grid-3, .gallery-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 1080px) {
-      .navbar-inner {
-        flex-wrap: wrap;
-      }
-      .nav-tabs {
-        order: 3;
-        width: 100%;
-        flex: 1 1 100%;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        padding-top: 4px;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .form-row-2, .form-row-3, .pay-method-grid {
+    @media (max-width: 640px) {
+      .form-grid, .pay-methods {
         grid-template-columns: 1fr;
-      }
-      .navbar-inner {
-        height: auto;
-        padding: 10px 0;
-        flex-wrap: wrap;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="brand" href="#booking" onclick="switchView('booking'); return false;">
-        <span class="brand-badge">
-          <img src="Pickleholic%20Logo.png" alt="PH" onerror="this.style.display='none'; this.parentNode.textContent='PH';" />
-        </span>
-        <span class="brand-text">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" title="Back to Pickleholic Taguig Home">
+        <img class="brand-logo" src="Pickleholic%20Logo.png" alt="Pickleholic Logo" />
+        <span class="brand-title">
           PICKLEHOLIC
           <span>Taguig Arena Web App</span>
         </span>
       </a>
 
-      <nav class="nav-tabs" aria-label="App Modules">
-        <button type="button" class="nav-tab active" data-view="booking">1. Booking &amp; Pay</button>
-        <button type="button" class="nav-tab" data-view="queue">2. Queue</button>
-        <button type="button" class="nav-tab" data-view="waiver">3. Waiver</button>
-        <button type="button" class="nav-tab" data-view="events">4. Events</button>
-        <button type="button" class="nav-tab" data-view="guide">5. Guide</button>
-        <button type="button" class="nav-tab" data-view="admin" id="adminNavTab" style="display:none;">6. Admin &amp; Pay Setup</button>
+      <nav class="app-tabs" aria-label="App Sections">
+        <button type="button" class="app-tab active" data-view="booking">1. Booking &amp; Pay</button>
+        <button type="button" class="app-tab" data-view="queue">2. Open Play Queue</button>
+        <button type="button" class="app-tab" data-view="waiver">3. Waiver</button>
+        <button type="button" class="app-tab" data-view="guide">4. Arena &amp; Guide</button>
+        <button type="button" class="app-tab" data-view="admin">5. Admin &amp; Demo</button>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Reclub</a>
+      <div class="top-actions">
+        <a class="btn btn-secondary btn-sm" href="./index.html">Landing Page</a>
         <a class="btn btn-primary btn-sm" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Messenger</a>
       </div>
     </div>
   </header>
 
-  <!-- Live Facility Status Strip -->
   <div class="status-strip">
     <div class="container status-strip-inner">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="pill pill-green">&bull; 3 Indoor Courts Active</span>
-        <span style="color:var(--text-secondary);">Shell Cayetano Blvd, Taguig City</span>
+      <div class="status-badges">
+        <span class="pill green">3 Indoor Courts &bull; Shell Cayetano Blvd, Taguig</span>
+        <span class="pill amber">Peak (6PM–11PM): &#8369;900/hr</span>
+        <span class="pill">Non-Peak: &#8369;700/hr &bull; Exceeding Pax: &#8369;50/head</span>
+        <span class="pill blue">On-Site Paddles &amp; Next-Door Shell Store</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span style="color:var(--text-muted);">Non-Peak: <strong style="color:#fff;">&#8369;700/hr</strong></span>
-        <span style="color:var(--text-muted);">Peak (6PM–11PM): <strong style="color:#fca5a5;">&#8369;900/hr</strong></span>
-        <span style="color:var(--text-muted);">Exceeding Pax: <strong style="color:#fff;">&#8369;50/head</strong></span>
+      <div>
+        <span style="color:var(--dim);">Shortcut: <code>Ctrl+Shift+A</code> for Admin</span>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       VIEW 1: REAL-TIME COURT BOOKING, RECURRING, SPLIT-BILL & PAYMENT
-       ========================================================= -->
   <main class="container">
-    <section class="app-view active" id="view-booking">
+    <!-- TAB 1: BOOKING & PAY -->
+    <section class="tab-view active" id="view-booking">
       <div class="section-head">
         <div>
-          <span class="kicker">Live Court Reservation &amp; Split-Bill</span>
-          <h1>Book Indoor Courts &amp; Lock Your Slot</h1>
-          <p>Check live court availability across Courts 1–3, request single or recurring weekly block schedules, split costs per head, and pay via QRPh / E-Wallet / Gateway.</p>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <label for="bookingDatePicker" style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Date:</label>
-          <input type="date" id="bookingDatePicker" class="form-control" style="width:auto;" />
+          <h1>Book Indoor Courts &amp; Confirm Slot</h1>
+          <p>Select available slots, review &amp; confirm your details first, then proceed to payment reference hold.</p>
         </div>
       </div>
 
-      <div class="grid-2">
-        <!-- Left: Live Court Grid -->
+      <div class="notice-box">
+        <strong>Court Assignment Note:</strong> Exact court numbers shown or requested are subject to live floor availability and staff/admin confirmation prior to play to avoid schedule conflicts.
+      </div>
+
+      <div class="booking-layout">
+        <!-- Left: Matrix -->
         <div class="card">
           <div class="card-title">
-            <span>Live Court Availability Matrix</span>
-            <span class="pill pill-blue" id="selectedDateLabel">Today</span>
+            <span>Court Availability Matrix</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="date" class="input" id="bookingDate" style="width:auto; padding:5px 8px; font-size:0.78rem;" />
+              <button type="button" class="btn btn-secondary btn-sm" id="clearSelectionBtn">Clear Slots</button>
+            </div>
           </div>
-          <p class="card-sub">Tap any green <strong>Available</strong> slot to select or toggle it into your booking cart.</p>
+          <p class="card-sub">Green = Available private slot &bull; Blue = Sample Open Play block (can be toggled/cleared in Admin &amp; Demo)</p>
 
-          <div class="legend-row">
-            <span><i class="legend-dot" style="background:#22c55e;"></i>Available (Tap to Book)</span>
-            <span><i class="legend-dot" style="background:#ef4444;"></i>Selected</span>
-            <span><i class="legend-dot" style="background:#f59e0b;"></i>Pending Payment Hold</span>
-            <span><i class="legend-dot" style="background:#3b82f6;"></i>Reclub Open Play</span>
-            <span><i class="legend-dot" style="background:#52525b;"></i>Reserved</span>
+          <div class="legend">
+            <span class="legend-item"><i class="dot avail"></i> Available</span>
+            <span class="legend-item"><i class="dot selected"></i> Selected</span>
+            <span class="legend-item"><i class="dot openplay"></i> Open Play</span>
+            <span class="legend-item"><i class="dot reserved"></i> Reserved</span>
           </div>
 
-          <div class="matrix-wrap">
-            <table class="matrix-table" id="courtMatrixTable">
+          <div class="table-wrap">
+            <table class="matrix" id="matrixTable">
               <thead>
                 <tr>
                   <th>Time Slot</th>
@@ -906,628 +761,268 @@
                   <th>Court 3</th>
                 </tr>
               </thead>
-              <tbody id="courtMatrixBody"></tbody>
+              <tbody id="matrixBody"></tbody>
             </table>
-          </div>
-
-          <!-- Split-Bill / Ambagan Calculator Widget -->
-          <div style="margin-top:20px; background:#101014; border:1px solid #2b2b34; border-radius:12px; padding:16px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <strong style="font-size:0.95rem;">Group Ambagan / Split-Bill Calculator</strong>
-              <button type="button" class="btn btn-secondary btn-sm" id="copySplitBtn">Copy Breakdown for GC</button>
-            </div>
-            <div class="form-row-3">
-              <div class="form-group" style="margin-bottom:0;">
-                <label for="calcPlayers">Total Players (Pax)</label>
-                <input type="number" id="calcPlayers" class="form-control" min="1" max="60" value="8" />
-              </div>
-              <div class="form-group" style="margin-bottom:0;">
-                <label for="calcExtraAddons">Extra Balls / Misc (&#8369;)</label>
-                <input type="number" id="calcExtraAddons" class="form-control" min="0" step="50" value="0" />
-              </div>
-              <div class="form-group" style="margin-bottom:0;">
-                <label>Ambag Per Player</label>
-                <div id="perHeadDisplay" style="padding:9px 12px; border-radius:8px; background:var(--accent-green-soft); border:1px solid rgba(34,197,94,0.35); color:#86efac; font-weight:800; font-size:0.95rem;">
-                  &#8369;0 / head
-                </div>
-              </div>
-            </div>
-            <p id="paxPolicyHint" style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">
-              Policy: 1 Court max 8 pax | 2 Courts max 16 pax | 3 Courts no max | &#8369;50/head exceeding pax.
-            </p>
           </div>
         </div>
 
-        <!-- Right: Checkout, Recurring & Payment Module -->
+        <!-- Right: Details -> Confirmation Gate -> Payment -->
         <div class="card">
           <div class="card-title">
-            <span>Reservation &amp; Payment Checkout</span>
-            <span class="pill pill-red" id="selectedCountBadge">0 Slots</span>
+            <span>Reservation, Confirmation &amp; Payment</span>
+            <span class="pill" id="selectedCountPill">0 slots selected</span>
           </div>
-          <p class="card-sub">Complete player details, choose single or weekly block booking, and select payment mode.</p>
 
-          <form id="checkoutForm">
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="bookerName">Full Name / Group *</label>
-                <input type="text" id="bookerName" class="form-control" placeholder="e.g. Marco Reyes" required />
-              </div>
-              <div class="form-group">
-                <label for="bookerPhone">Mobile / Viber / Messenger *</label>
-                <input type="text" id="bookerPhone" class="form-control" placeholder="0917-XXX-XXXX" required />
-              </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custName">Player / Group Name *</label>
+              <input type="text" class="input" id="custName" placeholder="e.g. Marco Reyes" maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="custContact">Mobile / Viber / Messenger *</label>
+              <input type="text" class="input" id="custContact" placeholder="0917-XXX-XXXX" maxlength="60" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="custPax">Total Players (Pax)</label>
+              <input type="number" class="input" id="custPax" min="1" max="80" value="4" />
+            </div>
+            <div class="field">
+              <label for="extraBalls">Extra Balls / Gear Note</label>
+              <input type="text" class="input" id="extraBalls" placeholder="e.g. Need 2 paddle rentals" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="summary-box" id="bookingSummary">
+            <div class="summary-line"><span>Selected Slots</span><strong id="sumSlots">None</strong></div>
+            <div class="summary-line"><span>Court Subtotal</span><strong id="sumCourtTotal">&#8369;0</strong></div>
+            <div class="summary-line"><span>Exceeding Pax Fee (&#8369;50/head)</span><strong id="sumPaxFee">&#8369;0</strong></div>
+            <div class="summary-line summary-total"><span>Estimated Total</span><span id="sumGrandTotal">&#8369;0</span></div>
+            <div style="margin-top:6px; font-size:0.75rem; color:var(--muted);">
+              Ambagan / Split-Bill per player: <strong id="sumSplit" style="color:var(--text);">&#8369;0 / head</strong>
+            </div>
+          </div>
+
+          <!-- Step 1: Explicit Confirmation Button Before Proceeding to Payment -->
+          <div class="confirm-gate" id="confirmGateBox">
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:5px; color:#fca5a5;" id="confirmStatusLabel">
+              Step 1: Confirm Booking Details Before Payment
+            </div>
+            <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
+              Check your selected time, court, and player count. Final court assignment is confirmed by Pickleholic Taguig staff/admin.
+            </p>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="confirmDetailsBtn">
+              Confirm Booking Details &amp; Unlock Payment
+            </button>
+          </div>
+
+          <!-- Step 2: Payment & Reference Hold -->
+          <div class="payment-panel locked" id="paymentPanel">
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:8px; color:#86efac;">
+              Step 2: Payment Mode &amp; Reference Hold
+            </div>
+            <div class="pay-methods" id="payMethods">
+              <button type="button" class="pay-btn active" data-pay="QRPh / InstaPay">QRPh / InstaPay QR</button>
+              <button type="button" class="pay-btn" data-pay="GCash / Maya Direct">GCash / Maya Direct</button>
+              <button type="button" class="pay-btn" data-pay="Bank Transfer">Bank Transfer (BDO / BPI)</button>
+              <button type="button" class="pay-btn" data-pay="Pay at Venue / Admin">Pay at Venue / Admin Chat</button>
             </div>
 
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="bookerEmail">Email (For E-Ticket &amp; Reminder)</label>
-                <input type="email" id="bookerEmail" class="form-control" placeholder="player@email.com" />
-              </div>
-              <div class="form-group">
-                <label for="bookingMode">Booking Frequency</label>
-                <select id="bookingMode" class="form-control">
-                  <option value="single">One-Time Court Rental</option>
-                  <option value="recurring">Recurring Weekly Block Request</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="recurringOptionsBox" style="display:none; background:#19191f; border:1px solid #32323b; border-radius:9px; padding:11px; margin-bottom:13px;">
-              <div class="form-row-2">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label for="recurringWeeks">Number of Weeks</label>
-                  <select id="recurringWeeks" class="form-control">
-                    <option value="4">4 Weeks (1 Month)</option>
-                    <option value="8">8 Weeks (2 Months)</option>
-                    <option value="12">12 Weeks (3 Months)</option>
-                  </select>
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label for="recurringNote">Recurring Day Note</label>
-                  <input type="text" id="recurringNote" class="form-control" placeholder="e.g. Every Tuesday & Thursday" />
-                </div>
-              </div>
-            </div>
-
-            <!-- Summary Breakdown -->
-            <div class="summary-box">
-              <div id="selectedSlotsList" style="font-size:0.78rem; color:#fca5a5; margin-bottom:8px;">
-                No court slots selected yet. Tap green slots on the left.
-              </div>
-              <div class="summary-line">
-                <span>Court Rental Subtotal</span>
-                <strong id="courtSubtotalText">&#8369;0</strong>
-              </div>
-              <div class="summary-line">
-                <span>Exceeding Pax Surcharge (&#8369;50/head)</span>
-                <strong id="paxSurchargeText">&#8369;0</strong>
-              </div>
-              <div class="summary-line">
-                <span>Extra Balls / Misc</span>
-                <strong id="miscFeeText">&#8369;0</strong>
-              </div>
-              <div class="summary-line total">
-                <span>Total Booking Cost</span>
-                <span id="grandTotalText">&#8369;0</span>
-              </div>
-              <div class="summary-line" style="margin-top:6px; margin-bottom:0; color:#86efac;">
-                <span id="dueNowLabel">Amount Due Now (Lock Slot)</span>
-                <strong id="dueNowText">&#8369;0</strong>
-              </div>
-            </div>
-
-            <!-- Plug-and-Play Payment Selector -->
-            <div class="form-group">
-              <label>Select Payment Mode (Configured by Admin)</label>
-              <div class="pay-method-grid" id="payMethodGrid"></div>
-            </div>
-
-            <div class="payment-box" id="paymentInstructionsBox"></div>
-
-            <div id="proofInputsWrap">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="payRefNo">Payment Reference No.</label>
-                  <input type="text" id="payRefNo" class="form-control" placeholder="e.g. GCash / Maya Ref #" />
-                </div>
-                <div class="form-group">
-                  <label for="payReceiptFile">Upload Receipt Screenshot</label>
-                  <input type="file" id="payReceiptFile" class="form-control" accept="image/*" />
-                </div>
-              </div>
+            <div class="field">
+              <label for="payRef">Payment Reference No. / Note</label>
+              <input type="text" class="input" id="payRef" placeholder="Enter GCash/InstaPay ref or 'For admin confirm'" maxlength="60" />
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary" style="flex:1;">Confirm &amp; Generate E-Ticket</button>
-              <button type="button" class="btn btn-secondary" id="sendToMessengerBtn">Copy for Messenger</button>
+              <button type="button" class="btn btn-success" style="flex:1;" id="submitHoldBtn">Submit &amp; Hold Slot</button>
+              <button type="button" class="btn btn-secondary" id="copySummaryBtn">Copy Summary</button>
             </div>
-          </form>
+          </div>
+
+          <div id="recentHoldsBox" style="margin-top:14px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 2: OPEN PLAY QUEUEING & COURT-SIDE ROTATION BOARD
-         ========================================================= -->
-    <section class="app-view" id="view-queue">
+    <!-- TAB 2: OPEN PLAY QUEUE -->
+    <section class="tab-view" id="view-queue">
       <div class="section-head">
         <div>
-          <span class="kicker">Court-Side Rotation &amp; Levelling</span>
-          <h1>Open Play Queueing &amp; Match Board</h1>
-          <p>Smart paddle stack by skill level (Beginner, Intermediate, Advanced) with automatic 4-player court assignment and live match timers.</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm" onclick="autoAssignNextCourt()">Auto-Fill Next Available Court</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="resetDemoQueue()">Reset Demo Queue</button>
+          <h2>Open Play Queue &amp; Rotation Board</h2>
+          <p>Manage waiting players by level/rotation and assign 4-player doubles groups across Courts 1–3.</p>
         </div>
       </div>
 
-      <!-- 3 Live Courts Display -->
-      <div class="grid-3" style="margin-bottom:22px;" id="liveCourtsGrid"></div>
-
       <div class="grid-2">
-        <!-- Paddle Stack Queue -->
         <div class="card">
-          <div class="card-title">
-            <span>Waiting Paddle Stack (<span id="queueCountSpan">0</span> Players)</span>
-            <span class="pill pill-amber">Next 4 Up Highlighted</span>
-          </div>
-          <p class="card-sub">Players waiting for rotation. Games played count ensures fair court time.</p>
-          <div id="waitingQueueList"></div>
-        </div>
-
-        <!-- Add Player to Queue -->
-        <div class="card">
-          <div class="card-title"><span>Join Open Play Queue</span></div>
-          <p class="card-sub">Check-in player at the desk or via phone.</p>
-          <form id="addQueueForm">
-            <div class="form-group">
-              <label for="qPlayerName">Player Name / Reclub Handle</label>
-              <input type="text" id="qPlayerName" class="form-control" placeholder="e.g. Alyssa T." required />
+          <div class="card-title"><span>Add Player to Queue</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="qName">Player Name</label>
+              <input type="text" class="input" id="qName" placeholder="e.g. Alex Cruz" maxlength="50" />
             </div>
-            <div class="form-group">
-              <label for="qSkillLevel">Skill Level</label>
-              <select id="qSkillLevel" class="form-control">
-                <option value="Beginner">Beginner (New / Casual)</option>
-                <option value="Intermediate" selected>Intermediate (3.0 - 3.5)</option>
-                <option value="Advanced">Advanced (4.0+)</option>
+            <div class="field">
+              <label for="qLevel">Skill / Levelling</label>
+              <select class="select" id="qLevel">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="qPartyNote">Partner / Group Note (Optional)</label>
-              <input type="text" id="qPartyNote" class="form-control" placeholder="e.g. Solo or Duo with Ken" />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Add Paddle to Stack</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 3: PLAYER WAIVER & E-SIGNATURE KIOSK
-         ========================================================= -->
-    <section class="app-view" id="view-waiver">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Digital Entrance Kiosk</span>
-          <h1>Player Liability Waiver &amp; E-Signature</h1>
-          <p>First-time players and Open Play walk-ins can sign digitally before stepping onto Courts 1–3.</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title"><span>Pickleholic Taguig Facility Waiver</span></div>
-          <p class="card-sub">Shell Cayetano Boulevard, Taguig City</p>
-
-          <div style="background:#101014; border:1px solid #292931; border-radius:10px; padding:13px; font-size:0.82rem; color:var(--text-secondary); max-height:150px; overflow-y:auto; margin-bottom:14px;">
-            <p style="margin-bottom:8px;"><strong>1. Assumption of Risk:</strong> I acknowledge that pickleball involves physical exertion, quick lateral movements, and risk of injury. I voluntarily assume all risks associated with playing at Pickleholic Taguig.</p>
-            <p style="margin-bottom:8px;"><strong>2. Court Etiquette &amp; Footwear:</strong> I agree to wear non-marking indoor/court shoes, avoid bringing food or open spills inside the playing area, and wait for active rallies to finish before crossing adjacent courts.</p>
-            <p><strong>3. Release &amp; Emergency Contact:</strong> I release Pickleholic Taguig, its owners, and staff from liability for personal injury or lost belongings within the facility.</p>
           </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addQueueBtn">+ Add to Waiting Stack</button>
 
-          <form id="waiverForm">
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="waiverFullName">Player Full Name *</label>
-                <input type="text" id="waiverFullName" class="form-control" placeholder="Juan Dela Cruz" required />
-              </div>
-              <div class="form-group">
-                <label for="waiverMobile">Mobile Number *</label>
-                <input type="text" id="waiverMobile" class="form-control" placeholder="09XX-XXX-XXXX" required />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="waiverEmergency">Emergency Contact Name &amp; Number *</label>
-                <input type="text" id="waiverEmergency" class="form-control" placeholder="Maria Dela Cruz - 09XX-XXX-XXXX" required />
-              </div>
-              <div class="form-group">
-                <label for="waiverSessionType">Session Type</label>
-                <select id="waiverSessionType" class="form-control">
-                  <option>Open Play / Graveyard OP</option>
-                  <option>Private Court Rental</option>
-                  <option>Beginner Clinic / Tournament</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <label style="margin:0;">Draw Signature Below *</label>
-                <button type="button" class="btn btn-secondary btn-sm" id="clearSigBtn">Clear Pad</button>
-              </div>
-              <div class="sig-pad-wrap">
-                <canvas id="waiverCanvas" width="520" height="150"></canvas>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Signed Digital Waiver</button>
-          </form>
+          <div style="margin-top:14px;" id="queueList"></div>
         </div>
 
         <div class="card">
           <div class="card-title">
-            <span>Signed Waiver Log (<span id="waiverCountSpan">0</span>)</span>
-            <span class="pill pill-green">Verified Today</span>
+            <span>Active Court Matches (4 Players Each)</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="autoAssignBtn">Auto-Fill Next 4</button>
           </div>
-          <p class="card-sub">Stored locally (ready to sync with Google Sheets / Firebase).</p>
-          <div id="signedWaiversList"></div>
+          <div class="grid-3" style="grid-template-columns:1fr; gap:10px;" id="courtMatchesBoard"></div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 4: EVENT / MINI-TOURNAMENT BRACKET & REGISTRATION
-         ========================================================= -->
-    <section class="app-view" id="view-events">
+    <!-- TAB 3: WAIVER -->
+    <section class="tab-view" id="view-waiver">
       <div class="section-head">
         <div>
-          <span class="kicker">Club Mixers &amp; Competitions</span>
-          <h1>Mini-Tournament Bracket &amp; Registration</h1>
-          <p>Live tournament matchups, schedule updates, and team/player registration for Pickleholic Taguig events.</p>
+          <h2>Player Waiver &amp; House Rules</h2>
+          <p>Indoor court safety, paddle/gear etiquette, and booking confirmation acknowledgment.</p>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">
-            <span>Taguig Night Doubles Mixer (Live Bracket)</span>
-            <span class="pill pill-red">3 Courts Active</span>
-          </div>
-          <p class="card-sub">Race to 15 (Win by 2) &bull; Shell Cayetano Blvd Indoor Arena</p>
+      <div class="card" style="max-width:780px;">
+        <div class="card-title"><span>Pickleholic Taguig Acknowledgment</span></div>
+        <p class="card-sub">
+          Players participate at their own discretion on covered indoor courts at Shell Cayetano Boulevard, Taguig City. Please wear proper court shoes, keep courts dry and clean, pause when balls roll onto adjacent courts, and confirm final court numbers with staff/admin.
+        </p>
 
-          <div class="bracket-grid" id="tournamentBracketContainer"></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="waiverName">Full Name *</label>
+            <input type="text" class="input" id="waiverName" placeholder="Full Name" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="waiverEmergency">Emergency Contact *</label>
+            <input type="text" class="input" id="waiverEmergency" placeholder="Name &amp; Mobile Number" maxlength="80" />
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-title"><span>Register Team / Player for Upcoming Event</span></div>
-          <p class="card-sub">Reserve a slot for our next Weekend Doubles or Graveyard Mixer.</p>
-          <form id="eventRegForm">
-            <div class="form-group">
-              <label for="evEventSelect">Select Event</label>
-              <select id="evEventSelect" class="form-control">
-                <option>Saturday Night Open Doubles (&#8369;600/team)</option>
-                <option>Beginner &amp; Novice Mixer (&#8369;350/player)</option>
-                <option>Graveyard King of the Court (&#8369;400/player)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="evTeamName">Team Name / Player Name *</label>
-              <input type="text" id="evTeamName" class="form-control" placeholder="e.g. Dink Masters (Carlo &amp; Sam)" required />
-            </div>
-            <div class="form-group">
-              <label for="evCategory">Division / Level</label>
-              <select id="evCategory" class="form-control">
-                <option>Novice / Beginner</option>
-                <option>Intermediate (3.0 - 3.5)</option>
-                <option>Open / Advanced</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="evContact">Contact Number / Reclub Handle *</label>
-              <input type="text" id="evContact" class="form-control" placeholder="09XX-XXX-XXXX" required />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Event Registration</button>
-          </form>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.82rem; color:var(--muted); margin-bottom:12px; cursor:pointer;">
+          <input type="checkbox" id="waiverAgree" style="margin-top:3px;" />
+          <span>I agree to follow indoor court safety rules, respect floor/admin court assignments, and accept personal responsibility during play.</span>
+        </label>
 
-          <div style="margin-top:18px;">
-            <strong style="font-size:0.85rem; display:block; margin-bottom:8px;">Registered Teams / Players</strong>
-            <div id="registeredTeamsList"></div>
+        <button type="button" class="btn btn-primary" id="signWaiverBtn">Sign Digital Waiver</button>
+        <div id="signedWaiversList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARENA & GUIDE -->
+    <section class="tab-view" id="view-guide">
+      <div class="section-head">
+        <div>
+          <h2>Arena Photos, Rates &amp; Player Notes</h2>
+          <p>Three covered indoor courts, on-site paddle rental support, and convenience right beside Shell station.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Indoor Courts &amp; Venue Highlights</span>
+          <img src="pickleholic_transparent_hard_rally.gif" alt="Rally" style="height:36px; width:auto; object-fit:contain;" />
+        </div>
+        <p class="card-sub">
+          Located at Shell Cayetano Boulevard, Taguig City. Paddles can be rented on-site, and drinks, snacks, or coffee are right next door at Shell.
+        </p>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="court.jpg" alt="Main Indoor Court" />
+            <div class="cap">Main Indoor Court (Court 1)</div>
+          </div>
+          <div class="gallery-card">
+            <img src="court2.jpg" alt="Second Court View" />
+            <div class="cap">Indoor Court View 2</div>
+          </div>
+          <div class="gallery-card">
+            <img src="side%20court.jpg" alt="Side Court View" />
+            <div class="cap">Side Court &amp; Arena Layout</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 5: COMMUTE, PARKING & ARRIVAL GUIDE
-         ========================================================= -->
-    <section class="app-view" id="view-guide">
+    <!-- TAB 5: ADMIN & DEMO -->
+    <section class="tab-view" id="view-admin">
       <div class="section-head">
         <div>
-          <span class="kicker">First-Timer Venue Guide</span>
-          <h1>Commute, Parking &amp; Arrival Guide</h1>
-          <p>Everything players need before heading to Pickleholic Taguig along Shell Cayetano Boulevard.</p>
-        </div>
-        <a class="btn btn-primary" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-title"><span>1. Ride-Hailing &amp; Landmarks</span></div>
-          <p class="card-sub">Grab, Angkas, Move It, &amp; JoyRide Pin</p>
-          <ul style="padding-left:18px; color:var(--text-secondary); font-size:0.86rem; display:flex; flex-direction:column; gap:8px;">
-            <li><strong>Exact Pin:</strong> Search <code>Pickleholic Taguig</code> or <code>Shell Cayetano Boulevard, Taguig City</code>.</li>
-            <li><strong>Landmark:</strong> Located right at the Shell station compound along Levi B. Mariano / Cayetano Blvd corridor.</li>
-            <li><strong>Commute Tip:</strong> Accessible via jeepneys/modern PUVs plying Cayetano Blvd / BGC–Bicutan–Vista Mall Taguig routes.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>2. Parking &amp; Vehicle Access</span></div>
-          <p class="card-sub">Cars &amp; Motorcycles</p>
-          <ul style="padding-left:18px; color:var(--text-secondary); font-size:0.86rem; display:flex; flex-direction:column; gap:8px;">
-            <li><strong>On-Site Parking:</strong> Available within the Shell Cayetano Blvd compound (subject to peak evening volume).</li>
-            <li><strong>Peak Hours Tip (6PM–11PM):</strong> Arrive 15 minutes early during prime time to secure parking and warm up.</li>
-            <li><strong>Motorcycle Slots:</strong> Designated parking bays near the entrance.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>3. Check-In &amp; Court Reminders</span></div>
-          <p class="card-sub">Smooth Session Entry</p>
-          <ul style="padding-left:18px; color:var(--text-secondary); font-size:0.86rem; display:flex; flex-direction:column; gap:8px;">
-            <li><strong>Arrival Window:</strong> Arrive at least <strong>10–15 minutes</strong> prior to your booked court time or Reclub Open Play.</li>
-            <li><strong>Present E-Ticket:</strong> Show your digital booking reference or Reclub confirmed status at the desk.</li>
-            <li><strong>Gear Check:</strong> Bring court/non-marking shoes, extra shirt, towel, and hydration.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VIEW 6: ADMIN & PLUG-AND-PLAY PAYMENT CONFIG DASHBOARD
-         ========================================================= -->
-    <section class="app-view" id="view-admin">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Facility Management</span>
-          <h1>Admin Dashboard &amp; Payment Config</h1>
-          <p>Manage incoming bookings, approve receipts, block courts for Open Play, and configure client payment channels on the fly.</p>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span class="pill pill-green" id="adminLockBadge">Admin Unlocked</span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="lockAdminSession()">Lock Admin</button>
+          <h2>Admin Controls &amp; Sample Data Settings</h2>
+          <p>Toggle sample Open Play slots, clear demo bookings, or manage holds safely.</p>
         </div>
       </div>
 
-      <div class="grid-2">
-        <!-- Left: Bookings & Court Operations -->
+      <div id="adminLockedBox" class="card" style="max-width:440px;">
+        <div class="card-title"><span>Admin PIN Unlock</span></div>
+        <p class="card-sub">Default local demo PIN is <code>7429</code>. For production multi-user security, wire bookings to a protected server database.</p>
+        <div class="field">
+          <label for="adminPinInput">Enter Admin PIN</label>
+          <input type="password" class="input" id="adminPinInput" placeholder="••••" maxlength="12" />
+        </div>
+        <button type="button" class="btn btn-primary" id="unlockAdminBtn">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminUnlockedBox" style="display:none;" class="grid-2">
         <div class="card">
           <div class="card-title">
-            <span>Incoming Reservations &amp; Payment Verification</span>
-            <span class="pill pill-green" id="totalRevenueBadge">Confirmed: &#8369;0</span>
+            <span>Sample Open Play Slots</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="lockAdminBtn">Lock Admin</button>
           </div>
-          <p class="card-sub">Verify GCash/Maya/QRPh receipts or approve recurring block requests with one click.</p>
-
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Ref / Booker</th>
-                  <th>Schedule &amp; Courts</th>
-                  <th>Payment</th>
-                  <th>Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsBody"></tbody>
-            </table>
+          <p class="card-sub">
+            The blue Open Play slots in the matrix are sample placeholder blocks (6PM–8PM, Courts 1–2). You can toggle or remove them anytime.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleSampleOpenPlayBtn">Toggle Sample Open Play</button>
+            <button type="button" class="btn btn-primary btn-sm" id="resetDemoStateBtn">Reset Demo Data</button>
           </div>
         </div>
 
-        <!-- Right: Plug-and-Play Payment Setup (Ready for Client) -->
         <div class="card">
-          <div class="card-title">
-            <span>Plug-and-Play Payment Setup</span>
-            <span class="pill pill-blue">Zero-Code Config</span>
-          </div>
-          <p class="card-sub">Enable whatever payment options the client has, upload their QR code, or paste their PayMongo/Maya checkout link.</p>
-
-          <form id="paymentConfigForm">
-            <div class="form-group">
-              <label>Enabled Payment Methods</label>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.82rem; background:#101014; padding:10px; border-radius:9px; border:1px solid #2b2b33;">
-                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;"><input type="checkbox" id="cfgEnableQrph" checked /> QRPh / InstaPay QR</label>
-                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;"><input type="checkbox" id="cfgEnableEwallet" checked /> GCash / Maya Direct</label>
-                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;"><input type="checkbox" id="cfgEnableBank" checked /> Bank Transfer (BDO/BPI)</label>
-                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;"><input type="checkbox" id="cfgEnableGateway" checked /> PayMongo / Maya Link</label>
-                <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;"><input type="checkbox" id="cfgEnableCash" checked /> Cash / Pay at Court</label>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="cfgDepositRule">Downpayment Requirement</label>
-                <select id="cfgDepositRule" class="form-control">
-                  <option value="full">100% Full Payment Required</option>
-                  <option value="50" selected>50% Downpayment to Lock Slot</option>
-                  <option value="300">Fixed &#8369;300 Reservation Lock Fee</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="cfgAccountName">Account / Merchant Name</label>
-                <input type="text" id="cfgAccountName" class="form-control" value="Pickleholic Taguig Sports Inc." />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="cfgGcashMayaNo">GCash / Maya Number</label>
-                <input type="text" id="cfgGcashMayaNo" class="form-control" value="0917-888-7425" />
-              </div>
-              <div class="form-group">
-                <label for="cfgBankDetails">Bank Account Details</label>
-                <input type="text" id="cfgBankDetails" class="form-control" value="BDO: 0012-3456-7890 | BPI: 9876-5432-10" />
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="cfgGatewayUrl">PayMongo / Maya Checkout URL (Optional Auto-Pay Link)</label>
-              <input type="url" id="cfgGatewayUrl" class="form-control" placeholder="https://pm.link/pickleholic-taguig/..." value="https://pm.link/pickleholic-taguig/court-booking" />
-            </div>
-
-            <div class="form-group">
-              <label for="cfgQrUpload">Upload Client's QRPh / GCash QR Image</label>
-              <input type="file" id="cfgQrUpload" class="form-control" accept="image/*" />
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width:100%;">Save &amp; Apply Payment Settings Live</button>
-          </form>
+          <div class="card-title"><span>Recorded Holds &amp; Bookings</span></div>
+          <div id="adminBookingsList" style="font-size:0.82rem;"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Admin PIN Modal -->
-  <div class="modal-backdrop" id="adminPinModal">
-    <div class="modal-box" style="max-width:380px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="pill pill-red">Admin Access Required</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminPinModal()">Cancel</button>
-      </div>
-      <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">Enter Admin PIN</h3>
-      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px;">
-        Protected view for payment setup, QR upload, and booking approvals.
-      </p>
-      <form id="adminPinForm">
-        <div class="form-group">
-          <label for="adminPinInput">4-Digit Admin PIN</label>
-          <input type="password" id="adminPinInput" class="form-control" inputmode="numeric" maxlength="12" placeholder="Enter PIN" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Booking Confirmation & E-Ticket Modal -->
-  <div class="modal-backdrop" id="ticketModal">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="pill pill-green">Booking Recorded</span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="closeTicketModal()">Close</button>
-      </div>
-      <div class="ticket-card" id="ticketContentArea"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" style="flex:1;" id="modalCopyTicketBtn">Copy E-Ticket &amp; Open Messenger</button>
-        <button type="button" class="btn btn-secondary" onclick="closeTicketModal()">Done</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="appToast"></div>
+  <div class="toast" id="toastBox"></div>
 
   <script>
-    // =========================================================
-    // STATE & LOCAL STORAGE PERSISTENCE
-    // =========================================================
-    const STORAGE_KEY = "pickleholic_taguig_webapp_v1";
+    const STORAGE_KEY = "pickleholic_taguig_app_v2";
+    const ADMIN_PIN = "7429";
 
     const TIME_SLOTS = [
-      { id: "08:00", label: "08:00 AM - 09:00 AM", peak: false },
-      { id: "09:00", label: "09:00 AM - 10:00 AM", peak: false },
-      { id: "10:00", label: "10:00 AM - 11:00 AM", peak: false },
-      { id: "14:00", label: "02:00 PM - 03:00 PM", peak: false },
-      { id: "15:00", label: "03:00 PM - 04:00 PM", peak: false },
-      { id: "16:00", label: "04:00 PM - 05:00 PM", peak: false },
-      { id: "17:00", label: "05:00 PM - 06:00 PM", peak: false },
-      { id: "18:00", label: "06:00 PM - 07:00 PM", peak: true },
-      { id: "19:00", label: "07:00 PM - 08:00 PM", peak: true },
-      { id: "20:00", label: "08:00 PM - 09:00 PM", peak: true },
-      { id: "21:00", label: "09:00 PM - 10:00 PM", peak: true },
-      { id: "22:00", label: "10:00 PM - 11:00 PM", peak: true },
-      { id: "23:00", label: "11:00 PM - 12:00 AM", peak: false }
+      { label: "08:00 AM - 09:00 AM", peak: false },
+      { label: "09:00 AM - 10:00 AM", peak: false },
+      { label: "10:00 AM - 11:00 AM", peak: false },
+      { label: "02:00 PM - 03:00 PM", peak: false },
+      { label: "03:00 PM - 04:00 PM", peak: false },
+      { label: "04:00 PM - 05:00 PM", peak: false },
+      { label: "05:00 PM - 06:00 PM", peak: false },
+      { label: "06:00 PM - 07:00 PM", peak: true },
+      { label: "07:00 PM - 08:00 PM", peak: true },
+      { label: "08:00 PM - 09:00 PM", peak: true },
+      { label: "09:00 PM - 10:00 PM", peak: true },
+      { label: "10:00 PM - 11:00 PM", peak: true },
+      { label: "11:00 PM - 12:00 AM", peak: false }
     ];
 
-    const defaultState = {
-      adminPinHash: "",
-      paymentConfig: {
-        enableQrph: true,
-        enableEwallet: true,
-        enableBank: true,
-        enableGateway: true,
-        enableCash: true,
-        depositRule: "50",
-        accountName: "Pickleholic Taguig Sports Inc.",
-        gcashMayaNo: "0917-888-7425",
-        bankDetails: "BDO: 0012-3456-7890 | BPI: 9876-5432-10",
-        gatewayUrl: "https://pm.link/pickleholic-taguig/court-booking",
-        qrDataUrl: ""
-      },
-      bookings: [
-        {
-          id: "PH-8401",
-          date: new Date().toISOString().slice(0, 10),
-          booker: "Reclub Open Play (Levelling)",
-          phone: "Reclub Official",
-          slots: ["18:00|1", "18:00|2", "19:00|1", "19:00|2"],
-          pax: 16,
-          total: 0,
-          dueNow: 0,
-          payMethod: "Reclub",
-          refNo: "RECLUB-OP",
-          status: "OpenPlay",
-          recurring: false
-        },
-        {
-          id: "PH-8402",
-          date: new Date().toISOString().slice(0, 10),
-          booker: "Team Smash Taguig",
-          phone: "0917-555-0192",
-          slots: ["20:00|1", "21:00|1"],
-          pax: 8,
-          total: 1800,
-          dueNow: 900,
-          payMethod: "QRPh",
-          refNo: "GC-9928311",
-          status: "Confirmed",
-          recurring: true
-        }
-      ],
-      queuePlayers: [
-        { id: 1, name: "Paolo M.", level: "Intermediate", note: "Solo", games: 1 },
-        { id: 2, name: "Bianca R.", level: "Intermediate", note: "Solo", games: 1 },
-        { id: 3, name: "Kenji S.", level: "Advanced", note: "Duo w/ Nico", games: 1 },
-        { id: 4, name: "Nico D.", level: "Advanced", note: "Duo w/ Kenji", games: 1 },
-        { id: 5, name: "Trisha L.", level: "Beginner", note: "First-timer", games: 0 },
-        { id: 6, name: "miguel_p", level: "Intermediate", note: "Reclub OP", games: 2 }
-      ],
-      activeCourts: [
-        { court: 1, status: "Playing", players: ["Rico G.", "Mae V.", "Jolo T.", "Erin K."], startedAt: Date.now() - 420000 },
-        { court: 2, status: "Playing", players: ["Sam C.", "Drei P.", "Bea A.", "Louie M."], startedAt: Date.now() - 180000 },
-        { court: 3, status: "Open", players: [], startedAt: null }
-      ],
-      waivers: [
-        { name: "Carlo Santos", mobile: "0917-321-4455", emergency: "Ana Santos - 0918-222-3344", session: "Open Play / Graveyard OP", signedAt: "Today, 5:40 PM" }
-      ],
-      tournamentMatches: [
-        { round: "Quarterfinals", id: "QF1", teamA: "Dink Masters", scoreA: 15, teamB: "BGC Volleys", scoreB: 11 },
-        { round: "Quarterfinals", id: "QF2", teamA: "Cayetano Aces", scoreA: 15, teamB: "Kitchen Kings", scoreB: 13 },
-        { round: "Semifinals", id: "SF1", teamA: "Dink Masters", scoreA: 0, teamB: "Cayetano Aces", scoreB: 0 },
-        { round: "Finals", id: "FIN", teamA: "TBD (Winner SF1)", scoreA: 0, teamB: "Taguig Top Seed", scoreB: 0 }
-      ],
-      eventRegistrations: [
-        { event: "Saturday Night Open Doubles (₱600/team)", team: "Pickle Bros (Mark & Jay)", category: "Intermediate (3.0 - 3.5)", contact: "0917-441-8899" }
-      ]
-    };
-
-    let appState = loadState();
-    let selectedSlots = []; // format: "18:00|1"
-    let selectedPayMethod = "qrph";
-
-    function escapeHtml(str) {
-      return String(str ?? "")
+    function escapeHTML(str) {
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1535,70 +1030,53 @@
         .replace(/'/g, "&#39;");
     }
 
-    function sanitizeText(str, maxLen = 120) {
-      return String(str ?? "")
-        .replace(/[\u0000-\u001F\u007F]/g, "")
-        .trim()
-        .slice(0, maxLen);
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
     }
 
-    function sanitizePhone(str) {
-      return String(str ?? "")
-        .replace(/[^0-9+\-\s()]/g, "")
-        .trim()
-        .slice(0, 25);
-    }
-
-    function maskContact(val) {
-      const clean = String(val ?? "").trim();
-      if (!clean) return "";
-      if (clean.includes("@")) {
-        const [user, domain] = clean.split("@");
-        return (user.slice(0, 2) || "*") + "***@" + domain;
-      }
-      if (clean.length <= 4) return "****";
-      return clean.slice(0, 4) + "****" + clean.slice(-2);
-    }
-
-    async function hashPin(pin) {
-      const cleanPin = String(pin ?? "").trim();
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(cleanPin));
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-      }
-      let h = 0;
-      for (let i = 0; i < cleanPin.length; i++) {
-        h = ((h << 5) - h) + cleanPin.charCodeAt(i);
-        h |= 0;
-      }
-      return "fb_" + Math.abs(h).toString(16);
-    }
-
-    function isSafeImageFile(file) {
-      if (!file) return false;
-      const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
-      const maxBytes = 2 * 1024 * 1024;
-      if (!allowedTypes.includes(file.type)) {
-        showToast("PNG, JPG, o WEBP image lang ang pinapayagan.");
-        return false;
-      }
-      if (file.size > maxBytes) {
-        showToast("Max 2MB lang ang size ng uploaded image.");
-        return false;
-      }
-      return true;
+    function buildDefaultState() {
+      const today = getTodayISO();
+      return {
+        date: today,
+        includeSampleOpenPlay: true,
+        bookings: [
+          { id: "DEMO-OP-1", date: today, slot: "06:00 PM - 07:00 PM", court: 1, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-2", date: today, slot: "06:00 PM - 07:00 PM", court: 2, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-3", date: today, slot: "07:00 PM - 08:00 PM", court: 1, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-4", date: today, slot: "07:00 PM - 08:00 PM", court: 2, status: "openplay", customer: "Sample Open Play", isDemo: true }
+        ],
+        queue: [
+          { id: "Q1", name: "Renz Santos", level: "Intermediate", games: 1 },
+          { id: "Q2", name: "Mika Lim", level: "Intermediate", games: 1 },
+          { id: "Q3", name: "Paolo Tan", level: "Beginner", games: 0 },
+          { id: "Q4", name: "Jules Reyes", level: "Advanced", games: 2 }
+        ],
+        courtsMatch: { 1: [], 2: [], 3: [] },
+        waivers: []
+      };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        if (!raw) return buildDefaultState();
         const parsed = JSON.parse(raw);
-        return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+        return Object.assign(buildDefaultState(), parsed);
       } catch (_) {
-        return JSON.parse(JSON.stringify(defaultState));
+        return buildDefaultState();
       }
     }
+
+    let appState = loadState();
+    let selectedSlots = []; // array of { slot, court, rate }
+    let detailsConfirmed = false;
+    let selectedPaymentMode = "QRPh / InstaPay";
+    let adminUnlocked = false;
+    let lastSubmitTs = 0;
 
     function saveState() {
       try {
@@ -1607,902 +1085,482 @@
     }
 
     function showToast(msg) {
-      const toast = document.getElementById("appToast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      const el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
-    // =========================================================
-    // NAVIGATION TABS
-    // =========================================================
-    function switchView(viewName) {
-      document.querySelectorAll(".nav-tab").forEach((t) => {
-        t.classList.toggle("active", t.getAttribute("data-view") === viewName);
-      });
-      document.querySelectorAll(".app-view").forEach((v) => {
-        v.classList.toggle("active", v.id === "view-" + viewName);
-      });
+    function invalidateConfirmation() {
+      detailsConfirmed = false;
+      updateConfirmationUI();
     }
 
-    document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => switchView(tab.getAttribute("data-view")));
-    });
+    function updateConfirmationUI() {
+      const gate = document.getElementById("confirmGateBox");
+      const label = document.getElementById("confirmStatusLabel");
+      const btn = document.getElementById("confirmDetailsBtn");
+      const payPanel = document.getElementById("paymentPanel");
 
-    // =========================================================
-    // COURT AVAILABILITY MATRIX & PRICING ENGINE
-    // =========================================================
-    const bookingDatePicker = document.getElementById("bookingDatePicker");
-    const todayIso = new Date().toISOString().slice(0, 10);
-    bookingDatePicker.value = todayIso;
-
-    bookingDatePicker.addEventListener("change", () => {
-      selectedSlots = [];
-      document.getElementById("selectedDateLabel").textContent = bookingDatePicker.value || "Selected Date";
-      renderCourtMatrix();
-      recalculateTotals();
-    });
-
-    function getSlotStatus(dateStr, slotKey) {
-      for (const b of appState.bookings) {
-        if (b.date === dateStr && b.slots.includes(slotKey)) {
-          if (b.status === "OpenPlay") return { state: "openplay", label: "Open Play" };
-          if (b.status === "Pending") return { state: "pending", label: "Pending Hold" };
-          if (b.status === "Confirmed") return { state: "reserved", label: "Reserved" };
-        }
+      if (detailsConfirmed) {
+        gate.classList.add("confirmed");
+        label.style.color = "#86efac";
+        label.textContent = "Step 1 Complete: Booking Details Confirmed";
+        btn.textContent = "Details Confirmed (Click to Re-Edit)";
+        btn.className = "btn btn-success";
+        payPanel.classList.remove("locked");
+      } else {
+        gate.classList.remove("confirmed");
+        label.style.color = "#fca5a5";
+        label.textContent = "Step 1: Confirm Booking Details Before Payment";
+        btn.textContent = "Confirm Booking Details & Unlock Payment";
+        btn.className = "btn btn-primary";
+        payPanel.classList.add("locked");
       }
-      return { state: "avail", label: "Available" };
     }
 
-    function renderCourtMatrix() {
-      const tbody = document.getElementById("courtMatrixBody");
-      const dateStr = bookingDatePicker.value || todayIso;
+    function getSlotBooking(dateStr, slotLabel, courtNum) {
+      return appState.bookings.find((b) => {
+        if (b.date !== dateStr || b.slot !== slotLabel || Number(b.court) !== Number(courtNum)) return false;
+        if (b.status === "openplay" && !appState.includeSampleOpenPlay && b.isDemo) return false;
+        return true;
+      });
+    }
+
+    function renderMatrix() {
+      const dateInput = document.getElementById("bookingDate");
+      if (!dateInput.value) dateInput.value = appState.date || getTodayISO();
+      const activeDate = dateInput.value;
+      appState.date = activeDate;
+
+      const tbody = document.getElementById("matrixBody");
       tbody.innerHTML = "";
 
-      TIME_SLOTS.forEach((slot) => {
+      TIME_SLOTS.forEach((ts) => {
+        const rate = ts.peak ? 900 : 700;
         const tr = document.createElement("tr");
-        const rateBadge = slot.peak
-          ? '<span class="pill pill-amber">Peak &#8369;900</span>'
-          : '<span class="pill pill-green">Non-Peak &#8369;700</span>';
 
-        let cellsHtml = `<td>${slot.label}</td><td>${rateBadge}</td>`;
+        const tdTime = document.createElement("td");
+        tdTime.innerHTML = "<strong>" + escapeHTML(ts.label) + "</strong>";
+        tr.appendChild(tdTime);
+
+        const tdRate = document.createElement("td");
+        tdRate.innerHTML = ts.peak
+          ? '<span class="rate-badge peak">Peak &#8369;900</span>'
+          : '<span class="rate-badge nonpeak">Non-Peak &#8369;700</span>';
+        tr.appendChild(tdRate);
 
         [1, 2, 3].forEach((courtNum) => {
-          const key = `${slot.id}|${courtNum}`;
-          const status = getSlotStatus(dateStr, key);
-          const isSelected = selectedSlots.includes(key);
+          const td = document.createElement("td");
+          const existing = getSlotBooking(activeDate, ts.label, courtNum);
+          const isSel = selectedSlots.some((s) => s.slot === ts.label && s.court === courtNum);
 
-          if (status.state !== "avail") {
-            const cls = status.state === "openplay" ? "slot-openplay" : (status.state === "pending" ? "slot-pending" : "slot-reserved");
-            cellsHtml += `<td><button type="button" class="slot-btn ${cls}" disabled>${status.label}</button></td>`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+
+          if (existing && existing.status === "openplay") {
+            btn.className = "slot-btn openplay";
+            btn.textContent = "Open Play";
+            btn.disabled = true;
+          } else if (existing) {
+            btn.className = "slot-btn reserved";
+            btn.textContent = existing.status === "held" ? "Held" : "Booked";
+            btn.disabled = true;
+          } else if (isSel) {
+            btn.className = "slot-btn selected";
+            btn.textContent = "Selected";
+            btn.addEventListener("click", () => toggleSlot(ts.label, courtNum, rate));
           } else {
-            const cls = isSelected ? "slot-selected" : "slot-avail";
-            const txt = isSelected ? "Selected ✓" : "Available";
-            cellsHtml += `<td><button type="button" class="slot-btn ${cls}" onclick="toggleSlot('${key}')">${txt}</button></td>`;
+            btn.className = "slot-btn avail";
+            btn.textContent = "Available";
+            btn.addEventListener("click", () => toggleSlot(ts.label, courtNum, rate));
           }
+
+          td.appendChild(btn);
+          tr.appendChild(td);
         });
 
-        tr.innerHTML = cellsHtml;
         tbody.appendChild(tr);
       });
+
+      updateSummary();
     }
 
-    window.toggleSlot = function(key) {
-      const idx = selectedSlots.indexOf(key);
+    function toggleSlot(slotLabel, courtNum, rate) {
+      const idx = selectedSlots.findIndex((s) => s.slot === slotLabel && s.court === courtNum);
       if (idx >= 0) {
         selectedSlots.splice(idx, 1);
       } else {
-        selectedSlots.push(key);
+        selectedSlots.push({ slot: slotLabel, court: courtNum, rate });
       }
-      renderCourtMatrix();
-      recalculateTotals();
-    };
+      invalidateConfirmation();
+      renderMatrix();
+    }
 
-    function getBookingCalculation() {
-      let courtSubtotal = 0;
-      const courtsSet = new Set();
+    function computePaxSurcharge(courtsSelectedCount, pax) {
+      if (!pax || pax <= 0 || courtsSelectedCount <= 0) return 0;
+      const cap = courtsSelectedCount >= 3 ? Infinity : courtsSelectedCount * 8;
+      if (!Number.isFinite(cap) || pax <= cap) return 0;
+      return (pax - cap) * 50;
+    }
 
-      selectedSlots.forEach((key) => {
-        const [timeId, courtNum] = key.split("|");
-        courtsSet.add(courtNum);
-        const slotObj = TIME_SLOTS.find((s) => s.id === timeId);
-        courtSubtotal += slotObj && slotObj.peak ? 900 : 700;
+    function updateSummary() {
+      const countEl = document.getElementById("selectedCountPill");
+      const slotsEl = document.getElementById("sumSlots");
+      const courtTotalEl = document.getElementById("sumCourtTotal");
+      const paxFeeEl = document.getElementById("sumPaxFee");
+      const grandEl = document.getElementById("sumGrandTotal");
+      const splitEl = document.getElementById("sumSplit");
+
+      countEl.textContent = selectedSlots.length + " slot(s) selected";
+
+      if (!selectedSlots.length) {
+        slotsEl.textContent = "None";
+        courtTotalEl.textContent = "₱0";
+        paxFeeEl.textContent = "₱0";
+        grandEl.textContent = "₱0";
+        splitEl.textContent = "₱0 / head";
+        return;
+      }
+
+      const labels = selectedSlots.map((s) => "C" + s.court + " (" + s.slot + ")");
+      slotsEl.textContent = labels.join(", ");
+
+      const courtSubtotal = selectedSlots.reduce((sum, s) => sum + s.rate, 0);
+      const distinctCourts = new Set(selectedSlots.map((s) => s.court)).size;
+      const pax = Math.max(1, parseInt(document.getElementById("custPax").value, 10) || 1);
+      const paxFee = computePaxSurcharge(distinctCourts, pax);
+      const total = courtSubtotal + paxFee;
+      const perHead = Math.ceil(total / pax);
+
+      courtTotalEl.textContent = "₱" + courtSubtotal.toLocaleString();
+      paxFeeEl.textContent = "₱" + paxFee.toLocaleString();
+      grandEl.textContent = "₱" + total.toLocaleString();
+      splitEl.textContent = "₱" + perHead.toLocaleString() + " / head (" + pax + " pax)";
+    }
+
+    function buildBookingText() {
+      const name = document.getElementById("custName").value.trim() || "Player";
+      const contact = document.getElementById("custContact").value.trim() || "N/A";
+      const pax = parseInt(document.getElementById("custPax").value, 10) || 1;
+      const notes = document.getElementById("extraBalls").value.trim() || "None";
+      const ref = document.getElementById("payRef").value.trim() || "Pending Reference";
+      const dateStr = document.getElementById("bookingDate").value || getTodayISO();
+      const slotsStr = selectedSlots.length
+        ? selectedSlots.map((s) => "Court " + s.court + " @ " + s.slot + " (₱" + s.rate + ")").join("; ")
+        : "No slots selected";
+
+      return [
+        "Pickleholic Taguig Booking Request",
+        "Date: " + dateStr,
+        "Name: " + name + " | Contact: " + contact,
+        "Slots: " + slotsStr,
+        "Pax: " + pax + " | Notes: " + notes,
+        "Payment Mode: " + selectedPaymentMode + " | Ref: " + ref,
+        "Note: Subject to live court availability & staff/admin confirmation."
+      ].join("\n");
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll(".app-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-view");
+        document.querySelectorAll(".app-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".tab-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + target));
+        if (target === "admin") renderAdminBookings();
       });
-
-      const distinctCourts = courtsSet.size;
-      const pax = Math.max(1, parseInt(document.getElementById("calcPlayers").value, 10) || 1);
-      const extraMisc = Math.max(0, parseInt(document.getElementById("calcExtraAddons").value, 10) || 0);
-
-      let paxSurcharge = 0;
-      let policyMsg = "Policy: 1 Court max 8 pax | 2 Courts max 16 pax | 3 Courts no max | ₱50/head exceeding pax.";
-
-      if (distinctCourts === 1 && pax > 8) {
-        const extraPax = pax - 8;
-        paxSurcharge = extraPax * 50;
-        policyMsg = `1 Court selected (max 8 pax): +${extraPax} exceeding pax × ₱50 = ₱${paxSurcharge} surcharge.`;
-      } else if (distinctCourts === 2 && pax > 16) {
-        const extraPax = pax - 16;
-        paxSurcharge = extraPax * 50;
-        policyMsg = `2 Courts selected (max 16 pax): +${extraPax} exceeding pax × ₱50 = ₱${paxSurcharge} surcharge.`;
-      } else if (distinctCourts >= 3) {
-        policyMsg = "All 3 Courts selected: No maximum player limit (₱0 exceeding pax surcharge).";
-      }
-
-      const grandTotal = courtSubtotal + paxSurcharge + extraMisc;
-
-      // Deposit calculation based on admin config
-      const rule = appState.paymentConfig.depositRule;
-      let dueNow = grandTotal;
-      let dueLabel = "Amount Due Now (100% Full Payment)";
-      if (grandTotal > 0) {
-        if (rule === "50") {
-          dueNow = Math.ceil(grandTotal * 0.5);
-          dueLabel = "Amount Due Now (50% Downpayment)";
-        } else if (rule === "300") {
-          dueNow = Math.min(300, grandTotal);
-          dueLabel = "Amount Due Now (₱300 Lock-In Fee)";
-        }
-      }
-
-      return { courtSubtotal, paxSurcharge, extraMisc, grandTotal, dueNow, dueLabel, pax, distinctCourts, policyMsg };
-    }
-
-    function recalculateTotals() {
-      const calc = getBookingCalculation();
-      document.getElementById("selectedCountBadge").textContent = `${selectedSlots.length} Slot(s)`;
-      document.getElementById("courtSubtotalText").innerHTML = `&#8369;${calc.courtSubtotal.toLocaleString()}`;
-      document.getElementById("paxSurchargeText").innerHTML = `&#8369;${calc.paxSurcharge.toLocaleString()}`;
-      document.getElementById("miscFeeText").innerHTML = `&#8369;${calc.extraMisc.toLocaleString()}`;
-      document.getElementById("grandTotalText").innerHTML = `&#8369;${calc.grandTotal.toLocaleString()}`;
-      document.getElementById("dueNowLabel").textContent = calc.dueLabel;
-      document.getElementById("dueNowText").innerHTML = `&#8369;${calc.dueNow.toLocaleString()}`;
-      document.getElementById("paxPolicyHint").textContent = calc.policyMsg;
-
-      const perHead = calc.grandTotal > 0 ? Math.ceil(calc.grandTotal / calc.pax) : 0;
-      document.getElementById("perHeadDisplay").innerHTML = `&#8369;${perHead.toLocaleString()} / head`;
-
-      const listEl = document.getElementById("selectedSlotsList");
-      if (!selectedSlots.length) {
-        listEl.textContent = "No court slots selected yet. Tap green slots on the left.";
-      } else {
-        const readable = selectedSlots.map((k) => {
-          const [t, c] = k.split("|");
-          const sObj = TIME_SLOTS.find((x) => x.id === t);
-          return `Court ${c} (${sObj ? sObj.label : t})`;
-        });
-        listEl.textContent = "Selected: " + readable.join(" • ");
-      }
-    }
-
-    document.getElementById("calcPlayers").addEventListener("input", recalculateTotals);
-    document.getElementById("calcExtraAddons").addEventListener("input", recalculateTotals);
-
-    document.getElementById("bookingMode").addEventListener("change", (e) => {
-      document.getElementById("recurringOptionsBox").style.display = e.target.value === "recurring" ? "block" : "none";
     });
 
-    document.getElementById("copySplitBtn").addEventListener("click", () => {
-      const calc = getBookingCalculation();
-      const perHead = calc.grandTotal > 0 ? Math.ceil(calc.grandTotal / calc.pax) : 0;
-      const msg = [
-        "🏓 PICKLEHOLIC TAGUIG — AMBAGAN BREAKDOWN",
-        `Date: ${bookingDatePicker.value}`,
-        `Slots: ${selectedSlots.length} hr-court(s)`,
-        `Court Fee: ₱${calc.courtSubtotal} | Pax Surcharge: ₱${calc.paxSurcharge} | Misc: ₱${calc.extraMisc}`,
-        `TOTAL: ₱${calc.grandTotal} ÷ ${calc.pax} players = ₱${perHead}/head`
-      ].join("\n");
-      navigator.clipboard?.writeText(msg);
-      showToast("Ambagan breakdown copied for your group chat!");
-    });
-
-    // =========================================================
-    // PLUG-AND-PLAY PAYMENT RENDERER
-    // =========================================================
-    function renderPaymentSelector() {
-      const cfg = appState.paymentConfig;
-      const methods = [];
-      if (cfg.enableQrph) methods.push({ id: "qrph", title: "QRPh / InstaPay QR", sub: "GCash, Maya, All PH Banks" });
-      if (cfg.enableEwallet) methods.push({ id: "ewallet", title: "GCash / Maya Direct", sub: "Instant E-Wallet Transfer" });
-      if (cfg.enableBank) methods.push({ id: "bank", title: "Bank Transfer", sub: "BDO / BPI / UnionBank" });
-      if (cfg.enableGateway) methods.push({ id: "gateway", title: "PayMongo / Maya Link", sub: "Automated Checkout" });
-      if (cfg.enableCash) methods.push({ id: "cash", title: "Cash / Pay at Venue", sub: "Subject to Admin Approval" });
-
-      if (!methods.some((m) => m.id === selectedPayMethod) && methods.length) {
-        selectedPayMethod = methods[0].id;
-      }
-
-      const grid = document.getElementById("payMethodGrid");
-      grid.innerHTML = methods.map((m) => `
-        <button type="button" class="pay-option ${m.id === selectedPayMethod ? "active" : ""}" onclick="selectPayMethod('${m.id}')">
-          <strong>${m.title}</strong>
-          <small>${m.sub}</small>
-        </button>
-      `).join("");
-
-      renderPaymentInstructions();
-    }
-
-    window.selectPayMethod = function(id) {
-      selectedPayMethod = id;
-      renderPaymentSelector();
-    };
-
-    function renderPaymentInstructions() {
-      const cfg = appState.paymentConfig;
-      const box = document.getElementById("paymentInstructionsBox");
-      const proofWrap = document.getElementById("proofInputsWrap");
-
-      if (selectedPayMethod === "qrph") {
-        proofWrap.style.display = "block";
-        const qrImgHtml = cfg.qrDataUrl
-          ? `<img src="${cfg.qrDataUrl}" alt="Client QRPh" />`
-          : `<div>QRPh READY<br/><span style="font-size:0.65rem;font-weight:500;">Upload client QR in Admin tab</span></div>`;
-        box.innerHTML = `
-          <div style="font-size:0.82rem; font-weight:700; color:#86efac;">Scan QRPh via GCash, Maya, GoTyme, BPI, or BDO:</div>
-          <div class="qr-preview-frame">${qrImgHtml}</div>
-          <div style="text-align:center; font-size:0.8rem; color:var(--text-secondary);">
-            Account: <strong style="color:#fff;">${cfg.accountName}</strong><br/>
-            Enter Reference No. &amp; upload screenshot below to hold slot.
-          </div>
-        `;
-      } else if (selectedPayMethod === "ewallet") {
-        proofWrap.style.display = "block";
-        box.innerHTML = `
-          <div style="font-size:0.82rem; font-weight:700; color:#93c5fd; margin-bottom:6px;">Direct GCash / Maya Transfer Details:</div>
-          <div style="font-size:0.84rem; color:var(--text-secondary);">
-            Account Name: <strong style="color:#fff;">${cfg.accountName}</strong><br/>
-            Mobile / Wallet No.: <strong style="color:#fff;">${cfg.gcashMayaNo}</strong>
-            <button type="button" class="btn btn-secondary btn-sm" style="margin-left:8px;" onclick="navigator.clipboard?.writeText('${cfg.gcashMayaNo}'); showToast('Number copied!');">Copy</button>
-          </div>
-        `;
-      } else if (selectedPayMethod === "bank") {
-        proofWrap.style.display = "block";
-        box.innerHTML = `
-          <div style="font-size:0.82rem; font-weight:700; color:#fcd34d; margin-bottom:6px;">Bank Transfer (InstaPay / PESONet):</div>
-          <div style="font-size:0.84rem; color:var(--text-secondary);">
-            Account Name: <strong style="color:#fff;">${cfg.accountName}</strong><br/>
-            Accounts: <strong style="color:#fff;">${cfg.bankDetails}</strong>
-          </div>
-        `;
-      } else if (selectedPayMethod === "gateway") {
-        proofWrap.style.display = "none";
-        box.innerHTML = `
-          <div style="font-size:0.82rem; font-weight:700; color:#86efac; margin-bottom:6px;">Automated Payment Gateway (PayMongo / Maya Checkout):</div>
-          <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:10px;">
-            Pay securely via GCash, Maya, GrabPay, or Card. Slot auto-locks upon checkout confirmation.
-          </p>
-          <a href="${cfg.gatewayUrl || '#'}" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">Open Payment Gateway Checkout &nearr;</a>
-        `;
-      } else {
-        proofWrap.style.display = "none";
-        box.innerHTML = `
-          <div style="font-size:0.82rem; font-weight:700; color:#fcd34d;">Cash / Pay at Venue (Shell Cayetano Blvd):</div>
-          <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">
-            Slot will be placed on <strong>Pending Hold</strong> until confirmed by Pickleholic Taguig admin.
-          </p>
-        `;
-      }
-    }
-
-    // =========================================================
-    // CHECKOUT SUBMIT & E-TICKET MODAL
-    // =========================================================
-    let latestTicketText = "";
-
-    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!selectedSlots.length) {
-        showToast("Please select at least 1 green court slot first.");
-        return;
-      }
-
-      const activeDate = bookingDatePicker.value || todayIso;
-      const availableChosenSlots = selectedSlots.filter((key) => getSlotStatus(activeDate, key).state === "avail");
-      if (!availableChosenSlots.length) {
-        selectedSlots = [];
-        renderCourtMatrix();
-        recalculateTotals();
-        showToast("Napili na ang slot na iyon. Pumili ng available slot.");
-        return;
-      }
-      selectedSlots = availableChosenSlots;
-
-      const calc = getBookingCalculation();
-      const refCode = "PH-" + Math.floor(1000 + Math.random() * 9000);
-      const isRecurring = document.getElementById("bookingMode").value === "recurring";
-      const rawRef = sanitizeText(document.getElementById("payRefNo").value, 40);
-      const payRef = rawRef || (selectedPayMethod === "gateway" ? "AUTO-GATEWAY" : (selectedPayMethod === "cash" ? "PAY-AT-VENUE" : "DIRECT-PAID"));
-      const autoConfirmed = selectedPayMethod !== "cash";
-      const safeBooker = sanitizeText(document.getElementById("bookerName").value, 80);
-      const safePhone = sanitizePhone(document.getElementById("bookerPhone").value);
-      const safeEmail = sanitizeText(document.getElementById("bookerEmail").value, 100);
-      const safeRecWeeks = sanitizeText(document.getElementById("recurringWeeks").value, 10);
-      const safeRecNote = sanitizeText(document.getElementById("recurringNote").value, 80);
-
-      if (!safeBooker || !safePhone) {
-        showToast("Pakilagay nang maayos ang pangalan at contact number.");
-        return;
-      }
-
-      const newBooking = {
-        id: refCode,
-        date: activeDate,
-        booker: safeBooker,
-        phone: safePhone,
-        email: safeEmail,
-        slots: [...selectedSlots],
-        pax: calc.pax,
-        total: calc.grandTotal,
-        dueNow: calc.dueNow,
-        payMethod: selectedPayMethod.toUpperCase(),
-        refNo: payRef,
-        status: autoConfirmed ? "Confirmed" : "Pending",
-        recurring: isRecurring,
-        recurringNote: isRecurring ? `${safeRecWeeks} wks (${safeRecNote})` : ""
-      };
-
-      appState.bookings.unshift(newBooking);
-      saveState();
-
-      const slotLabels = newBooking.slots.map((k) => {
-        const [t, c] = k.split("|");
-        const sObj = TIME_SLOTS.find((x) => x.id === t);
-        return `Court ${c} (${sObj ? sObj.label : t})`;
-      }).join(", ");
-
-      latestTicketText = [
-        `🏓 PICKLEHOLIC TAGUIG E-TICKET (${newBooking.id})`,
-        `Name: ${newBooking.booker} (${newBooking.phone})`,
-        `Date: ${newBooking.date}${isRecurring ? " [RECURRING: " + newBooking.recurringNote + "]" : ""}`,
-        `Courts: ${slotLabels}`,
-        `Players: ${newBooking.pax} pax`,
-        `Total: ₱${newBooking.total} | Paid/Due: ₱${newBooking.dueNow} via ${newBooking.payMethod} (${newBooking.refNo})`,
-        `Status: ${newBooking.status.toUpperCase()}`
-      ].join("\n");
-
-      document.getElementById("ticketContentArea").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:1.1rem; color:#fff;">Ref: ${escapeHtml(newBooking.id)}</strong>
-          <span class="pill ${newBooking.status === 'Confirmed' ? 'pill-green' : 'pill-amber'}">${escapeHtml(newBooking.status)}</span>
-        </div>
-        <div style="font-size:0.84rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;">
-          <div class="ticket-row"><strong>Player / Group</strong><span>${escapeHtml(newBooking.booker)}</span></div>
-          <div class="ticket-row"><strong>Date</strong><span>${escapeHtml(newBooking.date)} ${isRecurring ? `(Recurring: ${escapeHtml(newBooking.recurringNote)})` : ""}</span></div>
-          <div class="ticket-row"><strong>Courts</strong><span>${escapeHtml(slotLabels)}</span></div>
-          <div class="ticket-row"><strong>Players</strong><span>${newBooking.pax} pax</span></div>
-          <div class="ticket-row"><strong>Total Cost</strong><span>₱${newBooking.total.toLocaleString()} (Due Now: ₱${newBooking.dueNow.toLocaleString()})</span></div>
-          <div class="ticket-row"><strong>Payment</strong><span>${escapeHtml(newBooking.payMethod)} &bull; Ref: ${escapeHtml(newBooking.refNo)}</span></div>
-        </div>
-      `;
-
+    // Booking Events
+    document.getElementById("bookingDate").addEventListener("change", () => {
       selectedSlots = [];
-      renderCourtMatrix();
-      recalculateTotals();
-      renderAdminBookings();
-      document.getElementById("ticketModal").classList.add("open");
+      invalidateConfirmation();
+      renderMatrix();
     });
 
-    window.closeTicketModal = function() {
-      document.getElementById("ticketModal").classList.remove("open");
-    };
-
-    document.getElementById("modalCopyTicketBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(latestTicketText);
-      window.open("https://m.me/PickleholicTaguig", "_blank", "noopener,noreferrer");
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      selectedSlots = [];
+      invalidateConfirmation();
+      renderMatrix();
     });
 
-    document.getElementById("sendToMessengerBtn").addEventListener("click", () => {
-      const calc = getBookingCalculation();
-      const msg = `Hi Pickleholic Taguig! Booking inquiry for ${bookingDatePicker.value} (${selectedSlots.length} slots, ${calc.pax} pax, Est. Total: ₱${calc.grandTotal}).`;
-      navigator.clipboard?.writeText(msg);
-      showToast("Inquiry copied! Opening Messenger...");
-      window.open("https://m.me/PickleholicTaguig", "_blank", "noopener,noreferrer");
+    ["custName", "custContact", "custPax", "extraBalls"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        invalidateConfirmation();
+        updateSummary();
+      });
     });
 
-    // =========================================================
-    // VIEW 2: OPEN PLAY QUEUE & ROTATION BOARD
-    // =========================================================
-    function renderQueueBoard() {
-      const courtsGrid = document.getElementById("liveCourtsGrid");
-      courtsGrid.innerHTML = appState.activeCourts.map((c) => {
-        const mins = c.startedAt ? Math.max(1, Math.floor((Date.now() - c.startedAt) / 60000)) : 0;
-        const isPlaying = c.status === "Playing";
-        return `
-          <div class="court-live-card ${isPlaying ? "playing" : ""}">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>Indoor Court ${c.court}</strong>
-              <span class="pill ${isPlaying ? "pill-green" : "pill-amber"}">${isPlaying ? `In Game (${mins}m)` : "Open for Next 4"}</span>
-            </div>
-            <div class="match-vs">
-              ${isPlaying
-                ? `<strong>Team A:</strong> ${c.players[0]} &amp; ${c.players[1]}<br/><span style="color:var(--brand-red); font-weight:800;">VS</span><br/><strong>Team B:</strong> ${c.players[2]} &amp; ${c.players[3]}`
-                : `<span style="color:var(--text-muted);">Court is ready for next 4 paddles in queue.</span>`}
-            </div>
-            <div style="display:flex; gap:8px;">
-              ${isPlaying
-                ? `<button type="button" class="btn btn-secondary btn-sm" style="width:100%;" onclick="finishCourtMatch(${c.court})">Finish Match &amp; Rotate</button>`
-                : `<button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="assignCourtFromQueue(${c.court})">Call Next 4 Players</button>`}
-            </div>
-          </div>
-        `;
-      }).join("");
+    document.getElementById("confirmDetailsBtn").addEventListener("click", () => {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
 
-      const qList = document.getElementById("waitingQueueList");
-      document.getElementById("queueCountSpan").textContent = appState.queuePlayers.length;
-
-      if (!appState.queuePlayers.length) {
-        qList.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">No players waiting in stack.</p>`;
+      if (!selectedSlots.length) {
+        showToast("Pumili muna ng kahit isang Available slot sa matrix.");
+        return;
+      }
+      if (!name || !contact) {
+        showToast("Ilagay muna ang Name at Mobile/Viber/Messenger bago mag-confirm.");
         return;
       }
 
-      qList.innerHTML = appState.queuePlayers.map((p, idx) => {
-        const isNextUp = idx < 4;
-        const lvlPill = p.level === "Advanced" ? "pill-red" : (p.level === "Intermediate" ? "pill-blue" : "pill-green");
-        return `
-          <div class="queue-item" style="${isNextUp ? "border-color:rgba(245,158,11,0.45);" : ""}">
-            <div>
-              <strong>#${idx + 1} ${escapeHtml(p.name)}</strong>
-              ${isNextUp ? '<span class="pill pill-amber" style="margin-left:6px;">Next Up</span>' : ""}
-              <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(p.note || "Solo")} &bull; Games played: ${Number(p.games) || 0}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="pill ${lvlPill}">${escapeHtml(p.level)}</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer(${Number(p.id)})">×</button>
-            </div>
-          </div>
-        `;
+      detailsConfirmed = !detailsConfirmed;
+      updateConfirmationUI();
+      showToast(detailsConfirmed ? "Booking details confirmed. Payment unlocked." : "Confirmation reset for editing.");
+    });
+
+    document.querySelectorAll(".pay-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pay-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPaymentMode = btn.getAttribute("data-pay");
+      });
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const text = buildBookingText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Booking summary copied to clipboard.");
+      } catch (_) {
+        showToast("Hindi na-copy nang awtomatiko; kopyahin mula sa preview.");
+      }
+    });
+
+    document.getElementById("submitHoldBtn").addEventListener("click", () => {
+      if (!detailsConfirmed) {
+        showToast("I-confirm muna ang Booking Details sa Step 1.");
+        return;
+      }
+      if (!selectedSlots.length) {
+        showToast("Walang napiling slot.");
+        return;
+      }
+      const now = Date.now();
+      if (now - lastSubmitTs < 1500) {
+        showToast("Sandali lang—pinoproseso ang slot hold.");
+        return;
+      }
+      lastSubmitTs = now;
+
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const pax = parseInt(document.getElementById("custPax").value, 10) || 1;
+      const ref = document.getElementById("payRef").value.trim() || "For Admin Confirm";
+      const dateStr = document.getElementById("bookingDate").value;
+
+      selectedSlots.forEach((s) => {
+        appState.bookings.push({
+          id: "HOLD-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+          date: dateStr,
+          slot: s.slot,
+          court: s.court,
+          status: "held",
+          customer: name,
+          contact: contact,
+          pax: pax,
+          paymentMode: selectedPaymentMode,
+          ref: ref
+        });
+      });
+
+      saveState();
+      selectedSlots = [];
+      invalidateConfirmation();
+      renderMatrix();
+      renderRecentHolds();
+      showToast("Slot hold recorded! Final court assignment is confirmed by staff/admin.");
+    });
+
+    function renderRecentHolds() {
+      const box = document.getElementById("recentHoldsBox");
+      const holds = appState.bookings.filter((b) => b.status === "held").slice(-4).reverse();
+      if (!holds.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = '<div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:6px;">Recent Holds (Subject to Admin Confirmation)</div>' +
+        holds.map((h) => (
+          '<div class="queue-item"><div><strong>' + escapeHTML(h.customer) + '</strong> &bull; Court ' + escapeHTML(h.court) + ' (' + escapeHTML(h.slot) + ')<br><span style="color:var(--dim); font-size:0.74rem;">' + escapeHTML(h.paymentMode || "") + ' &bull; Ref: ' + escapeHTML(h.ref || "") + '</span></div><span class="pill amber">Held</span></div>'
+        )).join("");
+    }
+
+    // Queue Logic
+    function renderQueue() {
+      const qList = document.getElementById("queueList");
+      if (!appState.queue.length) {
+        qList.innerHTML = '<p style="font-size:0.82rem; color:var(--dim);">No players waiting in queue.</p>';
+      } else {
+        qList.innerHTML = appState.queue.map((p, idx) => (
+          '<div class="queue-item"><div><strong>#' + (idx + 1) + ' ' + escapeHTML(p.name) + '</strong> <span class="pill">' + escapeHTML(p.level) + '</span> <span style="color:var(--dim); font-size:0.74rem;">Games: ' + escapeHTML(p.games) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer('" + escapeHTML(p.id) + "')">Remove</button></div>'
+        )).join("");
+      }
+
+      const board = document.getElementById("courtMatchesBoard");
+      board.innerHTML = [1, 2, 3].map((cNum) => {
+        const players = appState.courtsMatch[cNum] || [];
+        return (
+          '<div class="court-match-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Court ' + cNum + '</strong><button type="button" class="btn btn-secondary btn-sm" onclick="clearMatchCourt(' + cNum + ')">Finish Match</button></div><div style="font-size:0.82rem; color:' + (players.length ? "var(--text)" : "var(--dim)") + ';">' + (players.length ? players.map((pl) => escapeHTML(pl.name)).join(" • ") : "Vacant — ready for next 4 players") + '</div></div>'
+        );
       }).join("");
     }
 
-    window.assignCourtFromQueue = function(courtNum) {
-      if (appState.queuePlayers.length < 4) {
-        showToast("Need at least 4 players in the waiting stack.");
-        return;
-      }
-      const nextFour = appState.queuePlayers.splice(0, 4);
-      const courtObj = appState.activeCourts.find((c) => c.court === courtNum);
-      courtObj.status = "Playing";
-      courtObj.players = nextFour.map((p) => p.name);
-      courtObj.startedAt = Date.now();
+    window.removeQueuePlayer = function (id) {
+      appState.queue = appState.queue.filter((p) => p.id !== id);
       saveState();
-      renderQueueBoard();
-      showToast(`Court ${courtNum} match started!`);
+      renderQueue();
     };
 
-    window.finishCourtMatch = function(courtNum) {
-      const courtObj = appState.activeCourts.find((c) => c.court === courtNum);
-      courtObj.players.forEach((name) => {
-        appState.queuePlayers.push({
-          id: Date.now() + Math.random(),
-          name,
-          level: "Intermediate",
-          note: "Returned from Court " + courtNum,
-          games: 1
-        });
+    window.clearMatchCourt = function (cNum) {
+      const current = appState.courtsMatch[cNum] || [];
+      current.forEach((pl) => {
+        appState.queue.push({ id: pl.id, name: pl.name, level: pl.level, games: (pl.games || 0) + 1 });
       });
-      courtObj.status = "Open";
-      courtObj.players = [];
-      courtObj.startedAt = null;
+      appState.courtsMatch[cNum] = [];
       saveState();
-      renderQueueBoard();
-      showToast(`Court ${courtNum} finished! Players returned to paddle stack.`);
+      renderQueue();
+      showToast("Court " + cNum + " match finished; players rotated back to queue.");
     };
 
-    window.autoAssignNextCourt = function() {
-      const openCourt = appState.activeCourts.find((c) => c.status === "Open");
-      if (!openCourt) {
-        showToast("All 3 courts currently have active games.");
+    document.getElementById("addQueueBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("qName");
+      const levelInput = document.getElementById("qLevel");
+      const name = nameInput.value.trim();
+      if (!name) {
+        showToast("Ilagay ang pangalan ng player.");
         return;
       }
-      assignCourtFromQueue(openCourt.court);
-    };
-
-    window.removeQueuePlayer = function(id) {
-      appState.queuePlayers = appState.queuePlayers.filter((p) => p.id !== id);
-      saveState();
-      renderQueueBoard();
-    };
-
-    window.resetDemoQueue = function() {
-      appState.queuePlayers = JSON.parse(JSON.stringify(defaultState.queuePlayers));
-      appState.activeCourts = JSON.parse(JSON.stringify(defaultState.activeCourts));
-      saveState();
-      renderQueueBoard();
-      showToast("Demo queue restored.");
-    };
-
-    document.getElementById("addQueueForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      appState.queuePlayers.push({
-        id: Date.now(),
-        name: document.getElementById("qPlayerName").value.trim(),
-        level: document.getElementById("qSkillLevel").value,
-        note: document.getElementById("qPartyNote").value.trim() || "Solo",
+      appState.queue.push({
+        id: "Q-" + Date.now().toString(36),
+        name,
+        level: levelInput.value,
         games: 0
       });
-      e.target.reset();
+      nameInput.value = "";
       saveState();
-      renderQueueBoard();
-      showToast("Player added to Open Play stack!");
+      renderQueue();
     });
 
-    // =========================================================
-    // VIEW 3: DIGITAL WAIVER & E-SIGNATURE PAD
-    // =========================================================
-    const canvas = document.getElementById("waiverCanvas");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-    let hasSigned = false;
-
-    ctx.strokeStyle = "#09090b";
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-
-    function getCanvasPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    canvas.addEventListener("mousedown", (e) => { drawing = true; hasSigned = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener("mousemove", (e) => { if (!drawing) return; const p = getCanvasPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener("mouseup", () => { drawing = false; });
-
-    canvas.addEventListener("touchstart", (e) => { e.preventDefault(); drawing = true; hasSigned = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
-    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); if (!drawing) return; const p = getCanvasPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-    window.addEventListener("touchend", () => { drawing = false; });
-
-    document.getElementById("clearSigBtn").addEventListener("click", () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasSigned = false;
-    });
-
-    function renderWaivers() {
-      document.getElementById("waiverCountSpan").textContent = appState.waivers.length;
-      document.getElementById("signedWaiversList").innerHTML = appState.waivers.map((w) => `
-        <div class="queue-item">
-          <div>
-            <strong>${escapeHtml(w.name)}</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(${escapeHtml(maskContact(w.mobile))})</span>
-            <div style="font-size:0.76rem; color:var(--text-secondary);">Emergency: ${escapeHtml(maskContact(w.emergency))} &bull; ${escapeHtml(w.session)}</div>
-          </div>
-          <span class="pill pill-green">${escapeHtml(w.signedAt)}</span>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("waiverForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!hasSigned) {
-        showToast("Please draw your signature on the pad first.");
+    document.getElementById("autoAssignBtn").addEventListener("click", () => {
+      const targetCourt = [1, 2, 3].find((c) => !(appState.courtsMatch[c] && appState.courtsMatch[c].length));
+      if (!targetCourt) {
+        showToast("Lahat ng 3 courts ay may active match na.");
         return;
       }
-      appState.waivers.unshift({
-        name: document.getElementById("waiverFullName").value.trim(),
-        mobile: document.getElementById("waiverMobile").value.trim(),
-        emergency: document.getElementById("waiverEmergency").value.trim(),
-        session: document.getElementById("waiverSessionType").value,
-        signedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      e.target.reset();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasSigned = false;
+      if (appState.queue.length < 4) {
+        showToast("Kailangan ng at least 4 players sa waiting stack.");
+        return;
+      }
+      appState.courtsMatch[targetCourt] = appState.queue.splice(0, 4);
+      saveState();
+      renderQueue();
+      showToast("Assigned 4 players to Court " + targetCourt + ".");
+    });
+
+    // Waiver Logic
+    function renderWaivers() {
+      const wrap = document.getElementById("signedWaiversList");
+      if (!appState.waivers.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = '<div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:6px;">Signed Waivers</div>' +
+        appState.waivers.slice(-5).reverse().map((w) => (
+          '<div class="queue-item"><div><strong>' + escapeHTML(w.name) + '</strong> <span style="color:var(--dim); font-size:0.76rem;">(' + escapeHTML(w.emergency) + ')</span></div><span class="pill green">Signed</span></div>'
+        )).join("");
+    }
+
+    document.getElementById("signWaiverBtn").addEventListener("click", () => {
+      const name = document.getElementById("waiverName").value.trim();
+      const emergency = document.getElementById("waiverEmergency").value.trim();
+      const agreed = document.getElementById("waiverAgree").checked;
+      if (!name || !emergency || !agreed) {
+        showToast("Kumpletuhin ang pangalan, emergency contact, at i-check ang agreement.");
+        return;
+      }
+      appState.waivers.push({ name, emergency, signedAt: new Date().toLocaleString() });
+      document.getElementById("waiverName").value = "";
+      document.getElementById("waiverEmergency").value = "";
+      document.getElementById("waiverAgree").checked = false;
       saveState();
       renderWaivers();
-      showToast("Digital waiver signed and recorded!");
+      showToast("Waiver signed for " + name + ".");
     });
 
-    // =========================================================
-    // VIEW 4: TOURNAMENT BRACKET & REGISTRATION
-    // =========================================================
-    function renderTournament() {
-      const rounds = ["Quarterfinals", "Semifinals", "Finals"];
-      const container = document.getElementById("tournamentBracketContainer");
-      container.innerHTML = rounds.map((r) => {
-        const matches = appState.tournamentMatches.filter((m) => m.round === r);
-        return `
-          <div class="bracket-col">
-            <h4>${escapeHtml(r)}</h4>
-            ${matches.map((m) => `
-              <div class="match-card">
-                <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">Match ${escapeHtml(m.id)}</div>
-                <div class="match-team"><span>${escapeHtml(m.teamA)}</span><strong>${Number(m.scoreA) || 0}</strong></div>
-                <div class="match-team"><span>${escapeHtml(m.teamB)}</span><strong>${Number(m.scoreB) || 0}</strong></div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("registeredTeamsList").innerHTML = appState.eventRegistrations.map((reg) => `
-        <div class="queue-item">
-          <div>
-            <strong>${escapeHtml(reg.team)}</strong>
-            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(reg.event)} &bull; ${escapeHtml(reg.category)}</div>
-          </div>
-          <span class="pill pill-green">Listed</span>
-        </div>
-      `).join("");
-    }
-
-    document.getElementById("eventRegForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      appState.eventRegistrations.unshift({
-        event: document.getElementById("evEventSelect").value,
-        team: document.getElementById("evTeamName").value.trim(),
-        category: document.getElementById("evCategory").value,
-        contact: document.getElementById("evContact").value.trim()
-      });
-      e.target.reset();
-      saveState();
-      renderTournament();
-      showToast("Event registration submitted!");
-    });
-
-    // =========================================================
-    // VIEW 6: ADMIN BOOKINGS & PAYMENT CONFIG
-    // =========================================================
+    // Admin Logic
     function renderAdminBookings() {
-      const tbody = document.getElementById("adminBookingsBody");
-      let confirmedRev = 0;
-
-      tbody.innerHTML = appState.bookings.map((b) => {
-        if (b.status === "Confirmed") confirmedRev += (Number(b.dueNow) || Number(b.total) || 0);
-        const pillCls = b.status === "Confirmed" ? "pill-green" : (b.status === "OpenPlay" ? "pill-blue" : "pill-amber");
-        const safeId = escapeHtml(b.id);
-        return `
-          <tr>
-            <td><strong>${safeId}</strong><br/>${escapeHtml(b.booker)}<br/><span style="color:var(--text-muted);">${escapeHtml(maskContact(b.phone))}</span></td>
-            <td>${escapeHtml(b.date)}<br/>${Number(b.slots?.length) || 0} slot(s) &bull; ${Number(b.pax) || 0} pax${b.recurring ? "<br/><span style='color:#fca5a5;'>Recurring</span>" : ""}</td>
-            <td>₱${(Number(b.dueNow) || 0).toLocaleString()} / ₱${(Number(b.total) || 0).toLocaleString()}<br/><span style="color:var(--text-muted);">${escapeHtml(b.payMethod)} (${escapeHtml(b.refNo)})</span></td>
-            <td><span class="pill ${pillCls}">${escapeHtml(b.status)}</span></td>
-            <td>
-              ${b.status === "Pending"
-                ? `<button type="button" class="btn btn-green btn-sm" onclick="approveBooking('${safeId}')">Approve</button>`
-                : ""}
-              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteBooking('${safeId}')">Remove</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      document.getElementById("totalRevenueBadge").innerHTML = `Confirmed Collected: &#8369;${confirmedRev.toLocaleString()}`;
+      const box = document.getElementById("adminBookingsList");
+      if (!appState.bookings.length) {
+        box.innerHTML = '<p style="color:var(--dim);">No bookings or blocks recorded.</p>';
+        return;
+      }
+      box.innerHTML = appState.bookings.map((b) => (
+        '<div class="queue-item"><div><strong>' + escapeHTML(b.customer) + '</strong> &bull; ' + escapeHTML(b.date) + ' &bull; C' + escapeHTML(b.court) + ' (' + escapeHTML(b.slot) + ') <span class="pill">' + escapeHTML(b.status) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="deleteBookingEntry('" + escapeHTML(b.id) + "')">Delete</button></div>'
+      )).join("");
     }
 
-    window.approveBooking = function(id) {
-      const target = appState.bookings.find((b) => b.id === id);
-      if (target) target.status = "Confirmed";
-      saveState();
-      renderAdminBookings();
-      renderCourtMatrix();
-      showToast(`Booking ${id} confirmed & court slot locked!`);
-    };
-
-    window.deleteBooking = function(id) {
+    window.deleteBookingEntry = function (id) {
       appState.bookings = appState.bookings.filter((b) => b.id !== id);
       saveState();
+      renderMatrix();
+      renderRecentHolds();
       renderAdminBookings();
-      renderCourtMatrix();
-      showToast(`Booking ${id} removed.`);
     };
 
-    // Sync Admin Payment Config Inputs
-    function syncAdminPaymentForm() {
-      const cfg = appState.paymentConfig;
-      document.getElementById("cfgEnableQrph").checked = cfg.enableQrph;
-      document.getElementById("cfgEnableEwallet").checked = cfg.enableEwallet;
-      document.getElementById("cfgEnableBank").checked = cfg.enableBank;
-      document.getElementById("cfgEnableGateway").checked = cfg.enableGateway;
-      document.getElementById("cfgEnableCash").checked = cfg.enableCash;
-      document.getElementById("cfgDepositRule").value = cfg.depositRule;
-      document.getElementById("cfgAccountName").value = cfg.accountName;
-      document.getElementById("cfgGcashMayaNo").value = cfg.gcashMayaNo;
-      document.getElementById("cfgBankDetails").value = cfg.bankDetails;
-      document.getElementById("cfgGatewayUrl").value = cfg.gatewayUrl;
-    }
-
-    document.getElementById("cfgQrUpload").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !isSafeImageFile(file)) {
-        e.target.value = "";
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast("Maling Admin PIN.");
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        appState.paymentConfig.qrDataUrl = reader.result;
-        saveState();
-        renderPaymentSelector();
-        showToast("Client QR image uploaded & live!");
-      };
-      reader.readAsDataURL(file);
+      adminUnlocked = true;
+      document.getElementById("adminLockedBox").style.display = "none";
+      document.getElementById("adminUnlockedBox").style.display = "grid";
+      renderAdminBookings();
     });
 
-    document.getElementById("paymentConfigForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      appState.paymentConfig.enableQrph = document.getElementById("cfgEnableQrph").checked;
-      appState.paymentConfig.enableEwallet = document.getElementById("cfgEnableEwallet").checked;
-      appState.paymentConfig.enableBank = document.getElementById("cfgEnableBank").checked;
-      appState.paymentConfig.enableGateway = document.getElementById("cfgEnableGateway").checked;
-      appState.paymentConfig.enableCash = document.getElementById("cfgEnableCash").checked;
-      appState.paymentConfig.depositRule = document.getElementById("cfgDepositRule").value;
-      appState.paymentConfig.accountName = document.getElementById("cfgAccountName").value.trim();
-      appState.paymentConfig.gcashMayaNo = document.getElementById("cfgGcashMayaNo").value.trim();
-      appState.paymentConfig.bankDetails = document.getElementById("cfgBankDetails").value.trim();
-      appState.paymentConfig.gatewayUrl = document.getElementById("cfgGatewayUrl").value.trim();
-
-      saveState();
-      renderPaymentSelector();
-      recalculateTotals();
-      showToast("Payment setup saved & updated across the booking app!");
-    });
-
-    // =========================================================
-    // ADMIN ACCESS GATE (PIN + SECRET URL/SHORTCUT)
-    // =========================================================
-    const DEFAULT_ADMIN_PIN = "1234";
-    let adminUnlocked = sessionStorage.getItem("ph_admin_unlocked") === "1";
-    let pendingAdminView = false;
-
-    async function ensureAdminPinHash() {
-      if (!appState.adminPinHash) {
-        appState.adminPinHash = await hashPin(DEFAULT_ADMIN_PIN);
-        saveState();
-      }
-    }
-
-    function revealAdminTab() {
-      const tab = document.getElementById("adminNavTab");
-      if (tab) tab.style.display = "inline-flex";
-    }
-
-    function updateAdminLockBadge() {
-      const badge = document.getElementById("adminLockBadge");
-      if (!badge) return;
-      if (adminUnlocked) {
-        badge.className = "pill pill-green";
-        badge.textContent = "Admin Unlocked";
-      } else {
-        badge.className = "pill pill-red";
-        badge.textContent = "Locked";
-      }
-    }
-
-    function openAdminPinModal() {
-      pendingAdminView = true;
-      const input = document.getElementById("adminPinInput");
-      input.value = "";
-      document.getElementById("adminPinModal").classList.add("open");
-      setTimeout(() => input.focus(), 50);
-    }
-
-    window.closeAdminPinModal = function() {
-      pendingAdminView = false;
-      document.getElementById("adminPinModal").classList.remove("open");
-    };
-
-    window.lockAdminSession = function() {
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
       adminUnlocked = false;
-      sessionStorage.removeItem("ph_admin_unlocked");
-      ensureAdminPinHash();
-    updateAdminLockBadge();
-      switchView("booking");
-      showToast("Admin session locked.");
-    };
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminUnlockedBox").style.display = "none";
+      document.getElementById("adminLockedBox").style.display = "block";
+    });
 
-    window.updateCustomAdminPin = async function(newPinRaw) {
-      const clean = String(newPinRaw ?? "").trim();
-      if (clean.length < 4) {
-        showToast("Dapat hindi bababa sa 4 digits/characters ang bagong PIN.");
-        return;
-      }
-      appState.adminPinHash = await hashPin(clean);
+    document.getElementById("toggleSampleOpenPlayBtn").addEventListener("click", () => {
+      appState.includeSampleOpenPlay = !appState.includeSampleOpenPlay;
       saveState();
-      showToast("Na-update na ang Admin PIN.");
-    };
+      renderMatrix();
+      showToast(appState.includeSampleOpenPlay ? "Sample Open Play slots shown." : "Sample Open Play slots hidden.");
+    });
 
-    window.clearClientRecordsForHandover = function() {
-      appState.bookings = JSON.parse(JSON.stringify(defaultState.bookings));
-      appState.waivers = [];
-      appState.eventRegistrations = [];
+    document.getElementById("resetDemoStateBtn").addEventListener("click", () => {
+      appState = buildDefaultState();
+      selectedSlots = [];
+      invalidateConfirmation();
       saveState();
-      renderCourtMatrix();
-      recalculateTotals();
+      renderMatrix();
+      renderQueue();
       renderWaivers();
-      renderTournament();
+      renderRecentHolds();
       renderAdminBookings();
-      showToast("Na-clear ang test/client records para sa client handover.");
-    };
-
-    let failedPinAttempts = 0;
-    let pinLockUntil = 0;
-
-    document.getElementById("adminPinForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const now = Date.now();
-      if (now < pinLockUntil) {
-        const secs = Math.ceil((pinLockUntil - now) / 1000);
-        showToast(`Masyadong maraming maling PIN. Subukan ulit pagkalipas ng ${secs}s.`);
-        return;
-      }
-      await ensureAdminPinHash();
-      const entered = document.getElementById("adminPinInput").value.trim();
-      const enteredHash = await hashPin(entered);
-      if (enteredHash === appState.adminPinHash) {
-        failedPinAttempts = 0;
-        pinLockUntil = 0;
-        adminUnlocked = true;
-        sessionStorage.setItem("ph_admin_unlocked", "1");
-        revealAdminTab();
-        updateAdminLockBadge();
-        document.getElementById("adminPinModal").classList.remove("open");
-        if (pendingAdminView) {
-          pendingAdminView = false;
-          activateViewDirectly("admin");
-        }
-        showToast("Admin access unlocked!");
-      } else {
-        failedPinAttempts += 1;
-        if (failedPinAttempts >= 5) {
-          pinLockUntil = Date.now() + 30000;
-          failedPinAttempts = 0;
-          showToast("Maling PIN nang 5 beses. Naka-lock muna nang 30 segundo.");
-        } else {
-          showToast(`Incorrect PIN (${failedPinAttempts}/5).`);
-        }
-      }
+      showToast("Demo data reset to default state.");
     });
 
-    function activateViewDirectly(viewName) {
-      document.querySelectorAll(".nav-tab").forEach((t) => {
-        t.classList.toggle("active", t.getAttribute("data-view") === viewName);
-      });
-      document.querySelectorAll(".app-view").forEach((v) => {
-        v.classList.toggle("active", v.id === "view-" + viewName);
-      });
-    }
-
-    function switchView(viewName) {
-      if (viewName === "admin") {
-        revealAdminTab();
-        if (!adminUnlocked) {
-          openAdminPinModal();
-          return;
-        }
-      }
-      activateViewDirectly(viewName);
-    }
-
-    // Keyboard shortcut: Ctrl + Shift + A reveals and opens Admin PIN modal
-    window.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        revealAdminTab();
-        switchView("admin");
+        const adminTab = document.querySelector('.app-tab[data-view="admin"]');
+        if (adminTab) adminTab.click();
       }
     });
 
-    // Check URL query (?admin=1) or hash (#admin) on load
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("admin") === "1" || window.location.hash === "#admin") {
-      revealAdminTab();
-    }
-
-    // =========================================================
-    // INITIALIZE ALL MODULES
-    // =========================================================
-    updateAdminLockBadge();
-    renderCourtMatrix();
-    recalculateTotals();
-    syncAdminPaymentForm();
-    renderPaymentSelector();
-    renderQueueBoard();
+    // Initial render
+    renderMatrix();
+    renderQueue();
     renderWaivers();
-    renderTournament();
-    renderAdminBookings();
+    renderRecentHolds();
+    updateConfirmationUI();
   </script>
 </body>
 </html>
