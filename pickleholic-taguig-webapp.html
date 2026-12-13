@@ -37,41 +37,28 @@
       padding: 18px 14px 48px;
     }
 
-    #bg-gif-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: #07090c;
+    .mini-rally-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
-    #bg-gif-layer img {
-      width: 118vw;
-      height: 118vh;
-      min-width: 100%;
-      min-height: 100%;
+    .mini-rally-banner img {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: 112px;
       object-fit: cover;
-      transform: scale(1.16);
-      transform-origin: center center;
-      opacity: 0.72;
-      filter: contrast(1.06) saturate(1.05);
+      border-radius: 6px;
     }
 
-    #bg-gif-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(7, 9, 12, 0.14) 0%, rgba(7, 9, 12, 0.62) 100%),
-        linear-gradient(180deg, rgba(7, 9, 12, 0.25) 0%, rgba(7, 9, 12, 0.42) 55%, rgba(7, 9, 12, 0.72) 100%);
-    }
-
-    /* Clean professional surfaces over the architectural arena backdrop */
+        /* Clean professional surfaces over the architectural arena backdrop */
     header,
     .card,
     .rules-box {
@@ -420,10 +407,6 @@
   </style>
 </head>
 <body id="top">
-  <div id="bg-gif-layer" aria-hidden="true">
-    <img src="pickleholic_transparent_hard_rally.gif" alt="" />
-  </div>
-  <div id="bg-gif-vignette" aria-hidden="true"></div>
   <div class="container">
     <header>
       <div class="brand">
@@ -533,6 +516,11 @@
         </a>
       </section>
 
+      <div class="right-col">
+        <div class="mini-rally-banner" aria-hidden="true">
+          <img src="pickleholic_transparent_hard_rally.gif" alt="Pickleholic Hard Rally" />
+        </div>
+
       <section id="queue" class="card">
         <div class="card-header">
           <span class="section-icon" aria-hidden="true">
@@ -583,6 +571,7 @@
           </div>
         </div>
       </section>
+      </div>
     </div>
 
     <section id="rules" class="rules-box">
