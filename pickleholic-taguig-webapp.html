@@ -63,12 +63,13 @@
         linear-gradient(180deg, rgba(7, 9, 12, 0.22) 0%, rgba(7, 9, 12, 0.38) 55%, rgba(7, 9, 12, 0.65) 100%);
     }
 
-    /* Slightly translucent cards so the left-vs-right 3D court action reads cleanly behind */
+    /* Clean professional surfaces over the architectural arena backdrop */
     header,
     .card,
     .rules-box {
-      background: rgba(17, 21, 28, 0.84);
-      backdrop-filter: blur(4px);
+      background: rgba(14, 18, 25, 0.90);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     .container {
@@ -88,10 +89,21 @@
       padding: 12px 18px;
       margin-bottom: 14px;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
     }
 
     .brand {
@@ -157,9 +169,10 @@
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .nav-links a {
@@ -167,13 +180,15 @@
       color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 7px;
       font-size: 0.84rem;
       font-weight: 600;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .nav-links a:hover {
@@ -417,7 +432,6 @@
             <h1>Pickleholic</h1>
             <span class="brand-tag">Taguig Arena</span>
           </div>
-          <p>Court Rate Estimator, Open Play Split &amp; Court Master Guide</p>
         </div>
       </div>
 
@@ -658,22 +672,22 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
-    (function initRealisticPickleball3D() {
+    (function initProArenaBackdrop() {
       const mount = document.getElementById("bg3d-layer");
       if (!mount || typeof THREE === "undefined") return;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x07090c, 0.013);
+      scene.fog = new THREE.FogExp2(0x07090c, 0.015);
 
-      // Fixed steady camera framing left vs right players clearly across the net
+      // Steady architectural view of a clean indoor pickleball court
       const camera = new THREE.PerspectiveCamera(
-        37,
+        38,
         window.innerWidth / Math.max(1, window.innerHeight),
         0.1,
         140
       );
-      camera.position.set(0.0, 4.6, 17.8);
-      camera.lookAt(0.0, 1.25, 0.0);
+      camera.position.set(0.0, 5.2, 16.5);
+      camera.lookAt(0.0, 0.8, -1.5);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -681,710 +695,145 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.22;
+      renderer.toneMappingExposure = 1.15;
       mount.appendChild(renderer.domElement);
 
-      const hemiLight = new THREE.HemisphereLight(0xeef2ff, 0x0f172a, 1.25);
-      hemiLight.position.set(0, 18, 0);
-      scene.add(hemiLight);
+      // Balanced studio/arena lighting
+      const hemi = new THREE.HemisphereLight(0xe2e8f0, 0x0b0f17, 1.15);
+      hemi.position.set(0, 18, 0);
+      scene.add(hemi);
 
-      const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.0);
-      keyLight.position.set(0, 15, 11);
-      keyLight.castShadow = true;
-      keyLight.shadow.mapSize.width = 1024;
-      keyLight.shadow.mapSize.height = 1024;
-      const b = 15;
-      keyLight.shadow.camera.left = -b;
-      keyLight.shadow.camera.right = b;
-      keyLight.shadow.camera.top = b;
-      keyLight.shadow.camera.bottom = -b;
-      keyLight.shadow.bias = -0.0005;
-      scene.add(keyLight);
+      const dirLight = new THREE.DirectionalLight(0xf8fafc, 1.65);
+      dirLight.position.set(6, 16, 10);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      scene.add(dirLight);
 
-      const leftLight = new THREE.DirectionalLight(0xf43f5e, 0.9);
-      leftLight.position.set(-14, 7, 6);
-      scene.add(leftLight);
+      const rimRed = new THREE.PointLight(0xe11d2a, 3.2, 26);
+      rimRed.position.set(-10, 4.5, -4);
+      scene.add(rimRed);
 
-      const rightLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
-      rightLight.position.set(14, 7, 6);
-      scene.add(rightLight);
+      const rimBlue = new THREE.PointLight(0x38bdf8, 2.4, 26);
+      rimBlue.position.set(10, 4.5, -4);
+      scene.add(rimBlue);
 
-      // Static court & net (never moves)
-      const floorGroup = new THREE.Group();
-      scene.add(floorGroup);
+      // Arena floor & court
+      const arenaGroup = new THREE.Group();
+      scene.add(arenaGroup);
 
-      const surroundMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(42, 26),
-        new THREE.MeshStandardMaterial({ color: 0x0f1520, roughness: 0.78, metalness: 0.1 })
+      const outerFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(46, 30),
+        new THREE.MeshStandardMaterial({ color: 0x0c111a, roughness: 0.82, metalness: 0.1 })
       );
-      surroundMesh.rotation.x = -Math.PI / 2;
-      surroundMesh.receiveShadow = true;
-      floorGroup.add(surroundMesh);
+      outerFloor.rotation.x = -Math.PI / 2;
+      outerFloor.receiveShadow = true;
+      arenaGroup.add(outerFloor);
 
-      const courtLengthX = 19.6;
-      const courtWidthZ = 10.4;
+      const courtW = 11.4;
+      const courtL = 19.2;
 
-      const courtMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(courtLengthX, courtWidthZ),
-        new THREE.MeshStandardMaterial({ color: 0x1d4573, roughness: 0.42, metalness: 0.08 })
+      const courtSurface = new THREE.Mesh(
+        new THREE.PlaneGeometry(courtW, courtL),
+        new THREE.MeshStandardMaterial({ color: 0x18395e, roughness: 0.44, metalness: 0.08 })
       );
-      courtMesh.rotation.x = -Math.PI / 2;
-      courtMesh.position.y = 0.01;
-      courtMesh.receiveShadow = true;
-      floorGroup.add(courtMesh);
+      courtSurface.rotation.x = -Math.PI / 2;
+      courtSurface.position.set(0, 0.01, -1.2);
+      courtSurface.receiveShadow = true;
+      arenaGroup.add(courtSurface);
 
-      const nvzMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(4.4, courtWidthZ - 0.5),
-        new THREE.MeshStandardMaterial({ color: 0x16385e, roughness: 0.46, metalness: 0.08 })
-      );
-      nvzMesh.rotation.x = -Math.PI / 2;
-      nvzMesh.position.set(0, 0.015, 0);
-      nvzMesh.receiveShadow = true;
-      floorGroup.add(nvzMesh);
+      // Subtle kitchen / NVZ tone on both sides of the net
+      const kitchenMat = new THREE.MeshStandardMaterial({ color: 0x132e4d, roughness: 0.48, metalness: 0.08 });
+      const kitchenMesh = new THREE.Mesh(new THREE.PlaneGeometry(courtW - 0.6, 4.4), kitchenMat);
+      kitchenMesh.rotation.x = -Math.PI / 2;
+      kitchenMesh.position.set(0, 0.015, -1.2);
+      kitchenMesh.receiveShadow = true;
+      arenaGroup.add(kitchenMesh);
 
-      const lineMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-      function addLine(x, z, w, l) {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), lineMat);
+      // Crisp white boundary & kitchen lines
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.85 });
+      function drawLine(x, z, w, d) {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lineMat);
         m.rotation.x = -Math.PI / 2;
         m.position.set(x, 0.02, z);
-        floorGroup.add(m);
+        arenaGroup.add(m);
       }
 
-      const halfX = courtLengthX / 2 - 0.35;
-      const halfZ = courtWidthZ / 2 - 0.25;
+      const hw = courtW / 2 - 0.35;
+      const hl = courtL / 2 - 0.4;
+      const cz = -1.2;
 
-      addLine(-halfX, 0, 0.12, halfZ * 2 + 0.12);
-      addLine(halfX, 0, 0.12, halfZ * 2 + 0.12);
-      addLine(0, -halfZ, halfX * 2, 0.12);
-      addLine(0, halfZ, halfX * 2, 0.12);
-      addLine(-2.2, 0, 0.11, halfZ * 2);
-      addLine(2.2, 0, 0.11, halfZ * 2);
-      addLine(-(halfX + 2.2) / 2, 0, halfX - 2.2, 0.1);
-      addLine((halfX + 2.2) / 2, 0, halfX - 2.2, 0.1);
+      // Outer sidelines & baselines
+      drawLine(-hw, cz, 0.11, hl * 2);
+      drawLine(hw, cz, 0.11, hl * 2);
+      drawLine(0, cz - hl, hw * 2, 0.11);
+      drawLine(0, cz + hl, hw * 2, 0.11);
 
-      const netGroup = new THREE.Group();
-      scene.add(netGroup);
+      // NVZ lines & center service lines
+      drawLine(0, cz - 2.2, hw * 2, 0.1);
+      drawLine(0, cz + 2.2, hw * 2, 0.1);
+      drawLine(0, cz - (hl + 2.2) / 2, 0.09, hl - 2.2);
+      drawLine(0, cz + (hl + 2.2) / 2, 0.09, hl - 2.2);
 
-      const postGeo = new THREE.CylinderGeometry(0.095, 0.115, 1.12, 16);
-      const postMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6, roughness: 0.3 });
+      // Clean center net
+      const postGeo = new THREE.CylinderGeometry(0.085, 0.1, 1.06, 16);
+      const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.3 });
 
-      const frontPost = new THREE.Mesh(postGeo, postMat);
-      frontPost.position.set(0, 0.56, halfZ + 0.35);
-      frontPost.castShadow = true;
+      const leftPost = new THREE.Mesh(postGeo, postMat);
+      leftPost.position.set(-hw - 0.3, 0.53, cz);
+      leftPost.castShadow = true;
 
-      const backPost = new THREE.Mesh(postGeo, postMat);
-      backPost.position.set(0, 0.56, -(halfZ + 0.35));
-      backPost.castShadow = true;
-      netGroup.add(frontPost, backPost);
+      const rightPost = new THREE.Mesh(postGeo, postMat);
+      rightPost.position.set(hw + 0.3, 0.53, cz);
+      rightPost.castShadow = true;
+      arenaGroup.add(leftPost, rightPost);
 
-      const netSpanZ = (halfZ + 0.35) * 2;
-      const netHeight = 0.88;
       const netMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(netSpanZ, netHeight, 44, 12),
+        new THREE.PlaneGeometry((hw + 0.3) * 2, 0.84, 36, 10),
         new THREE.MeshBasicMaterial({
-          color: 0xe2e8f0,
+          color: 0xcbd5e1,
           wireframe: true,
           transparent: true,
-          opacity: 0.48
+          opacity: 0.36
         })
       );
-      netMesh.rotation.y = Math.PI / 2;
-      netMesh.position.set(0, 0.47, 0);
-      netGroup.add(netMesh);
+      netMesh.position.set(0, 0.45, cz);
+      arenaGroup.add(netMesh);
 
-      const topTape = new THREE.Mesh(
-        new THREE.BoxGeometry(0.06, 0.055, netSpanZ),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 })
+      const netTape = new THREE.Mesh(
+        new THREE.BoxGeometry((hw + 0.3) * 2, 0.05, 0.05),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
       );
-      topTape.position.set(0, 0.92, 0);
-      topTape.castShadow = true;
-      netGroup.add(topTape);
+      netTape.position.set(0, 0.88, cz);
+      netTape.castShadow = true;
+      arenaGroup.add(netTape);
 
-      const backWall = new THREE.Mesh(
-        new THREE.PlaneGeometry(48, 16),
-        new THREE.MeshStandardMaterial({ color: 0x0b1018, roughness: 0.9 })
+      // Architectural back wall & overhead linear light fixtures
+      const wall = new THREE.Mesh(
+        new THREE.PlaneGeometry(52, 18),
+        new THREE.MeshStandardMaterial({ color: 0x0a0e16, roughness: 0.9 })
       );
-      backWall.position.set(0, 7.5, -14);
-      scene.add(backWall);
+      wall.position.set(0, 8.0, -15);
+      arenaGroup.add(wall);
 
-      [-7.5, 0, 7.5].forEach((xPos) => {
-        const bar = new THREE.Mesh(
-          new THREE.BoxGeometry(0.55, 0.14, 8.5),
-          new THREE.MeshBasicMaterial({ color: 0xf1f5f9 })
-        );
-        bar.position.set(xPos, 9.8, -1);
-        scene.add(bar);
+      const fixtureMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.65 });
+      [-4.2, 0, 4.2].forEach((xPos) => {
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.1, 11.0), fixtureMat);
+        strip.position.set(xPos, 9.6, -2.5);
+        arenaGroup.add(strip);
       });
 
-      // Helper: smooth lathed limb with natural muscle taper
-      function createTaperedLimb(topR, midR, botR, length, mat, radialSegs = 16) {
-        const pts = [
-          new THREE.Vector2(0.002, 0),
-          new THREE.Vector2(botR * 0.92, length * 0.08),
-          new THREE.Vector2(botR, length * 0.25),
-          new THREE.Vector2(midR, length * 0.58),
-          new THREE.Vector2(topR * 0.98, length * 0.88),
-          new THREE.Vector2(topR * 0.72, length),
-          new THREE.Vector2(0.002, length)
-        ];
-        const geo = new THREE.LatheGeometry(pts, radialSegs);
-        geo.translate(0, -length, 0);
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        return mesh;
-      }
-
-      // Helper: sculpted human torso with waist pinch, ribcage, and chest contour
-      function createSculptedTorso(mat, buildScale = 1.0) {
-        const pts = [
-          new THREE.Vector2(0.002, 0.0),
-          new THREE.Vector2(0.185 * buildScale, 0.03),
-          new THREE.Vector2(0.172 * buildScale, 0.14), // natural waist taper
-          new THREE.Vector2(0.195 * buildScale, 0.28), // ribcage
-          new THREE.Vector2(0.238 * buildScale, 0.44), // chest / upper back
-          new THREE.Vector2(0.222 * buildScale, 0.54), // shoulder line
-          new THREE.Vector2(0.115 * buildScale, 0.59), // collar base
-          new THREE.Vector2(0.002, 0.60)
-        ];
-        const geo = new THREE.LatheGeometry(pts, 24);
-        geo.scale(1.16, 1.0, 0.76);
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        return mesh;
-      }
-
-      // Helper: sculpted shorts/pelvis with smooth hip curves
-      function createSculptedPelvis(mat, buildScale = 1.0) {
-        const pts = [
-          new THREE.Vector2(0.002, -0.11),
-          new THREE.Vector2(0.175 * buildScale, -0.09),
-          new THREE.Vector2(0.205 * buildScale, -0.01),
-          new THREE.Vector2(0.195 * buildScale, 0.09),
-          new THREE.Vector2(0.178 * buildScale, 0.13),
-          new THREE.Vector2(0.002, 0.135)
-        ];
-        const geo = new THREE.LatheGeometry(pts, 22);
-        geo.scale(1.12, 1.0, 0.84);
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        return mesh;
-      }
-
-      // Organic, realistic human athlete rig (+Z local forward)
-      function createRealisticPlayer({
-        shirtColor,
-        shortsColor,
-        trimColor,
-        skinColor,
-        hairColor,
-        hasVisor,
-        buildScale = 1.0,
-        ponytail = false
-      }) {
-        const root = new THREE.Group();
-
-        const skinMat = new THREE.MeshStandardMaterial({
-          color: skinColor,
-          roughness: 0.52,
-          metalness: 0.02
-        });
-        const shirtMat = new THREE.MeshStandardMaterial({
-          color: shirtColor,
-          roughness: 0.46,
-          metalness: 0.05
-        });
-        const shortsMat = new THREE.MeshStandardMaterial({
-          color: shortsColor,
-          roughness: 0.56,
-          metalness: 0.04
-        });
-        const trimMat = new THREE.MeshStandardMaterial({
-          color: trimColor,
-          roughness: 0.4,
-          metalness: 0.08
-        });
-        const shoeMat = new THREE.MeshStandardMaterial({
-          color: 0xf8fafc,
-          roughness: 0.36,
-          metalness: 0.08
-        });
-        const soleMat = new THREE.MeshStandardMaterial({
-          color: 0x1e293b,
-          roughness: 0.68
-        });
-        const hairMat = new THREE.MeshStandardMaterial({
-          color: hairColor,
-          roughness: 0.72
-        });
-
-        const hipPivot = new THREE.Group();
-        hipPivot.position.set(0, 1.0, 0);
-        root.add(hipPivot);
-
-        const pelvis = createSculptedPelvis(shortsMat, buildScale);
-        hipPivot.add(pelvis);
-
-        const torsoPivot = new THREE.Group();
-        torsoPivot.position.set(0, 0.11, 0);
-        hipPivot.add(torsoPivot);
-
-        const chest = createSculptedTorso(shirtMat, buildScale);
-        torsoPivot.add(chest);
-
-        // Smooth contoured athletic stripe / jersey panel following chest curve
-        const chestBand = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.228 * buildScale, 0.192 * buildScale, 0.24, 22, 1, true, -0.58, 1.16),
-          trimMat
-        );
-        chestBand.position.set(0, 0.34, 0.01);
-        chestBand.scale.set(1.17, 1.0, 0.78);
-        torsoPivot.add(chestBand);
-
-        // Rounded neck connecting torso and head
-        const neck = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.068 * buildScale, 0.082 * buildScale, 0.12, 16),
-          skinMat
-        );
-        neck.position.set(0, 0.6, 0.01);
-        neck.castShadow = true;
-        torsoPivot.add(neck);
-
-        const headPivot = new THREE.Group();
-        headPivot.position.set(0, 0.67, 0.02);
-        torsoPivot.add(headPivot);
-
-        // Human head with gentle jaw/chin taper
-        const headPts = [
-          new THREE.Vector2(0.002, -0.175),
-          new THREE.Vector2(0.072, -0.155),
-          new THREE.Vector2(0.118, -0.095),
-          new THREE.Vector2(0.142, -0.01),
-          new THREE.Vector2(0.145, 0.065),
-          new THREE.Vector2(0.115, 0.135),
-          new THREE.Vector2(0.055, 0.172),
-          new THREE.Vector2(0.002, 0.18)
-        ];
-        const headGeo = new THREE.LatheGeometry(headPts, 24);
-        headGeo.scale(0.94, 1.04, 1.04);
-        const head = new THREE.Mesh(headGeo, skinMat);
-        head.position.set(0, 0.125, 0);
-        head.castShadow = true;
-        headPivot.add(head);
-
-        // Subtle ears
-        const earGeo = new THREE.SphereGeometry(0.032, 12, 12);
-        earGeo.scale(0.45, 1.15, 0.85);
-        const leftEar = new THREE.Mesh(earGeo, skinMat);
-        leftEar.position.set(0.136, 0.12, -0.005);
-        const rightEar = new THREE.Mesh(earGeo, skinMat);
-        rightEar.position.set(-0.136, 0.12, -0.005);
-        headPivot.add(leftEar, rightEar);
-
-        // Natural layered hair cap
-        const hairCap = new THREE.Mesh(
-          new THREE.SphereGeometry(0.154, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.62),
-          hairMat
-        );
-        hairCap.position.set(0, 0.14, -0.014);
-        hairCap.scale.set(0.98, 1.05, 1.06);
-        hairCap.rotation.x = -0.16;
-        hairCap.castShadow = true;
-        headPivot.add(hairCap);
-
-        if (ponytail) {
-          const pony = new THREE.Mesh(
-            new THREE.CapsuleGeometry(0.042, 0.16, 8, 12),
-            hairMat
-          );
-          pony.position.set(0, 0.14, -0.165);
-          pony.rotation.x = -0.65;
-          pony.castShadow = true;
-          headPivot.add(pony);
-        }
-
-        if (hasVisor) {
-          const visorBand = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.156, 0.156, 0.052, 22, 1, true),
-            trimMat
-          );
-          visorBand.position.set(0, 0.175, 0);
-          headPivot.add(visorBand);
-
-          const brim = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.22, 0.23, 0.016, 22, 1, false, -0.78, 1.56),
-            trimMat
-          );
-          brim.position.set(0, 0.185, 0.055);
-          brim.castShadow = true;
-          headPivot.add(brim);
-        }
-
-        // Right arm + rounded shoulder deltoid + pickleball paddle
-        const rShoulder = new THREE.Group();
-        rShoulder.position.set(-0.275 * buildScale, 0.49, 0);
-        torsoPivot.add(rShoulder);
-
-        const deltoidGeo = new THREE.SphereGeometry(0.086 * buildScale, 16, 14);
-        const rDeltoid = new THREE.Mesh(deltoidGeo, shirtMat);
-        rDeltoid.position.set(0, -0.02, 0);
-        rDeltoid.castShadow = true;
-        rShoulder.add(rDeltoid);
-
-        const rUpperArm = createTaperedLimb(0.068 * buildScale, 0.062 * buildScale, 0.052 * buildScale, 0.28, skinMat);
-        rUpperArm.position.set(0, -0.03, 0);
-        rShoulder.add(rUpperArm);
-
-        const rElbow = new THREE.Group();
-        rElbow.position.set(0, -0.31, 0);
-        rShoulder.add(rElbow);
-
-        const rForearm = createTaperedLimb(0.056 * buildScale, 0.052 * buildScale, 0.041 * buildScale, 0.26, skinMat);
-        rForearm.position.set(0, -0.01, 0);
-        rElbow.add(rForearm);
-
-        const handGroup = new THREE.Group();
-        handGroup.position.set(0, -0.27, 0.015);
-        rElbow.add(handGroup);
-
-        const palm = new THREE.Mesh(new THREE.SphereGeometry(0.054 * buildScale, 14, 12), skinMat);
-        palm.scale.set(0.92, 1.05, 1.15);
-        palm.castShadow = true;
-        handGroup.add(palm);
-
-        const paddleGroup = new THREE.Group();
-        paddleGroup.position.set(0, -0.04, 0.075);
-        paddleGroup.rotation.x = Math.PI * 0.42;
-        handGroup.add(paddleGroup);
-
-        const grip = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.021, 0.024, 0.16, 12),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 })
-        );
-        grip.castShadow = true;
-        paddleGroup.add(grip);
-
-        // Rounded oval pickleball paddle face
-        const faceShape = new THREE.Shape();
-        faceShape.absellipse(0, 0.24, 0.125, 0.17, 0, Math.PI * 2, false, 0);
-        const paddleFace = new THREE.Mesh(
-          new THREE.ExtrudeGeometry(faceShape, {
-            depth: 0.022,
-            bevelEnabled: true,
-            bevelSegments: 3,
-            steps: 1,
-            bevelSize: 0.006,
-            bevelThickness: 0.005
-          }),
-          new THREE.MeshStandardMaterial({ color: trimColor, roughness: 0.34, metalness: 0.12 })
-        );
-        paddleFace.position.set(0, 0, -0.011);
-        paddleFace.castShadow = true;
-        paddleGroup.add(paddleFace);
-
-        // Left balance arm
-        const lShoulder = new THREE.Group();
-        lShoulder.position.set(0.275 * buildScale, 0.49, 0);
-        torsoPivot.add(lShoulder);
-
-        const lDeltoid = new THREE.Mesh(deltoidGeo, shirtMat);
-        lDeltoid.position.set(0, -0.02, 0);
-        lDeltoid.castShadow = true;
-        lShoulder.add(lDeltoid);
-
-        const lUpperArm = createTaperedLimb(0.068 * buildScale, 0.062 * buildScale, 0.052 * buildScale, 0.28, skinMat);
-        lUpperArm.position.set(0, -0.03, 0);
-        lShoulder.add(lUpperArm);
-
-        const lElbow = new THREE.Group();
-        lElbow.position.set(0, -0.31, 0);
-        lShoulder.add(lElbow);
-
-        const lForearm = createTaperedLimb(0.056 * buildScale, 0.052 * buildScale, 0.041 * buildScale, 0.26, skinMat);
-        lForearm.position.set(0, -0.01, 0);
-        lElbow.add(lForearm);
-
-        const lHand = new THREE.Mesh(new THREE.SphereGeometry(0.05 * buildScale, 12, 12), skinMat);
-        lHand.position.set(0, -0.27, 0.015);
-        lHand.castShadow = true;
-        lElbow.add(lHand);
-
-        // Sculpted athletic leg with tapered thigh, gastrocnemius calf curve, and contoured sneaker
-        function buildLeg(xOffset) {
-          const hipJoint = new THREE.Group();
-          hipJoint.position.set(xOffset * buildScale, -0.05, 0);
-          hipPivot.add(hipJoint);
-
-          const shortsCuff = createTaperedLimb(0.128 * buildScale, 0.12 * buildScale, 0.114 * buildScale, 0.16, shortsMat, 18);
-          shortsCuff.position.set(0, 0.01, 0);
-          hipJoint.add(shortsCuff);
-
-          const thigh = createTaperedLimb(0.105 * buildScale, 0.092 * buildScale, 0.068 * buildScale, 0.42, skinMat, 18);
-          thigh.position.set(0, -0.03, 0);
-          hipJoint.add(thigh);
-
-          const kneeJoint = new THREE.Group();
-          kneeJoint.position.set(0, -0.45, 0);
-          hipJoint.add(kneeJoint);
-
-          const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.066 * buildScale, 14, 12), skinMat);
-          kneeCap.position.set(0, 0, 0.015);
-          kneeCap.castShadow = true;
-          kneeJoint.add(kneeCap);
-
-          // Calf with natural gastrocnemius curve
-          const calfPts = [
-            new THREE.Vector2(0.002, -0.42),
-            new THREE.Vector2(0.044 * buildScale, -0.39),
-            new THREE.Vector2(0.054 * buildScale, -0.27),
-            new THREE.Vector2(0.076 * buildScale, -0.14), // calf muscle curve
-            new THREE.Vector2(0.068 * buildScale, -0.03),
-            new THREE.Vector2(0.002, 0.0)
-          ];
-          const calfGeo = new THREE.LatheGeometry(calfPts, 18);
-          const calf = new THREE.Mesh(calfGeo, skinMat);
-          calf.castShadow = true;
-          kneeJoint.add(calf);
-
-          // Low-cut ankle sock
-          const sock = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.048 * buildScale, 0.044 * buildScale, 0.09, 14),
-            shoeMat
-          );
-          sock.position.set(0, -0.36, 0);
-          sock.castShadow = true;
-          kneeJoint.add(sock);
-
-          // Rounded athletic court shoe
-          const shoeGroup = new THREE.Group();
-          shoeGroup.position.set(0, -0.43, 0.035);
-          kneeJoint.add(shoeGroup);
-
-          const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(0.126 * buildScale, 0.028, 0.265), soleMat);
-          shoeSole.position.set(0, -0.014, 0.02);
-          shoeGroup.add(shoeSole);
-
-          const shoeBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.056 * buildScale, 0.14, 10, 14), shoeMat);
-          shoeBody.rotation.x = Math.PI / 2;
-          shoeBody.position.set(0, 0.026, 0.025);
-          shoeBody.scale.set(1.05, 1.0, 0.78);
-          shoeBody.castShadow = true;
-          shoeGroup.add(shoeBody);
-
-          return { hipJoint, kneeJoint, shoeGroup };
-        }
-
-        const leftLeg = buildLeg(0.118);
-        const rightLeg = buildLeg(-0.118);
-
-        return {
-          root,
-          hipPivot,
-          torsoPivot,
-          headPivot,
-          rShoulder,
-          rElbow,
-          lShoulder,
-          lElbow,
-          leftLeg,
-          rightLeg
-        };
-      }
-
-      // Left (-X) vs Right (+X) players with distinct athletic builds & outfits
-      const players = [
-        // Left Side Player 1 (Red kit, facing right toward net & right side)
-        {
-          rig: createRealisticPlayer({
-            shirtColor: 0xe11d2a,
-            shortsColor: 0x111827,
-            trimColor: 0xffffff,
-            skinColor: 0xd89b72,
-            hairColor: 0x18181b,
-            hasVisor: true,
-            buildScale: 1.03,
-            ponytail: false
-          }),
-          side: "left",
-          baseX: -6.8,
-          baseZ: 2.3,
-          facingY: Math.PI / 2,
-          phase: 0.0,
-          swingSign: 1
-        },
-        // Left Side Player 2 (Amber kit, facing right)
-        {
-          rig: createRealisticPlayer({
-            shirtColor: 0xf59e0b,
-            shortsColor: 0x0f172a,
-            trimColor: 0xfef3c7,
-            skinColor: 0xc6865c,
-            hairColor: 0x090d16,
-            hasVisor: false,
-            buildScale: 0.96,
-            ponytail: true
-          }),
-          side: "left",
-          baseX: -7.9,
-          baseZ: -1.4,
-          facingY: Math.PI / 2 + 0.06,
-          phase: 1.55,
-          swingSign: -1
-        },
-        // Right Side Player 1 (Lime kit, facing left toward net & left side)
-        {
-          rig: createRealisticPlayer({
-            shirtColor: 0x84cc16,
-            shortsColor: 0x111827,
-            trimColor: 0xfef08a,
-            skinColor: 0xd4966a,
-            hairColor: 0x111827,
-            hasVisor: false,
-            buildScale: 1.02,
-            ponytail: false
-          }),
-          side: "right",
-          baseX: 6.8,
-          baseZ: 2.1,
-          facingY: -Math.PI / 2,
-          phase: 3.14,
-          swingSign: -1
-        },
-        // Right Side Player 2 (Sky blue kit, facing left)
-        {
-          rig: createRealisticPlayer({
-            shirtColor: 0x0ea5e9,
-            shortsColor: 0x0f172a,
-            trimColor: 0xe0f2fe,
-            skinColor: 0xb9774e,
-            hairColor: 0x171717,
-            hasVisor: true,
-            buildScale: 0.97,
-            ponytail: true
-          }),
-          side: "right",
-          baseX: 7.9,
-          baseZ: -1.5,
-          facingY: -Math.PI / 2 - 0.06,
-          phase: 4.71,
-          swingSign: 1
-        }
-      ];
-
-      players.forEach((p) => {
-        p.rig.root.position.set(p.baseX, 0, p.baseZ);
-        p.rig.root.rotation.y = p.facingY;
-        scene.add(p.rig.root);
-      });
-
-      const ballMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.15, 20, 20),
-        new THREE.MeshStandardMaterial({
-          color: 0xd9f99d,
-          emissive: 0x4d7c0f,
-          emissiveIntensity: 0.4,
-          roughness: 0.3,
-          metalness: 0.05
-        })
-      );
-      ballMesh.castShadow = true;
-      scene.add(ballMesh);
-
-      const trailDots = [];
-      const trailGeo = new THREE.SphereGeometry(0.068, 10, 10);
-      for (let i = 0; i < 6; i++) {
-        const dot = new THREE.Mesh(
-          trailGeo,
-          new THREE.MeshBasicMaterial({
-            color: 0xbef264,
-            transparent: true,
-            opacity: Math.max(0.06, 0.3 - i * 0.045)
-          })
-        );
-        scene.add(dot);
-        trailDots.push(dot);
-      }
-
-      const clock = new THREE.Clock();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
-
-        const rallySpeed = 1.65;
-        const rallyPhase = t * rallySpeed;
-        const volleyX = Math.sin(rallyPhase);
-        const depthZ = Math.cos(rallyPhase * 0.5) * 1.8 + 0.3;
-
-        const ballX = volleyX * 6.5;
-        const ballZ = depthZ;
-        const arcY = Math.abs(Math.cos(rallyPhase)) * 1.6 + 1.02;
-        ballMesh.position.set(ballX, arcY, ballZ);
-        ballMesh.rotation.x += 0.22;
-        ballMesh.rotation.z -= 0.22;
-
-        for (let i = 0; i < trailDots.length; i++) {
-          const pLag = rallyPhase - (i + 1) * 0.095;
-          trailDots[i].position.set(
-            Math.sin(pLag) * 6.5,
-            Math.abs(Math.cos(pLag)) * 1.6 + 1.02,
-            Math.cos(pLag * 0.5) * 1.8 + 0.3
-          );
-        }
-
-        players.forEach((p) => {
-          const rig = p.rig;
-          const isLeft = p.side === "left";
-          const activeSwing = isLeft
-            ? Math.max(0, -Math.sin(rallyPhase + 0.35))
-            : Math.max(0, Math.sin(rallyPhase - 0.35));
-
-          const footwork = Math.sin(t * 3.2 + p.phase);
-          const zShift = Math.cos(t * 2.0 + p.phase) * 0.65;
-          const xShift = Math.sin(t * 1.6 + p.phase) * 0.45;
-
-          rig.root.position.x = p.baseX + xShift;
-          rig.root.position.z = p.baseZ + zShift;
-
-          const bounce = Math.abs(Math.sin(t * 4.2 + p.phase)) * 0.08;
-          rig.hipPivot.position.y = 1.0 - bounce * 0.5;
-          rig.hipPivot.rotation.z = -zShift * 0.07;
-
-          rig.torsoPivot.rotation.x = 0.16 + activeSwing * 0.26;
-          rig.torsoPivot.rotation.y = Math.sin(t * 2.2 + p.phase) * 0.22 + activeSwing * 0.44 * p.swingSign;
-
-          const zDelta = ballZ - rig.root.position.z;
-          rig.headPivot.rotation.y = Math.max(-0.4, Math.min(0.4, (isLeft ? zDelta : -zDelta) * 0.14));
-          rig.headPivot.rotation.x = -0.08 + (arcY - 1.2) * 0.08;
-
-          rig.rShoulder.rotation.x = -0.55 - activeSwing * 1.18;
-          rig.rShoulder.rotation.z = -0.25 - activeSwing * 0.45;
-          rig.rElbow.rotation.x = -0.65 + activeSwing * 0.55;
-
-          rig.lShoulder.rotation.x = -0.35 + footwork * 0.25;
-          rig.lShoulder.rotation.z = 0.25;
-          rig.lElbow.rotation.x = -0.45;
-
-          const stride = footwork * 0.42;
-          rig.leftLeg.hipJoint.rotation.x = stride - 0.18;
-          rig.leftLeg.kneeJoint.rotation.x = Math.max(0.1, -stride * 0.9 + 0.25);
-
-          rig.rightLeg.hipJoint.rotation.x = -stride - 0.18;
-          rig.rightLeg.kneeJoint.rotation.x = Math.max(0.1, stride * 0.9 + 0.25);
-        });
-
-        camera.position.set(0.0, 4.6, 17.8);
-        camera.lookAt(0.0, 1.25, 0.0);
-
-        renderer.render(scene, camera);
-      }
+      // Keep scene completely steady (no movement)
+      camera.position.set(0.0, 5.2, 16.5);
+      camera.lookAt(0.0, 0.8, -1.5);
+      renderer.render(scene, camera);
 
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.render(scene, camera);
       });
-
-      animate();
     })();
   </script>
 </body>
