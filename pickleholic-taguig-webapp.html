@@ -1,3 +1,8 @@
+<!--
+  Project: Pickleholic Taguig - Court Booking Estimator & Rotation Guide
+  Author / Developer: Alfredo C. Perez (ALZKIE)
+  Portfolio Attribution: Built & customized by Alfredo C. Perez (ALZKIE)
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,7 +42,32 @@
       padding: 18px 14px 48px;
     }
 
-    /* Clean professional surfaces over the architectural arena backdrop */
+    .portfolio-watermark {
+      position: fixed;
+      right: 16px;
+      bottom: 12px;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(245, 247, 250, 0.24);
+      background: rgba(14, 18, 25, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
+      user-select: none;
+    }
+
+    @media print {
+      .portfolio-watermark {
+        color: rgba(15, 23, 42, 0.35);
+        background: transparent;
+        border-color: rgba(15, 23, 42, 0.2);
+      }
+    }
+
+    /* Clean professional surfaces */ over the architectural arena backdrop */
     header,
     .card,
     .rules-box {
@@ -386,6 +416,7 @@
   </style>
 </head>
 <body id="top">
+  <div class="portfolio-watermark" aria-hidden="true">Built by Alfredo C. Perez (ALZKIE)</div>
   <div class="container">
     <header>
       <div class="brand">
@@ -567,6 +598,7 @@
     <footer>
       <a class="back-top-btn" href="#top">Back to Top</a>
       <div>Pickleholic Taguig &bull; Rate and queue figures are estimates; Court Master handles live slot confirmation and payment.</div>
+      <div style="font-size: 0.75rem; color: var(--muted); opacity: 0.8;">Created &amp; customized by Alfredo C. Perez (ALZKIE)</div>
     </footer>
   </div>
 
