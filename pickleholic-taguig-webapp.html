@@ -37,32 +37,38 @@
       padding: 18px 14px 48px;
     }
 
-    #bg3d-layer {
+    #bg-gif-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(29, 78, 216, 0.14) 0%, rgba(15, 23, 42, 0.35) 45%, #07090c 85%),
-        linear-gradient(180deg, #0b0f17 0%, #07090c 100%);
+      background-color: #07090c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #bg3d-layer canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0.85;
+    #bg-gif-layer img {
+      width: 118vw;
+      height: 118vh;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      transform-origin: center center;
+      opacity: 0.72;
+      filter: contrast(1.06) saturate(1.05);
     }
 
-    #bg3d-vignette {
+    #bg-gif-vignette {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 30%, rgba(7, 9, 12, 0.05) 0%, rgba(7, 9, 12, 0.65) 100%),
-        linear-gradient(180deg, rgba(7, 9, 12, 0.18) 0%, rgba(7, 9, 12, 0.45) 60%, rgba(7, 9, 12, 0.75) 100%);
+        radial-gradient(circle at 50% 42%, rgba(7, 9, 12, 0.14) 0%, rgba(7, 9, 12, 0.62) 100%),
+        linear-gradient(180deg, rgba(7, 9, 12, 0.25) 0%, rgba(7, 9, 12, 0.42) 55%, rgba(7, 9, 12, 0.72) 100%);
     }
 
     /* Clean professional surfaces over the architectural arena backdrop */
@@ -414,8 +420,10 @@
   </style>
 </head>
 <body id="top">
-  <div id="bg3d-layer" aria-hidden="true"></div>
-  <div id="bg3d-vignette" aria-hidden="true"></div>
+  <div id="bg-gif-layer" aria-hidden="true">
+    <img src="pickleholic_transparent_hard_rally.gif" alt="" />
+  </div>
+  <div id="bg-gif-vignette" aria-hidden="true"></div>
   <div class="container">
     <header>
       <div class="brand">
@@ -669,129 +677,6 @@
 
     updateCalculator();
     updateQueue();
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script>
-    (function initExecutiveWebsiteBackdrop() {
-      const mount = document.getElementById("bg3d-layer");
-      if (!mount || typeof THREE === "undefined") return;
-
-      const scene = new THREE.Scene();
-
-      const camera = new THREE.PerspectiveCamera(
-        42,
-        window.innerWidth / Math.max(1, window.innerHeight),
-        0.1,
-        120
-      );
-      camera.position.set(0, 2.2, 16);
-      camera.lookAt(0, 1.4, 0);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
-      mount.appendChild(renderer.domElement);
-
-      // Soft studio lighting
-      const ambient = new THREE.HemisphereLight(0xf1f5f9, 0x090d16, 1.0);
-      scene.add(ambient);
-
-      const topSpot = new THREE.DirectionalLight(0xe2e8f0, 1.35);
-      topSpot.position.set(4, 14, 10);
-      scene.add(topSpot);
-
-      const accentGlow = new THREE.PointLight(0xe11d2a, 2.4, 28);
-      accentGlow.position.set(-7, 4, -3);
-      scene.add(accentGlow);
-
-      const coolGlow = new THREE.PointLight(0x38bdf8, 2.2, 28);
-      coolGlow.position.set(7, 4, -3);
-      scene.add(coolGlow);
-
-      // Clean architectural stepped slate planes & subtle fine grid
-      const archGroup = new THREE.Group();
-      scene.add(archGroup);
-
-      const grid = new THREE.GridHelper(36, 36, 0x1e293b, 0x131b29);
-      grid.position.set(0, -2.6, -2);
-      grid.material.transparent = true;
-      grid.material.opacity = 0.35;
-      archGroup.add(grid);
-
-      // Minimalist angled architectural panels in background depth
-      const panelMatDark = new THREE.MeshStandardMaterial({
-        color: 0x0f1622,
-        roughness: 0.65,
-        metalness: 0.25,
-        transparent: true,
-        opacity: 0.72
-      });
-
-      const panelMatAccent = new THREE.MeshStandardMaterial({
-        color: 0x162032,
-        roughness: 0.5,
-        metalness: 0.35,
-        transparent: true,
-        opacity: 0.55
-      });
-
-      const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(6.8, 9.5, 0.14), panelMatDark);
-      leftPanel.position.set(-10.8, 2.2, -7.5);
-      leftPanel.rotation.y = 0.28;
-      archGroup.add(leftPanel);
-
-      const rightPanel = new THREE.Mesh(new THREE.BoxGeometry(6.8, 9.5, 0.14), panelMatDark);
-      rightPanel.position.set(10.8, 2.2, -7.5);
-      rightPanel.rotation.y = -0.28;
-      archGroup.add(rightPanel);
-
-      const centerAccentBeam = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.04, 0.04), panelMatAccent);
-      centerAccentBeam.position.set(0, 5.4, -5.0);
-      archGroup.add(centerAccentBeam);
-
-      // Subtle floating dust / light motes for clean depth without distraction
-      const moteCount = 42;
-      const motePositions = new Float32Array(moteCount * 3);
-      for (let i = 0; i < moteCount; i++) {
-        motePositions[i * 3] = (Math.random() - 0.5) * 24;
-        motePositions[i * 3 + 1] = Math.random() * 10 - 2;
-        motePositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 3;
-      }
-
-      const moteGeo = new THREE.BufferGeometry();
-      moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
-      const moteMat = new THREE.PointsMaterial({
-        color: 0x94a3b8,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.35
-      });
-      const motes = new THREE.Points(moteGeo, moteMat);
-      archGroup.add(motes);
-
-      const clock = new THREE.Clock();
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
-
-        // Very subtle ambient drift on light motes only; architectural panels stay composed & steady
-        motes.rotation.y = t * 0.015;
-        motes.position.y = Math.sin(t * 0.4) * 0.12;
-
-        renderer.render(scene, camera);
-      }
-
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      animate();
-    })();
   </script>
 </body>
 </html>
