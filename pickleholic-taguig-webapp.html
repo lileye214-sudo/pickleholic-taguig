@@ -22,6 +22,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
@@ -270,10 +274,30 @@
       color: var(--muted);
       font-size: 0.8rem;
       margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-top-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .back-top-btn:hover {
+      border-color: var(--accent);
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="container">
     <header>
       <div class="brand">
@@ -281,6 +305,7 @@
         <p>Court Rate Estimator, Open Play Split &amp; Court Master Guide</p>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a id="mainPageLink" href="../">Main Page</a>
         <a href="#calculator">Rates &amp; Split</a>
         <a href="#queue">Open Play</a>
         <a href="#rules">Rules &amp; Guide</a>
@@ -415,7 +440,8 @@
     </section>
 
     <footer>
-      Pickleholic Taguig &bull; Rate and queue figures are estimates; Court Master handles live slot confirmation and payment.
+      <a class="back-top-btn" href="#top">Back to Top</a>
+      <div>Pickleholic Taguig &bull; Rate and queue figures are estimates; Court Master handles live slot confirmation and payment.</div>
     </footer>
   </div>
 
