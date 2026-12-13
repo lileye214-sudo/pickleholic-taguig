@@ -63,7 +63,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 66px;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       padding: 6px 0;
     }
@@ -100,7 +100,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: nowrap;
       overflow-x: auto;
     }
@@ -108,9 +108,10 @@
     .nav-link {
       padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--muted);
+      border: 1px solid transparent;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
@@ -118,6 +119,17 @@
     .nav-link:hover {
       color: var(--text);
       background: var(--panel-2);
+    }
+
+    .nav-link.booking-tab {
+      color: #fff;
+      background: var(--panel-2);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .nav-link.booking-tab:hover {
+      border-color: var(--red);
+      background: #23232a;
     }
 
     .nav-cta {
@@ -162,9 +174,51 @@
       border-color: #3f3f49;
     }
 
+    /* Quick Strip */
+    .quick-strip {
+      background: #0e0e12;
+      border-bottom: 1px solid var(--line-soft);
+      padding: 9px 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .quick-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .quick-chip.highlight {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
     /* Hero */
     .hero {
-      padding: 36px 0 28px;
+      padding: 34px 0 28px;
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -369,11 +423,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link booking-tab" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
+        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-queue">2. Open Play Queue</a>
+        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-waiver">3. Waiver</a>
         <a class="nav-link" href="#rates">Rates</a>
         <a class="nav-link" href="#venue">Courts &amp; Venue</a>
-        <a class="nav-link" href="./pickleholic-taguig-webapp.html">Booking Web App</a>
-        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-queue">Open Play Queue</a>
-        <a class="nav-link" href="./pickleholic-taguig-webapp.html#view-waiver">Waiver</a>
       </nav>
 
       <div class="nav-cta">
@@ -382,6 +436,17 @@
       </div>
     </div>
   </header>
+
+  <div class="quick-strip">
+    <div class="container quick-strip-inner">
+      <div class="quick-links">
+        <a class="quick-chip highlight" href="./pickleholic-taguig-webapp.html">Open Court Matrix &amp; Booking</a>
+        <a class="quick-chip" href="./pickleholic-taguig-webapp.html#view-queue">Join Open Play Queue</a>
+        <a class="quick-chip" href="./pickleholic-taguig-webapp.html#view-waiver">Sign Waiver</a>
+      </div>
+      <div>3 Indoor Courts &bull; On-Site Paddles &bull; Next to Shell</div>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -397,7 +462,7 @@
             Play rain or shine at Pickleholic Taguig along Cayetano Boulevard. Reserve private court slots, join Open Play rotation, sign your digital waiver, and grab drinks or snacks right beside Shell.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="./pickleholic-taguig-webapp.html">Open Live Booking Web App</a>
+            <a class="btn btn-primary" href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay (Live Matrix)</a>
             <a class="btn btn-secondary" href="#rates">View Court Rates</a>
           </div>
           <div class="hero-note">
@@ -469,7 +534,7 @@
     <div class="container footer-inner">
       <div><strong>Pickleholic Taguig</strong> &bull; Shell Cayetano Blvd, Taguig City</div>
       <div style="display:flex; gap:14px; flex-wrap:wrap;">
-        <a href="./pickleholic-taguig-webapp.html">Booking Web App</a>
+        <a href="./pickleholic-taguig-webapp.html">1. Booking &amp; Pay</a>
         <a href="./pickleholic-taguig-webapp.html#view-waiver">Digital Waiver</a>
         <a href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Messenger</a>
       </div>
