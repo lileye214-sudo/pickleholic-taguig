@@ -43,14 +43,16 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #141b26 0%, #07090c 72%);
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(29, 78, 216, 0.14) 0%, rgba(15, 23, 42, 0.35) 45%, #07090c 85%),
+        linear-gradient(180deg, #0b0f17 0%, #07090c 100%);
     }
 
     #bg3d-layer canvas {
       width: 100%;
       height: 100%;
       display: block;
-      opacity: 0.92;
+      opacity: 0.85;
     }
 
     #bg3d-vignette {
@@ -59,8 +61,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 42%, rgba(7, 9, 12, 0.08) 0%, rgba(7, 9, 12, 0.58) 100%),
-        linear-gradient(180deg, rgba(7, 9, 12, 0.22) 0%, rgba(7, 9, 12, 0.38) 55%, rgba(7, 9, 12, 0.65) 100%);
+        radial-gradient(circle at 50% 30%, rgba(7, 9, 12, 0.05) 0%, rgba(7, 9, 12, 0.65) 100%),
+        linear-gradient(180deg, rgba(7, 9, 12, 0.18) 0%, rgba(7, 9, 12, 0.45) 60%, rgba(7, 9, 12, 0.75) 100%);
     }
 
     /* Clean professional surfaces over the architectural arena backdrop */
@@ -447,11 +449,9 @@
     </header>
 
     <div class="badges">
-      <div class="badge"><strong>3 Indoor Courts</strong> &bull; Shell Cayetano Blvd, Taguig</div>
       <div class="badge peak"><strong>Peak (6PM&ndash;11PM):</strong> &#8369;900/hr</div>
       <div class="badge"><strong>Non-Peak:</strong> &#8369;700/hr</div>
       <div class="badge"><strong>Exceeding Pax:</strong> &#8369;50/head</div>
-      <div class="badge"><strong>Gear:</strong> On-Site Paddles &amp; Next-Door Shell Store</div>
     </div>
 
     <div class="grid">
@@ -672,168 +672,125 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
-    (function initProArenaBackdrop() {
+    (function initExecutiveWebsiteBackdrop() {
       const mount = document.getElementById("bg3d-layer");
       if (!mount || typeof THREE === "undefined") return;
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x07090c, 0.015);
 
-      // Steady architectural view of a clean indoor pickleball court
       const camera = new THREE.PerspectiveCamera(
-        38,
+        42,
         window.innerWidth / Math.max(1, window.innerHeight),
         0.1,
-        140
+        120
       );
-      camera.position.set(0.0, 5.2, 16.5);
-      camera.lookAt(0.0, 0.8, -1.5);
+      camera.position.set(0, 2.2, 16);
+      camera.lookAt(0, 1.4, 0);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.1;
       mount.appendChild(renderer.domElement);
 
-      // Balanced studio/arena lighting
-      const hemi = new THREE.HemisphereLight(0xe2e8f0, 0x0b0f17, 1.15);
-      hemi.position.set(0, 18, 0);
-      scene.add(hemi);
+      // Soft studio lighting
+      const ambient = new THREE.HemisphereLight(0xf1f5f9, 0x090d16, 1.0);
+      scene.add(ambient);
 
-      const dirLight = new THREE.DirectionalLight(0xf8fafc, 1.65);
-      dirLight.position.set(6, 16, 10);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 1024;
-      dirLight.shadow.mapSize.height = 1024;
-      scene.add(dirLight);
+      const topSpot = new THREE.DirectionalLight(0xe2e8f0, 1.35);
+      topSpot.position.set(4, 14, 10);
+      scene.add(topSpot);
 
-      const rimRed = new THREE.PointLight(0xe11d2a, 3.2, 26);
-      rimRed.position.set(-10, 4.5, -4);
-      scene.add(rimRed);
+      const accentGlow = new THREE.PointLight(0xe11d2a, 2.4, 28);
+      accentGlow.position.set(-7, 4, -3);
+      scene.add(accentGlow);
 
-      const rimBlue = new THREE.PointLight(0x38bdf8, 2.4, 26);
-      rimBlue.position.set(10, 4.5, -4);
-      scene.add(rimBlue);
+      const coolGlow = new THREE.PointLight(0x38bdf8, 2.2, 28);
+      coolGlow.position.set(7, 4, -3);
+      scene.add(coolGlow);
 
-      // Arena floor & court
-      const arenaGroup = new THREE.Group();
-      scene.add(arenaGroup);
+      // Clean architectural stepped slate planes & subtle fine grid
+      const archGroup = new THREE.Group();
+      scene.add(archGroup);
 
-      const outerFloor = new THREE.Mesh(
-        new THREE.PlaneGeometry(46, 30),
-        new THREE.MeshStandardMaterial({ color: 0x0c111a, roughness: 0.82, metalness: 0.1 })
-      );
-      outerFloor.rotation.x = -Math.PI / 2;
-      outerFloor.receiveShadow = true;
-      arenaGroup.add(outerFloor);
+      const grid = new THREE.GridHelper(36, 36, 0x1e293b, 0x131b29);
+      grid.position.set(0, -2.6, -2);
+      grid.material.transparent = true;
+      grid.material.opacity = 0.35;
+      archGroup.add(grid);
 
-      const courtW = 11.4;
-      const courtL = 19.2;
-
-      const courtSurface = new THREE.Mesh(
-        new THREE.PlaneGeometry(courtW, courtL),
-        new THREE.MeshStandardMaterial({ color: 0x18395e, roughness: 0.44, metalness: 0.08 })
-      );
-      courtSurface.rotation.x = -Math.PI / 2;
-      courtSurface.position.set(0, 0.01, -1.2);
-      courtSurface.receiveShadow = true;
-      arenaGroup.add(courtSurface);
-
-      // Subtle kitchen / NVZ tone on both sides of the net
-      const kitchenMat = new THREE.MeshStandardMaterial({ color: 0x132e4d, roughness: 0.48, metalness: 0.08 });
-      const kitchenMesh = new THREE.Mesh(new THREE.PlaneGeometry(courtW - 0.6, 4.4), kitchenMat);
-      kitchenMesh.rotation.x = -Math.PI / 2;
-      kitchenMesh.position.set(0, 0.015, -1.2);
-      kitchenMesh.receiveShadow = true;
-      arenaGroup.add(kitchenMesh);
-
-      // Crisp white boundary & kitchen lines
-      const lineMat = new THREE.MeshBasicMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.85 });
-      function drawLine(x, z, w, d) {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), lineMat);
-        m.rotation.x = -Math.PI / 2;
-        m.position.set(x, 0.02, z);
-        arenaGroup.add(m);
-      }
-
-      const hw = courtW / 2 - 0.35;
-      const hl = courtL / 2 - 0.4;
-      const cz = -1.2;
-
-      // Outer sidelines & baselines
-      drawLine(-hw, cz, 0.11, hl * 2);
-      drawLine(hw, cz, 0.11, hl * 2);
-      drawLine(0, cz - hl, hw * 2, 0.11);
-      drawLine(0, cz + hl, hw * 2, 0.11);
-
-      // NVZ lines & center service lines
-      drawLine(0, cz - 2.2, hw * 2, 0.1);
-      drawLine(0, cz + 2.2, hw * 2, 0.1);
-      drawLine(0, cz - (hl + 2.2) / 2, 0.09, hl - 2.2);
-      drawLine(0, cz + (hl + 2.2) / 2, 0.09, hl - 2.2);
-
-      // Clean center net
-      const postGeo = new THREE.CylinderGeometry(0.085, 0.1, 1.06, 16);
-      const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.65, roughness: 0.3 });
-
-      const leftPost = new THREE.Mesh(postGeo, postMat);
-      leftPost.position.set(-hw - 0.3, 0.53, cz);
-      leftPost.castShadow = true;
-
-      const rightPost = new THREE.Mesh(postGeo, postMat);
-      rightPost.position.set(hw + 0.3, 0.53, cz);
-      rightPost.castShadow = true;
-      arenaGroup.add(leftPost, rightPost);
-
-      const netMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry((hw + 0.3) * 2, 0.84, 36, 10),
-        new THREE.MeshBasicMaterial({
-          color: 0xcbd5e1,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.36
-        })
-      );
-      netMesh.position.set(0, 0.45, cz);
-      arenaGroup.add(netMesh);
-
-      const netTape = new THREE.Mesh(
-        new THREE.BoxGeometry((hw + 0.3) * 2, 0.05, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
-      );
-      netTape.position.set(0, 0.88, cz);
-      netTape.castShadow = true;
-      arenaGroup.add(netTape);
-
-      // Architectural back wall & overhead linear light fixtures
-      const wall = new THREE.Mesh(
-        new THREE.PlaneGeometry(52, 18),
-        new THREE.MeshStandardMaterial({ color: 0x0a0e16, roughness: 0.9 })
-      );
-      wall.position.set(0, 8.0, -15);
-      arenaGroup.add(wall);
-
-      const fixtureMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.65 });
-      [-4.2, 0, 4.2].forEach((xPos) => {
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.1, 11.0), fixtureMat);
-        strip.position.set(xPos, 9.6, -2.5);
-        arenaGroup.add(strip);
+      // Minimalist angled architectural panels in background depth
+      const panelMatDark = new THREE.MeshStandardMaterial({
+        color: 0x0f1622,
+        roughness: 0.65,
+        metalness: 0.25,
+        transparent: true,
+        opacity: 0.72
       });
 
-      // Keep scene completely steady (no movement)
-      camera.position.set(0.0, 5.2, 16.5);
-      camera.lookAt(0.0, 0.8, -1.5);
-      renderer.render(scene, camera);
+      const panelMatAccent = new THREE.MeshStandardMaterial({
+        color: 0x162032,
+        roughness: 0.5,
+        metalness: 0.35,
+        transparent: true,
+        opacity: 0.55
+      });
+
+      const leftPanel = new THREE.Mesh(new THREE.BoxGeometry(6.8, 9.5, 0.14), panelMatDark);
+      leftPanel.position.set(-10.8, 2.2, -7.5);
+      leftPanel.rotation.y = 0.28;
+      archGroup.add(leftPanel);
+
+      const rightPanel = new THREE.Mesh(new THREE.BoxGeometry(6.8, 9.5, 0.14), panelMatDark);
+      rightPanel.position.set(10.8, 2.2, -7.5);
+      rightPanel.rotation.y = -0.28;
+      archGroup.add(rightPanel);
+
+      const centerAccentBeam = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.04, 0.04), panelMatAccent);
+      centerAccentBeam.position.set(0, 5.4, -5.0);
+      archGroup.add(centerAccentBeam);
+
+      // Subtle floating dust / light motes for clean depth without distraction
+      const moteCount = 42;
+      const motePositions = new Float32Array(moteCount * 3);
+      for (let i = 0; i < moteCount; i++) {
+        motePositions[i * 3] = (Math.random() - 0.5) * 24;
+        motePositions[i * 3 + 1] = Math.random() * 10 - 2;
+        motePositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 3;
+      }
+
+      const moteGeo = new THREE.BufferGeometry();
+      moteGeo.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
+      const moteMat = new THREE.PointsMaterial({
+        color: 0x94a3b8,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.35
+      });
+      const motes = new THREE.Points(moteGeo, moteMat);
+      archGroup.add(motes);
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        // Very subtle ambient drift on light motes only; architectural panels stay composed & steady
+        motes.rotation.y = t * 0.015;
+        motes.position.y = Math.sin(t * 0.4) * 0.12;
+
+        renderer.render(scene, camera);
+      }
 
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.render(scene, camera);
       });
+
+      animate();
     })();
   </script>
 </body>
