@@ -80,24 +80,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 14px;
+      min-height: 66px;
+      gap: 12px;
+      flex-wrap: nowrap;
+      padding: 6px 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 0.96rem;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+      height: 44px;
+      min-width: 44px;
+      background: transparent;
+      border-radius: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -105,13 +108,15 @@
       font-size: 0.95rem;
       color: #fff;
       flex-shrink: 0;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .brand-badge img {
-      width: 100%;
       height: 100%;
+      width: auto;
+      max-width: 130px;
       object-fit: contain;
+      background: transparent;
     }
 
     .brand-text span {
@@ -127,18 +132,21 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 4px 0;
+      justify-content: center;
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      gap: 4px;
+      padding: 2px 0;
+      min-width: 0;
     }
 
     .nav-tab {
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-secondary);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.85rem;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -365,7 +373,8 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      line-height: 1.3;
     }
 
     .form-control {
@@ -714,6 +723,20 @@
       margin: 14px 0;
     }
 
+    .ticket-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      word-break: break-word;
+    }
+
+    .ticket-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
     /* Table */
     .data-table-wrap {
       overflow-x: auto;
@@ -766,6 +789,20 @@
       }
     }
 
+    @media (max-width: 1080px) {
+      .navbar-inner {
+        flex-wrap: wrap;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-top: 4px;
+      }
+    }
+
     @media (max-width: 720px) {
       .form-row-2, .form-row-3, .pay-method-grid {
         grid-template-columns: 1fr;
@@ -794,12 +831,12 @@
       </a>
 
       <nav class="nav-tabs" aria-label="App Modules">
-        <button type="button" class="nav-tab active" data-view="booking">1. Court Booking &amp; Pay</button>
-        <button type="button" class="nav-tab" data-view="queue">2. Open Play Queue</button>
-        <button type="button" class="nav-tab" data-view="waiver">3. Player Waiver</button>
-        <button type="button" class="nav-tab" data-view="events">4. Tournaments</button>
-        <button type="button" class="nav-tab" data-view="guide">5. Arrival &amp; Parking</button>
-        <button type="button" class="nav-tab" data-view="admin">Admin &amp; Payment Setup</button>
+        <button type="button" class="nav-tab active" data-view="booking">1. Booking &amp; Pay</button>
+        <button type="button" class="nav-tab" data-view="queue">2. Queue</button>
+        <button type="button" class="nav-tab" data-view="waiver">3. Waiver</button>
+        <button type="button" class="nav-tab" data-view="events">4. Events</button>
+        <button type="button" class="nav-tab" data-view="guide">5. Guide</button>
+        <button type="button" class="nav-tab" data-view="admin" id="adminNavTab" style="display:none;">6. Admin &amp; Pay Setup</button>
       </nav>
 
       <div class="nav-actions">
@@ -1259,7 +1296,10 @@
           <h1>Admin Dashboard &amp; Payment Config</h1>
           <p>Manage incoming bookings, approve receipts, block courts for Open Play, and configure client payment channels on the fly.</p>
         </div>
-        <span class="pill pill-amber" id="adminLockBadge">Demo Unlocked (PIN: 1234)</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="pill pill-green" id="adminLockBadge">Admin Unlocked</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="lockAdminSession()">Lock Admin</button>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -1350,6 +1390,27 @@
     </section>
   </main>
 
+  <!-- Admin PIN Modal -->
+  <div class="modal-backdrop" id="adminPinModal">
+    <div class="modal-box" style="max-width:380px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="pill pill-red">Admin Access Required</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminPinModal()">Cancel</button>
+      </div>
+      <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">Enter Admin PIN</h3>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px;">
+        Protected view for payment setup, QR upload, and booking approvals.
+      </p>
+      <form id="adminPinForm">
+        <div class="form-group">
+          <label for="adminPinInput">4-Digit Admin PIN</label>
+          <input type="password" id="adminPinInput" class="form-control" inputmode="numeric" maxlength="12" placeholder="Enter PIN" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Booking Confirmation & E-Ticket Modal -->
   <div class="modal-backdrop" id="ticketModal">
     <div class="modal-box">
@@ -1390,6 +1451,7 @@
     ];
 
     const defaultState = {
+      adminPinHash: "",
       paymentConfig: {
         enableQrph: true,
         enableEwallet: true,
@@ -1463,6 +1525,69 @@
     let appState = loadState();
     let selectedSlots = []; // format: "18:00|1"
     let selectedPayMethod = "qrph";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sanitizeText(str, maxLen = 120) {
+      return String(str ?? "")
+        .replace(/[\u0000-\u001F\u007F]/g, "")
+        .trim()
+        .slice(0, maxLen);
+    }
+
+    function sanitizePhone(str) {
+      return String(str ?? "")
+        .replace(/[^0-9+\-\s()]/g, "")
+        .trim()
+        .slice(0, 25);
+    }
+
+    function maskContact(val) {
+      const clean = String(val ?? "").trim();
+      if (!clean) return "";
+      if (clean.includes("@")) {
+        const [user, domain] = clean.split("@");
+        return (user.slice(0, 2) || "*") + "***@" + domain;
+      }
+      if (clean.length <= 4) return "****";
+      return clean.slice(0, 4) + "****" + clean.slice(-2);
+    }
+
+    async function hashPin(pin) {
+      const cleanPin = String(pin ?? "").trim();
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(cleanPin));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 0;
+      for (let i = 0; i < cleanPin.length; i++) {
+        h = ((h << 5) - h) + cleanPin.charCodeAt(i);
+        h |= 0;
+      }
+      return "fb_" + Math.abs(h).toString(16);
+    }
+
+    function isSafeImageFile(file) {
+      if (!file) return false;
+      const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+      const maxBytes = 2 * 1024 * 1024;
+      if (!allowedTypes.includes(file.type)) {
+        showToast("PNG, JPG, o WEBP image lang ang pinapayagan.");
+        return false;
+      }
+      if (file.size > maxBytes) {
+        showToast("Max 2MB lang ang size ng uploaded image.");
+        return false;
+      }
+      return true;
+    }
 
     function loadState() {
       try {
@@ -1538,7 +1663,7 @@
       TIME_SLOTS.forEach((slot) => {
         const tr = document.createElement("tr");
         const rateBadge = slot.peak
-          ? '<span class="pill pill-red">Peak &#8369;900</span>'
+          ? '<span class="pill pill-amber">Peak &#8369;900</span>'
           : '<span class="pill pill-green">Non-Peak &#8369;700</span>';
 
         let cellsHtml = `<td>${slot.label}</td><td>${rateBadge}</td>`;
@@ -1772,26 +1897,49 @@
         return;
       }
 
+      const activeDate = bookingDatePicker.value || todayIso;
+      const availableChosenSlots = selectedSlots.filter((key) => getSlotStatus(activeDate, key).state === "avail");
+      if (!availableChosenSlots.length) {
+        selectedSlots = [];
+        renderCourtMatrix();
+        recalculateTotals();
+        showToast("Napili na ang slot na iyon. Pumili ng available slot.");
+        return;
+      }
+      selectedSlots = availableChosenSlots;
+
       const calc = getBookingCalculation();
       const refCode = "PH-" + Math.floor(1000 + Math.random() * 9000);
       const isRecurring = document.getElementById("bookingMode").value === "recurring";
-      const payRef = document.getElementById("payRefNo").value.trim() || (selectedPayMethod === "gateway" ? "AUTO-GATEWAY" : "PENDING-PROOF");
+      const rawRef = sanitizeText(document.getElementById("payRefNo").value, 40);
+      const payRef = rawRef || (selectedPayMethod === "gateway" ? "AUTO-GATEWAY" : (selectedPayMethod === "cash" ? "PAY-AT-VENUE" : "DIRECT-PAID"));
+      const autoConfirmed = selectedPayMethod !== "cash";
+      const safeBooker = sanitizeText(document.getElementById("bookerName").value, 80);
+      const safePhone = sanitizePhone(document.getElementById("bookerPhone").value);
+      const safeEmail = sanitizeText(document.getElementById("bookerEmail").value, 100);
+      const safeRecWeeks = sanitizeText(document.getElementById("recurringWeeks").value, 10);
+      const safeRecNote = sanitizeText(document.getElementById("recurringNote").value, 80);
+
+      if (!safeBooker || !safePhone) {
+        showToast("Pakilagay nang maayos ang pangalan at contact number.");
+        return;
+      }
 
       const newBooking = {
         id: refCode,
-        date: bookingDatePicker.value,
-        booker: document.getElementById("bookerName").value.trim(),
-        phone: document.getElementById("bookerPhone").value.trim(),
-        email: document.getElementById("bookerEmail").value.trim(),
+        date: activeDate,
+        booker: safeBooker,
+        phone: safePhone,
+        email: safeEmail,
         slots: [...selectedSlots],
         pax: calc.pax,
         total: calc.grandTotal,
         dueNow: calc.dueNow,
         payMethod: selectedPayMethod.toUpperCase(),
         refNo: payRef,
-        status: selectedPayMethod === "gateway" ? "Confirmed" : "Pending",
+        status: autoConfirmed ? "Confirmed" : "Pending",
         recurring: isRecurring,
-        recurringNote: isRecurring ? `${document.getElementById("recurringWeeks").value} wks (${document.getElementById("recurringNote").value})` : ""
+        recurringNote: isRecurring ? `${safeRecWeeks} wks (${safeRecNote})` : ""
       };
 
       appState.bookings.unshift(newBooking);
@@ -1815,16 +1963,16 @@
 
       document.getElementById("ticketContentArea").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:1.1rem; color:#fff;">Ref: ${newBooking.id}</strong>
-          <span class="pill ${newBooking.status === 'Confirmed' ? 'pill-green' : 'pill-amber'}">${newBooking.status}</span>
+          <strong style="font-size:1.1rem; color:#fff;">Ref: ${escapeHtml(newBooking.id)}</strong>
+          <span class="pill ${newBooking.status === 'Confirmed' ? 'pill-green' : 'pill-amber'}">${escapeHtml(newBooking.status)}</span>
         </div>
-        <div style="font-size:0.84rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
-          <div><strong>Player / Group:</strong> ${newBooking.booker}</div>
-          <div><strong>Date:</strong> ${newBooking.date} ${isRecurring ? `(Recurring: ${newBooking.recurringNote})` : ""}</div>
-          <div><strong>Courts:</strong> ${slotLabels}</div>
-          <div><strong>Players:</strong> ${newBooking.pax} pax</div>
-          <div><strong>Total Cost:</strong> ₱${newBooking.total.toLocaleString()} (Due Now: ₱${newBooking.dueNow.toLocaleString()})</div>
-          <div><strong>Payment:</strong> ${newBooking.payMethod} &bull; Ref: ${newBooking.refNo}</div>
+        <div style="font-size:0.84rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;">
+          <div class="ticket-row"><strong>Player / Group</strong><span>${escapeHtml(newBooking.booker)}</span></div>
+          <div class="ticket-row"><strong>Date</strong><span>${escapeHtml(newBooking.date)} ${isRecurring ? `(Recurring: ${escapeHtml(newBooking.recurringNote)})` : ""}</span></div>
+          <div class="ticket-row"><strong>Courts</strong><span>${escapeHtml(slotLabels)}</span></div>
+          <div class="ticket-row"><strong>Players</strong><span>${newBooking.pax} pax</span></div>
+          <div class="ticket-row"><strong>Total Cost</strong><span>₱${newBooking.total.toLocaleString()} (Due Now: ₱${newBooking.dueNow.toLocaleString()})</span></div>
+          <div class="ticket-row"><strong>Payment</strong><span>${escapeHtml(newBooking.payMethod)} &bull; Ref: ${escapeHtml(newBooking.refNo)}</span></div>
         </div>
       `;
 
@@ -1894,13 +2042,13 @@
         return `
           <div class="queue-item" style="${isNextUp ? "border-color:rgba(245,158,11,0.45);" : ""}">
             <div>
-              <strong>#${idx + 1} ${p.name}</strong>
+              <strong>#${idx + 1} ${escapeHtml(p.name)}</strong>
               ${isNextUp ? '<span class="pill pill-amber" style="margin-left:6px;">Next Up</span>' : ""}
-              <div style="font-size:0.76rem; color:var(--text-muted);">${p.note || "Solo"} &bull; Games played: ${p.games}</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(p.note || "Solo")} &bull; Games played: ${Number(p.games) || 0}</div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="pill ${lvlPill}">${p.level}</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer(${p.id})">×</button>
+              <span class="pill ${lvlPill}">${escapeHtml(p.level)}</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer(${Number(p.id)})">×</button>
             </div>
           </div>
         `;
@@ -2019,10 +2167,10 @@
       document.getElementById("signedWaiversList").innerHTML = appState.waivers.map((w) => `
         <div class="queue-item">
           <div>
-            <strong>${w.name}</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(${w.mobile})</span>
-            <div style="font-size:0.76rem; color:var(--text-secondary);">Emergency: ${w.emergency} &bull; ${w.session}</div>
+            <strong>${escapeHtml(w.name)}</strong> <span style="font-size:0.76rem; color:var(--text-muted);">(${escapeHtml(maskContact(w.mobile))})</span>
+            <div style="font-size:0.76rem; color:var(--text-secondary);">Emergency: ${escapeHtml(maskContact(w.emergency))} &bull; ${escapeHtml(w.session)}</div>
           </div>
-          <span class="pill pill-green">${w.signedAt}</span>
+          <span class="pill pill-green">${escapeHtml(w.signedAt)}</span>
         </div>
       `).join("");
     }
@@ -2058,12 +2206,12 @@
         const matches = appState.tournamentMatches.filter((m) => m.round === r);
         return `
           <div class="bracket-col">
-            <h4>${r}</h4>
+            <h4>${escapeHtml(r)}</h4>
             ${matches.map((m) => `
               <div class="match-card">
-                <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">Match ${m.id}</div>
-                <div class="match-team"><span>${m.teamA}</span><strong>${m.scoreA}</strong></div>
-                <div class="match-team"><span>${m.teamB}</span><strong>${m.scoreB}</strong></div>
+                <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">Match ${escapeHtml(m.id)}</div>
+                <div class="match-team"><span>${escapeHtml(m.teamA)}</span><strong>${Number(m.scoreA) || 0}</strong></div>
+                <div class="match-team"><span>${escapeHtml(m.teamB)}</span><strong>${Number(m.scoreB) || 0}</strong></div>
               </div>
             `).join("")}
           </div>
@@ -2073,8 +2221,8 @@
       document.getElementById("registeredTeamsList").innerHTML = appState.eventRegistrations.map((reg) => `
         <div class="queue-item">
           <div>
-            <strong>${reg.team}</strong>
-            <div style="font-size:0.75rem; color:var(--text-muted);">${reg.event} &bull; ${reg.category}</div>
+            <strong>${escapeHtml(reg.team)}</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(reg.event)} &bull; ${escapeHtml(reg.category)}</div>
           </div>
           <span class="pill pill-green">Listed</span>
         </div>
@@ -2103,19 +2251,20 @@
       let confirmedRev = 0;
 
       tbody.innerHTML = appState.bookings.map((b) => {
-        if (b.status === "Confirmed") confirmedRev += (b.dueNow || b.total || 0);
+        if (b.status === "Confirmed") confirmedRev += (Number(b.dueNow) || Number(b.total) || 0);
         const pillCls = b.status === "Confirmed" ? "pill-green" : (b.status === "OpenPlay" ? "pill-blue" : "pill-amber");
+        const safeId = escapeHtml(b.id);
         return `
           <tr>
-            <td><strong>${b.id}</strong><br/>${b.booker}<br/><span style="color:var(--text-muted);">${b.phone}</span></td>
-            <td>${b.date}<br/>${b.slots.length} slot(s) &bull; ${b.pax} pax${b.recurring ? "<br/><span style='color:#fca5a5;'>Recurring</span>" : ""}</td>
-            <td>₱${(b.dueNow || 0).toLocaleString()} / ₱${(b.total || 0).toLocaleString()}<br/><span style="color:var(--text-muted);">${b.payMethod} (${b.refNo})</span></td>
-            <td><span class="pill ${pillCls}">${b.status}</span></td>
+            <td><strong>${safeId}</strong><br/>${escapeHtml(b.booker)}<br/><span style="color:var(--text-muted);">${escapeHtml(maskContact(b.phone))}</span></td>
+            <td>${escapeHtml(b.date)}<br/>${Number(b.slots?.length) || 0} slot(s) &bull; ${Number(b.pax) || 0} pax${b.recurring ? "<br/><span style='color:#fca5a5;'>Recurring</span>" : ""}</td>
+            <td>₱${(Number(b.dueNow) || 0).toLocaleString()} / ₱${(Number(b.total) || 0).toLocaleString()}<br/><span style="color:var(--text-muted);">${escapeHtml(b.payMethod)} (${escapeHtml(b.refNo)})</span></td>
+            <td><span class="pill ${pillCls}">${escapeHtml(b.status)}</span></td>
             <td>
               ${b.status === "Pending"
-                ? `<button type="button" class="btn btn-green btn-sm" onclick="approveBooking('${b.id}')">Approve</button>`
+                ? `<button type="button" class="btn btn-green btn-sm" onclick="approveBooking('${safeId}')">Approve</button>`
                 : ""}
-              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteBooking('${b.id}')">Remove</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteBooking('${safeId}')">Remove</button>
             </td>
           </tr>
         `;
@@ -2158,7 +2307,10 @@
 
     document.getElementById("cfgQrUpload").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (!file) return;
+      if (!file || !isSafeImageFile(file)) {
+        e.target.value = "";
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         appState.paymentConfig.qrDataUrl = reader.result;
@@ -2189,8 +2341,160 @@
     });
 
     // =========================================================
+    // ADMIN ACCESS GATE (PIN + SECRET URL/SHORTCUT)
+    // =========================================================
+    const DEFAULT_ADMIN_PIN = "1234";
+    let adminUnlocked = sessionStorage.getItem("ph_admin_unlocked") === "1";
+    let pendingAdminView = false;
+
+    async function ensureAdminPinHash() {
+      if (!appState.adminPinHash) {
+        appState.adminPinHash = await hashPin(DEFAULT_ADMIN_PIN);
+        saveState();
+      }
+    }
+
+    function revealAdminTab() {
+      const tab = document.getElementById("adminNavTab");
+      if (tab) tab.style.display = "inline-flex";
+    }
+
+    function updateAdminLockBadge() {
+      const badge = document.getElementById("adminLockBadge");
+      if (!badge) return;
+      if (adminUnlocked) {
+        badge.className = "pill pill-green";
+        badge.textContent = "Admin Unlocked";
+      } else {
+        badge.className = "pill pill-red";
+        badge.textContent = "Locked";
+      }
+    }
+
+    function openAdminPinModal() {
+      pendingAdminView = true;
+      const input = document.getElementById("adminPinInput");
+      input.value = "";
+      document.getElementById("adminPinModal").classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    window.closeAdminPinModal = function() {
+      pendingAdminView = false;
+      document.getElementById("adminPinModal").classList.remove("open");
+    };
+
+    window.lockAdminSession = function() {
+      adminUnlocked = false;
+      sessionStorage.removeItem("ph_admin_unlocked");
+      ensureAdminPinHash();
+    updateAdminLockBadge();
+      switchView("booking");
+      showToast("Admin session locked.");
+    };
+
+    window.updateCustomAdminPin = async function(newPinRaw) {
+      const clean = String(newPinRaw ?? "").trim();
+      if (clean.length < 4) {
+        showToast("Dapat hindi bababa sa 4 digits/characters ang bagong PIN.");
+        return;
+      }
+      appState.adminPinHash = await hashPin(clean);
+      saveState();
+      showToast("Na-update na ang Admin PIN.");
+    };
+
+    window.clearClientRecordsForHandover = function() {
+      appState.bookings = JSON.parse(JSON.stringify(defaultState.bookings));
+      appState.waivers = [];
+      appState.eventRegistrations = [];
+      saveState();
+      renderCourtMatrix();
+      recalculateTotals();
+      renderWaivers();
+      renderTournament();
+      renderAdminBookings();
+      showToast("Na-clear ang test/client records para sa client handover.");
+    };
+
+    let failedPinAttempts = 0;
+    let pinLockUntil = 0;
+
+    document.getElementById("adminPinForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now < pinLockUntil) {
+        const secs = Math.ceil((pinLockUntil - now) / 1000);
+        showToast(`Masyadong maraming maling PIN. Subukan ulit pagkalipas ng ${secs}s.`);
+        return;
+      }
+      await ensureAdminPinHash();
+      const entered = document.getElementById("adminPinInput").value.trim();
+      const enteredHash = await hashPin(entered);
+      if (enteredHash === appState.adminPinHash) {
+        failedPinAttempts = 0;
+        pinLockUntil = 0;
+        adminUnlocked = true;
+        sessionStorage.setItem("ph_admin_unlocked", "1");
+        revealAdminTab();
+        updateAdminLockBadge();
+        document.getElementById("adminPinModal").classList.remove("open");
+        if (pendingAdminView) {
+          pendingAdminView = false;
+          activateViewDirectly("admin");
+        }
+        showToast("Admin access unlocked!");
+      } else {
+        failedPinAttempts += 1;
+        if (failedPinAttempts >= 5) {
+          pinLockUntil = Date.now() + 30000;
+          failedPinAttempts = 0;
+          showToast("Maling PIN nang 5 beses. Naka-lock muna nang 30 segundo.");
+        } else {
+          showToast(`Incorrect PIN (${failedPinAttempts}/5).`);
+        }
+      }
+    });
+
+    function activateViewDirectly(viewName) {
+      document.querySelectorAll(".nav-tab").forEach((t) => {
+        t.classList.toggle("active", t.getAttribute("data-view") === viewName);
+      });
+      document.querySelectorAll(".app-view").forEach((v) => {
+        v.classList.toggle("active", v.id === "view-" + viewName);
+      });
+    }
+
+    function switchView(viewName) {
+      if (viewName === "admin") {
+        revealAdminTab();
+        if (!adminUnlocked) {
+          openAdminPinModal();
+          return;
+        }
+      }
+      activateViewDirectly(viewName);
+    }
+
+    // Keyboard shortcut: Ctrl + Shift + A reveals and opens Admin PIN modal
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        revealAdminTab();
+        switchView("admin");
+      }
+    });
+
+    // Check URL query (?admin=1) or hash (#admin) on load
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("admin") === "1" || window.location.hash === "#admin") {
+      revealAdminTab();
+    }
+
+    // =========================================================
     // INITIALIZE ALL MODULES
     // =========================================================
+    updateAdminLockBadge();
     renderCourtMatrix();
     recalculateTotals();
     syncAdminPaymentForm();
