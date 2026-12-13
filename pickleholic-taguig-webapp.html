@@ -1394,7 +1394,7 @@
         qList.innerHTML = '<p style="font-size:0.82rem; color:var(--dim);">No players waiting in queue.</p>';
       } else {
         qList.innerHTML = appState.queue.map((p, idx) => (
-          '<div class="queue-item"><div><strong>#' + (idx + 1) + ' ' + escapeHTML(p.name) + '</strong> <span class="pill">' + escapeHTML(p.level) + '</span> <span style="color:var(--dim); font-size:0.74rem;">Games: ' + escapeHTML(p.games) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer('" + escapeHTML(p.id) + "')">Remove</button></div>'
+          '<div class="queue-item"><div><strong>#' + (idx + 1) + ' ' + escapeHTML(p.name) + '</strong> <span class="pill">' + escapeHTML(p.level) + '</span> <span style="color:var(--dim); font-size:0.74rem;">Games: ' + escapeHTML(p.games) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer(&quot;' + escapeHTML(p.id) + '&quot;)">Remove</button></div>'
         )).join("");
       }
 
