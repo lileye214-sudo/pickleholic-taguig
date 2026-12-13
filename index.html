@@ -131,24 +131,47 @@
       background: var(--panel-2);
     }
 
-    @keyframes bookingPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
-      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    @keyframes bookingPop {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.38), 0 0 0 0 rgba(248, 113, 113, 0.45);
+      }
+      50% {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.52), 0 0 0 5px rgba(248, 113, 113, 0);
+      }
     }
 
     .nav-item.booking-highlight {
+      position: relative;
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(220, 38, 38, 0.16));
-      border-color: rgba(248, 113, 113, 0.65);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 65%, #b91c1c 100%);
+      border: 1px solid #fca5a5;
+      border-radius: 999px;
       font-weight: 800;
-      padding: 6px 12px;
-      animation: bookingPulse 2.4s infinite;
+      padding: 7px 14px;
+      letter-spacing: -0.01em;
+      animation: bookingPop 2.2s ease-in-out infinite;
+    }
+
+    .nav-item.booking-highlight::after {
+      content: "LIVE";
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #18181b;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
     }
 
     .nav-item.booking-highlight:hover {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.42), rgba(220, 38, 38, 0.28));
-      border-color: #f87171;
+      background: linear-gradient(135deg, #f87171 0%, #ef4444 70%, #dc2626 100%);
+      border-color: #ffffff;
       color: #ffffff;
+      transform: translateY(-1px) scale(1.04);
     }
 
     .header-actions {
@@ -629,12 +652,10 @@
       </a>
 
       <nav class="nav-menu" aria-label="Primary Navigation">
-        <a class="nav-item booking-highlight" href="./pickleholic-taguig-webapp.html">Booking &amp; Pay</a>
-        <a class="nav-item" href="#facility">Courts &amp; Facility</a>
-        <a class="nav-item" href="#rates">Court Rental &amp; Play</a>
-        <a class="nav-item" href="#how-to-book">How to Book</a>
-        <a class="nav-item" href="#faq">FAQ</a>
-        <a class="nav-item" href="#contact">Location &amp; Contact</a>
+        <a class="nav-item booking-highlight" href="./pickleholic-taguig-webapp.html">&#127955; Book Now &amp; Pay</a>
+        <a class="nav-item" href="#facility">Courts &amp; Rates</a>
+        <a class="nav-item" href="#faq">FAQ &amp; How to Book</a>
+        <a class="nav-item" href="#contact">Location</a>
       </nav>
 
       <div class="header-actions">
@@ -666,7 +687,7 @@
           </p>
 
           <div class="cta-row">
-            <a class="btn btn-red" href="./pickleholic-taguig-webapp.html">Booking &amp; Pay</a>
+            <a class="btn btn-red" href="./pickleholic-taguig-webapp.html" style="padding:10px 16px; border-radius:999px; box-shadow:0 8px 22px rgba(239,68,68,0.4);">&#127955; Book Court &amp; Pay Now</a>
             <a class="btn btn-dark" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join on Reclub</a>
             <a class="btn btn-dark" href="#rates">View Court Rental Rates</a>
             <a class="btn btn-dark" href="#contact">Location &amp; Contact</a>
@@ -738,67 +759,40 @@
 
     <section class="sec" id="facility">
       <div class="container">
-        <h2 class="sec-title">Courts &amp; Facility</h2>
-        <p class="sec-sub">Three indoor courts at Shell Cayetano Boulevard with on-site paddle support and next-door Shell store access.</p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 style="margin-bottom:6px;">3 Covered Indoor Courts</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Play anytime regardless of weather, with evening peak and flexible off-peak hours.</p>
-          </div>
-          <div class="card">
-            <h3 style="margin-bottom:6px;">Open Play &amp; Graveyard Sessions</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Join hosted rotation games or book private court hours for your group via the booking web app or Reclub.</p>
-          </div>
-          <div class="card">
-            <h3 style="margin-bottom:6px;">On-Site Gear &amp; Shell Next Door</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Paddles available on-site, plus snacks, drinks, and station convenience right beside the courts.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="rates">
-      <div class="container">
-        <h2 class="sec-title">Court Rental &amp; Play Rates</h2>
-        <p class="sec-sub">Standard hourly rates for private court bookings and group play.</p>
+        <h2 class="sec-title">Courts &amp; Rental Rates</h2>
+        <p class="sec-sub">Three covered indoor courts at Shell Cayetano Boulevard with on-site paddle support and next-door Shell store access.</p>
         <div class="grid-3">
           <div class="card">
             <small style="color:var(--muted); font-weight:700;">Non-Peak Rental</small>
             <div style="font-size:1.5rem; font-weight:800; margin:6px 0;">&#8369;700 / hour</div>
-            <p style="font-size:0.84rem; color:var(--muted);">Standard daytime and late-night court rental rate.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Play anytime in covered indoor courts with flexible daytime &amp; late-night hours, plus on-site paddles and Shell next door.</p>
           </div>
           <div class="card">
             <small style="color:#fbbf24; font-weight:700;">Peak Rental (6:00 PM – 11:00 PM)</small>
             <div style="font-size:1.5rem; font-weight:800; margin:6px 0; color:#fbbf24;">&#8369;900 / hour</div>
-            <p style="font-size:0.84rem; color:var(--muted);">Prime evening court hours across Courts 1–3.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Prime evening rally hours across Courts 1–3, plus hosted Open Play &amp; Graveyard sessions via Reclub.</p>
           </div>
           <div class="card">
             <small style="color:#7dd3fc; font-weight:700;">Exceeding Pax Fee</small>
             <div style="font-size:1.5rem; font-weight:800; margin:6px 0;">&#8369;50 / head</div>
-            <p style="font-size:0.84rem; color:var(--muted);">Applies beyond standard per-court group headcount; final court assignment confirmed by staff/admin.</p>
+            <p style="font-size:0.84rem; color:var(--muted);">Applies beyond standard per-court headcount; final court assignment confirmed by staff/admin.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="sec" id="how-to-book">
-      <div class="container">
-        <h2 class="sec-title">How to Book</h2>
-        <p class="sec-sub">Use the full <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Booking &amp; Pay</a> web app for the slot matrix, queue, and waiver, or build a quick message below.</p>
       </div>
     </section>
 
     <section class="sec" id="faq">
       <div class="container">
-        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <h2 class="sec-title">How to Book &amp; Quick FAQ</h2>
+        <p class="sec-sub">Pick your date and slot in <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Book Now &amp; Pay</a>, confirm your details, and hold your court with payment reference.</p>
         <div class="grid-2">
           <div class="card">
             <h3 style="margin-bottom:5px; font-size:0.95rem;">Are court numbers guaranteed upon selection?</h3>
             <p style="font-size:0.84rem; color:var(--muted);">Exact court numbers are subject to live floor availability and staff/admin confirmation prior to play.</p>
           </div>
           <div class="card">
-            <h3 style="margin-bottom:5px; font-size:0.95rem;">Where can I book slots, manage Open Play queue, and sign waivers?</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Click <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Booking &amp; Pay</a> in the top menu to open the full web app.</p>
+            <h3 style="margin-bottom:5px; font-size:0.95rem;">Where do I check slots, Open Play queue, and waivers?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Open <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Book Now &amp; Pay</a> in the top bar for the live court matrix, queue rotation, and digital waiver.</p>
           </div>
         </div>
       </div>
