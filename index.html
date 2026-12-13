@@ -131,47 +131,21 @@
       background: var(--panel-2);
     }
 
-    @keyframes bookingPop {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.38), 0 0 0 0 rgba(248, 113, 113, 0.45);
-      }
-      50% {
-        transform: translateY(-1px) scale(1.02);
-        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.52), 0 0 0 5px rgba(248, 113, 113, 0);
-      }
-    }
-
     .nav-item.booking-highlight {
-      position: relative;
-      color: #ffffff;
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 65%, #b91c1c 100%);
-      border: 1px solid #fca5a5;
-      border-radius: 999px;
-      font-weight: 800;
-      padding: 7px 14px;
-      letter-spacing: -0.01em;
-      animation: bookingPop 2.2s ease-in-out infinite;
-    }
-
-    .nav-item.booking-highlight::after {
-      content: "LIVE";
-      margin-left: 6px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: #fef08a;
-      color: #18181b;
-      font-size: 0.62rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      vertical-align: middle;
+      color: #f4f4f6;
+      background: #1c1c23;
+      border: 1px solid #3f3f4a;
+      border-radius: 8px;
+      font-weight: 700;
+      padding: 6px 12px;
+      transition: all 0.16s ease;
     }
 
     .nav-item.booking-highlight:hover {
-      background: linear-gradient(135deg, #f87171 0%, #ef4444 70%, #dc2626 100%);
-      border-color: #ffffff;
       color: #ffffff;
-      transform: translateY(-1px) scale(1.04);
+      background: #25252f;
+      border-color: #a1a1aa;
+      transform: translateY(-1px);
     }
 
     .header-actions {
@@ -652,9 +626,9 @@
       </a>
 
       <nav class="nav-menu" aria-label="Primary Navigation">
-        <a class="nav-item booking-highlight" href="./pickleholic-taguig-webapp.html">&#127955; Book Now &amp; Pay</a>
+        <a class="nav-item booking-highlight" href="./pickleholic-taguig-webapp.html">Booking &amp; Pay</a>
         <a class="nav-item" href="#facility">Courts &amp; Rates</a>
-        <a class="nav-item" href="#faq">FAQ &amp; How to Book</a>
+        <a class="nav-item" href="#faq">FAQ</a>
         <a class="nav-item" href="#contact">Location</a>
       </nav>
 
@@ -687,9 +661,8 @@
           </p>
 
           <div class="cta-row">
-            <a class="btn btn-red" href="./pickleholic-taguig-webapp.html" style="padding:10px 16px; border-radius:999px; box-shadow:0 8px 22px rgba(239,68,68,0.4);">&#127955; Book Court &amp; Pay Now</a>
             <a class="btn btn-dark" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join on Reclub</a>
-            <a class="btn btn-dark" href="#rates">View Court Rental Rates</a>
+            <a class="btn btn-dark" href="#facility">Courts &amp; Rates</a>
             <a class="btn btn-dark" href="#contact">Location &amp; Contact</a>
           </div>
 
@@ -783,16 +756,40 @@
 
     <section class="sec" id="faq">
       <div class="container">
-        <h2 class="sec-title">How to Book &amp; Quick FAQ</h2>
-        <p class="sec-sub">Pick your date and slot in <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Book Now &amp; Pay</a>, confirm your details, and hold your court with payment reference.</p>
+        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <p class="sec-sub">Everything you need to know about courts, rental rates, Open Play, gear, and court etiquette at Pickleholic Taguig.</p>
         <div class="grid-2">
           <div class="card">
-            <h3 style="margin-bottom:5px; font-size:0.95rem;">Are court numbers guaranteed upon selection?</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Exact court numbers are subject to live floor availability and staff/admin confirmation prior to play.</p>
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">Where is Pickleholic Taguig located?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Shell Cayetano Boulevard, Taguig City.</p>
           </div>
           <div class="card">
-            <h3 style="margin-bottom:5px; font-size:0.95rem;">Where do I check slots, Open Play queue, and waivers?</h3>
-            <p style="font-size:0.84rem; color:var(--muted);">Open <a href="./pickleholic-taguig-webapp.html" style="color:#f87171; font-weight:700;">Book Now &amp; Pay</a> in the top bar for the live court matrix, queue rotation, and digital waiver.</p>
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">How many courts does Pickleholic Taguig have?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Three standard indoor courts with court divider nets and overhead lighting.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">What are the hourly court rental rates and peak hours?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Non-Peak Hours: &#8369;700 per hour. Peak Hours (6:00 PM – 11:00 PM): &#8369;900 per hour. 1 Court allows a max of 8 players, 2 Courts allow a max of 16 players, 3 Courts have no maximum players, and exceeding pax is &#8369;50 per head.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">Where can I join Open Play sessions?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Join PICKLEHOLIC TAGUIG on Reclub (reclub.co/clubs/@pickleholic-taguig) or check updates on Facebook (Pickleholic Taguig).</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">What should I bring (paddles, balls, and shoes)?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Bring comfortable athletic wear and proper indoor/court shoes. For paddle availability, balls, or gear requests during your slot, include a note in the booking message or confirm with Pickleholic Taguig on Facebook/Reclub.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">Are beginners welcome, and how do Open Play &amp; rotation work?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Yes—sessions on PICKLEHOLIC TAGUIG include Open Play with levelling as well as private court rentals for groups. Check each Reclub event listing for levelling notes and rotation flow.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">What are the court etiquette, house rules, and payment reminders?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Keep indoor courts clean and safe: avoid leaving trash or spills on the playing surface, wait for rallies on adjacent courts to pause before crossing, and coordinate payment/reservation confirmation directly with Pickleholic Taguig via Messenger or Reclub.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:6px; font-size:0.95rem;">How do I get to Shell Cayetano Boulevard, Taguig City?</h3>
+            <p style="font-size:0.84rem; color:var(--muted);">Located along Shell Cayetano Boulevard, Taguig City. Tap the Google Maps button in the Location &amp; Contact section for turn-by-turn directions from your current location.</p>
           </div>
         </div>
       </div>
