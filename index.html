@@ -3,2429 +3,1565 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play</title>
-  <meta name="description" content="Three standard indoor pickleball courts, Open Play sessions, and court rentals at Shell Cayetano Boulevard, Taguig City." />
-  <meta property="og:site_name" content="Pickleholic Taguig" />
-  <meta property="og:title" content="Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play" />
-  <meta property="og:description" content="Three standard indoor pickleball courts at Shell Cayetano Boulevard, Taguig City. Non-Peak &#8369;700/hr, Peak (6PM-11PM) &#8369;900/hr, Open Play &amp; Graveyard OP via Reclub." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pickleholic-taguig.pages.dev/" />
-  <meta property="og:image" content="https://pickleholic-taguig.pages.dev/Pickleholic%20Logo.png" />
-  <meta property="og:image:secure_url" content="https://pickleholic-taguig.pages.dev/Pickleholic%20Logo.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pickleholic Taguig official logo thumbnail" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pickleholic Taguig | Indoor Pickleball Courts &amp; Open Play" />
-  <meta name="twitter:description" content="Three standard indoor pickleball courts at Shell Cayetano Boulevard, Taguig City. Non-Peak &#8369;700/hr, Peak (6PM-11PM) &#8369;900/hr, Open Play &amp; Graveyard OP via Reclub." />
-  <meta name="twitter:image" content="https://pickleholic-taguig.pages.dev/Pickleholic%20Logo.png" />
+  <title>Pickleholic Taguig | Live Court Booking, Queue &amp; Arena Web App</title>
   <link rel="icon" type="image/png" href="Pickleholic%20Logo.png" />
   <style>
     :root {
-      --bg-page: #0a0a0b;
-      --bg-surface: #141416;
-      --bg-subtle: #1e1e22;
-      --bg-dark: #09090b;
-      --bg-dark-card: #1c1c20;
-      --text-primary: #f4f4f6;
-      --text-secondary: #b4b4bc;
-      --text-muted: #8a8a93;
-      --border-light: #27272c;
-      --brand-red: #ef4444;
-      --brand-red-dark: #dc2626;
-      --brand-red-soft: rgba(239, 68, 68, 0.14);
-      --court-blue: #d4d4d8;
-      --court-blue-soft: rgba(212, 212, 216, 0.12);
-      --accent-green: #22c55e;
-      --accent-green-soft: rgba(34, 197, 94, 0.14);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.65);
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --bg: #09090b;
+      --panel: #121216;
+      --panel-2: #18181d;
+      --line: #27272e;
+      --line-soft: #1f1f25;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
-    .promo-strip {
-      background: #050506;
-      color: #e4e4e7;
-      font-size: 0.84rem;
-      padding: 9px 16px;
-      text-align: center;
-      border-bottom: 1px solid #27272c;
-    }
-
-    .promo-strip strong {
-      color: #f87171;
-    }
-
-    .promo-strip a {
-      color: #e4e4e7;
-      text-decoration: underline;
-      margin-left: 6px;
-      font-weight: 600;
-    }
-
-    .navbar {
+    /* Top Navbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(15, 15, 18, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid #27272c;
+      z-index: 50;
+      background: rgba(12, 12, 15, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .navbar-inner {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      min-height: 66px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 6px 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.12rem;
+      font-size: 1.04rem;
       letter-spacing: -0.02em;
-      color: #f4f4f6;
-    }
-
-    .brand-badge {
-      height: 42px;
-      width: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       flex-shrink: 0;
-      background: transparent;
-      border: none;
     }
 
-    .brand-badge img {
-      height: 100%;
+    .brand-logo {
+      height: 40px;
       width: auto;
       object-fit: contain;
       display: block;
+      background: transparent;
+      border: none;
+      border-radius: 0;
     }
 
-    .brand-text {
-      color: #f4f4f6;
-    }
-
-    .brand-text span {
+    .brand-title span {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--brand-red);
+      font-size: 0.7rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: var(--red);
       line-height: 1.1;
     }
 
-    .nav-links {
+    .app-tabs {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #a1a1aa;
+      gap: 6px;
       flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 2px 0;
     }
 
-    .nav-links a {
-      padding: 6px 10px;
+    .app-tab {
+      padding: 7px 12px;
       border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
       white-space: nowrap;
-      line-height: 1.2;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
-    .nav-links a:hover {
-      color: #f4f4f6;
-      background: #1c1c20;
+    .app-tab:hover {
+      color: var(--text);
+      background: var(--panel-2);
     }
 
-    .nav-links a.nav-webapp-pill {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.38);
+    .app-tab.active {
+      color: #fff;
+      background: var(--panel-2);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
-    .nav-links a.nav-webapp-pill:hover {
-      background: rgba(239, 68, 68, 0.24);
-      color: #ffffff;
-    }
-
-    .nav-actions {
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 9px;
-      font-size: 0.9rem;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
       font-weight: 700;
-      cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      cursor: pointer;
+      transition: all 0.15s ease;
       white-space: nowrap;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.28);
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    }
-
-    .social-pill.reclub-pill {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    .social-pill.reclub-pill:hover {
-      background: #10b981;
-      border-color: #10b981;
-      color: #052e16;
-    }
-
-    .social-pill.maps-pill {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-    }
-
-    .social-pill.maps-pill:hover {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #ffffff;
-    }
-
-    .social-pill.mail-pill {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.42);
-      color: #fca5a5;
-    }
-
-    .social-pill.mail-pill:hover {
-      background: #ef4444;
-      border-color: #ef4444;
-      color: #ffffff;
-    }
-
-    .btn-fb-theme {
-      background: linear-gradient(135deg, #2589ff 0%, #1877f2 100%);
-      color: #ffffff;
-      border-color: #1877f2;
-      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.28);
-    }
-
-    .btn-fb-theme:hover {
-      background: linear-gradient(135deg, #1877f2 0%, #125ec4 100%);
-      border-color: #125ec4;
-      color: #ffffff;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
     }
 
     .btn-secondary {
-      background: #1c1c20;
-      color: #e4e4e7;
-      border-color: #323238;
+      background: var(--panel-2);
+      color: var(--text);
+      border-color: var(--line);
     }
 
     .btn-secondary:hover {
-      background: #27272c;
-      border-color: #52525b;
+      background: #23232a;
+      border-color: #3f3f49;
     }
 
-    .mobile-menu-btn {
-      display: none;
-      background: #1c1c20;
-      border: 1px solid #323238;
-      color: #f4f4f6;
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-success {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
     }
 
-    .hero {
-      padding: 52px 0 60px;
-      background: linear-gradient(180deg, #121215 0%, #0a0a0b 100%);
-      border-bottom: 1px solid #27272c;
+    .btn-success:hover {
+      background: rgba(34, 197, 94, 0.28);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 36px;
-      align-items: center;
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
     }
 
-    .hero-badge-stack {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      width: fit-content;
-      margin-bottom: 16px;
-    }
-
-    /* Enlarged hero rally strip with solid #121215 backing on both strip and img to prevent GIF loop black flashes */
-    .hero-rally-strip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 78px;
-      max-width: 280px;
-      padding: 6px 14px;
-      margin-bottom: 8px;
-      background-color: #121215;
-      border: none;
-      border-radius: 14px;
-      box-shadow: none;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-rally-strip img {
-      position: relative;
-      height: 100%;
-      max-width: 100%;
-      width: auto;
-      object-fit: contain;
-      background-color: #121215;
-      display: block;
-      image-rendering: auto;
-      opacity: 1;
-      transition: none;
-      animation: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: #1c1c20;
-      color: #d4d4d8;
+    /* Info Strip */
+    .status-strip {
+      background: #0e0e12;
+      border-bottom: 1px solid var(--line-soft);
+      padding: 9px 0;
       font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 16px;
-      border: 1px solid #323238;
+      color: var(--muted);
     }
 
-    .eyebrow-pin {
-      width: 14px;
-      height: 14px;
-      color: var(--brand-red);
-      flex-shrink: 0;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      font-weight: 800;
-      line-height: 1.14;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      margin-bottom: 14px;
-    }
-
-    .hero h1 .highlight {
-      color: var(--brand-red);
-    }
-
-    .hero-tagline {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #d4d4d8;
-      margin-bottom: 10px;
-    }
-
-    .hero-lead {
-      font-size: 1.02rem;
-      color: var(--text-secondary);
-      max-width: 560px;
-      margin-bottom: 24px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    .hero-meta-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid #27272c;
-    }
-
-    .meta-item strong {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .meta-item span {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .arena-card {
-      background: #121215;
-      color: #f8fafc;
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid #27272c;
-    }
-
-    .arena-card-header {
+    .status-strip-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .arena-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #d4d4d8;
+    .status-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .status-pill {
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 5px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(22, 163, 74, 0.18);
-      color: #86efac;
-      border: 1px solid rgba(134, 239, 172, 0.3);
-      white-space: nowrap;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
     }
 
-    .court-photo-frame {
-      position: relative;
-      cursor: pointer;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #020617;
+    .pill.green { background: var(--green-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .pill.amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245, 158, 11, 0.42); }
+    .pill.blue { background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .pill.red { background: var(--red-soft); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Sections & Cards */
+    main { padding: 26px 0 64px; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .section-head {
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .court-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .section-head h1, .section-head h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
     }
 
-    .court-photo-frame .court-logo-stamp {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      width: 18px;
-      height: 18px;
-      max-width: 18px;
-      max-height: 18px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 50%;
-      opacity: 0.65;
-      pointer-events: none;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    .expand-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 7px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
 
-    .expand-btn:hover {
-      background: var(--brand-red);
-      border-color: var(--brand-red);
-    }
-
-    .court-thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .thumb-btn {
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #020617;
-      cursor: pointer;
-      aspect-ratio: 16 / 10;
-      opacity: 0.75;
-      transition: opacity 0.15s ease, border-color 0.15s ease;
+    .notice-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
     }
 
-    .thumb-btn:hover,
-    .thumb-btn.active {
-      opacity: 1;
-      border-color: var(--brand-red);
+    .notice-box.info {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
     }
 
-    .thumb-btn img {
+    .notice-box.success {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #bbf7d0;
+    }
+
+    /* Booking Grid Layout */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot.avail { background: var(--green); }
+    .dot.selected { background: var(--red); }
+    .dot.openplay { background: var(--blue); }
+    .dot.reserved { background: #52525b; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    table.matrix {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 540px;
     }
 
-    .thumb-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-secondary);
+    table.matrix th {
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
       text-align: center;
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .arena-specs {
+    table.matrix th:first-child,
+    table.matrix td:first-child {
+      text-align: left;
+      padding-left: 11px;
+      white-space: nowrap;
+    }
+
+    table.matrix td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    table.matrix tr:last-child td { border-bottom: none; }
+
+    .rate-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .rate-badge.nonpeak {
+      background: rgba(161, 161, 170, 0.14);
+      color: #d4d4d8;
+      border: 1px solid rgba(161, 161, 170, 0.28);
+    }
+
+    /* Crisp Amber / Gold Peak Rate Tier Badge */
+    .rate-badge.peak {
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+    }
+
+    .slot-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+
+    .slot-btn:active { transform: scale(0.98); }
+
+    .slot-btn.avail {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .slot-btn.avail:hover {
+      background: rgba(34, 197, 94, 0.25);
+    }
+
+    .slot-btn.selected {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      border-color: #f87171;
+    }
+
+    .slot-btn.openplay {
+      background: var(--blue-soft);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+      cursor: not-allowed;
+    }
+
+    .slot-btn.reserved {
+      background: #222228;
+      color: var(--dim);
+      border-color: #32323b;
+      cursor: not-allowed;
+    }
+
+    /* Checkout & Confirmation Flow */
+    .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .spec-box {
-      background: #1b1b1f;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #2c2c32;
-    }
-
-    .spec-box small {
+    .field { margin-bottom: 10px; }
+    .field label {
       display: block;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-bottom: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .spec-box strong {
-      font-size: 0.88rem;
-      color: #ffffff;
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0b0b0e;
+      color: var(--text);
+      font-size: 0.84rem;
     }
 
-    .section {
-      padding: 64px 0;
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: #71717a;
     }
 
-    .section-alt {
-      background: #101013;
-      border-top: 1px solid #27272c;
-      border-bottom: 1px solid #27272c;
+    .summary-box {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.82rem;
     }
 
-    .section-header {
-      max-width: 680px;
-      margin-bottom: 34px;
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .section-kicker {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-red);
-      margin-bottom: 8px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: var(--text-secondary);
+    .summary-line:last-child { border-bottom: none; }
+    .summary-total {
       font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+      padding-top: 6px;
+    }
+
+    .confirm-gate {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .confirm-gate.confirmed {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .payment-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0d0d11;
+      border: 1px solid var(--line);
+    }
+
+    .payment-panel.locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .pay-btn {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pay-btn.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* Queue & Other Tabs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
 
-    .card {
-      background: #141417;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: inline-flex;
+    .queue-item {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      background: var(--brand-red-soft);
-      color: var(--brand-red);
-    }
-
-    .card-icon.blue {
-      background: #222227;
-      color: #e4e4e7;
-    }
-
-    .card-icon.green {
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-    }
-
-    .card h3 {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    .tab-bar {
-      display: inline-flex;
-      background: #18181c;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid #2c2c32;
-      margin-bottom: 24px;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: #a1a1aa;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #27272c;
-      color: #ffffff;
-    }
-
-    .rate-panel {
-      display: none;
-    }
-
-    .rate-panel.active {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .rate-panel.three-col.active {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .pricing-card {
-      background: #141417;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pricing-card.featured {
-      border: 2px solid var(--brand-red);
-      position: relative;
-    }
-
-    .badge-popular {
-      position: absolute;
-      top: -12px;
-      right: 20px;
-      background: var(--brand-red);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .pricing-tier {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #d4d4d8;
-      margin-bottom: 6px;
-    }
-
-    .pricing-card h3 {
-      font-size: 1.22rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .price-tag {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .price-tag small {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .pricing-desc {
-      font-size: 0.9rem;
-      color: #b4b4bc;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #27272c;
-    }
-
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
-      margin-bottom: 22px;
-      font-size: 0.9rem;
-      color: #b4b4bc;
+      padding: 9px 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--line-soft);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
     }
 
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
+    .court-match-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 13px;
     }
 
-    .check-mark {
-      color: var(--accent-green);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .pricing-card .btn {
-      margin-top: auto;
-      width: 100%;
-    }
-
-    .pax-strip {
-      margin-top: 22px;
-      background: #18181c;
-      border: 1px solid #2c2c32;
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-    }
-
-    .pax-strip h4 {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .pax-grid {
+    .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
+      margin-top: 12px;
     }
 
-    .pax-item {
-      background: #121215;
-      border: 1px solid #27272c;
+    .gallery-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .pax-item strong {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--brand-red);
-      margin-bottom: 2px;
-    }
-
-    .pax-item span {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .step-card {
-      background: #141417;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-md);
-      padding: 22px 20px;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #27272c;
-      color: #f4f4f6;
-      font-size: 0.84rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .step-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .step-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 820px;
-    }
-
-    .faq-item {
-      background: #141417;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-md);
       overflow: hidden;
     }
 
-    .faq-item summary {
-      list-style: none;
-      padding: 18px 20px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      font-size: 1.2rem;
-      color: var(--brand-red);
-      font-weight: 800;
-    }
-
-    .faq-item[open] summary::after {
-      content: "−";
-    }
-
-    .faq-answer {
-      padding: 12px 20px 18px;
-      font-size: 0.92rem;
-      color: #b4b4bc;
-      border-top: 1px solid #27272c;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .contact-card {
-      background: #141417;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin: 20px 0 24px;
-    }
-
-    .info-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #222227;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .info-row small {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .info-row span,
-    .info-row a {
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .info-row a:hover {
-      color: var(--brand-red);
-      text-decoration: underline;
-    }
-
-    .social-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-light);
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, color 0.14s ease;
-    }
-
-    .social-pill svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .social-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--brand-red);
-      color: var(--brand-red);
-    }
-
-    .social-pill.fb-pill {
-      background: rgba(24, 119, 242, 0.14);
-      border-color: rgba(24, 119, 242, 0.45);
-      color: #93c5fd;
-    }
-
-    .social-pill.fb-pill:hover {
-      background: #1877f2;
-      border-color: #1877f2;
-      color: #ffffff;
-    }
-
-    .social-pill.tt-pill {
-      background: #141418;
-      border-color: rgba(37, 244, 238, 0.35);
-      color: #f4f4f6;
-      box-shadow: 2px 0 0 rgba(254, 44, 85, 0.45), -2px 0 0 rgba(37, 244, 238, 0.45);
-    }
-
-    .social-pill.tt-pill:hover {
-      background: #1b1b21;
-      border-color: #fe2c55;
-      color: #ffffff;
-      box-shadow: 2.5px 0 0 #fe2c55, -2.5px 0 0 #25f4ee;
-    }
-
-    .social-pill:not(.fb-pill):not(.tt-pill):not(.reclub-pill):not(.maps-pill):not(.mail-pill) {
-      background: #1c1c20;
-      color: #e4e4e7;
-      border-color: #323238;
-    }
-
-    .social-pill:not(.fb-pill):not(.tt-pill):not(.reclub-pill):not(.maps-pill):not(.mail-pill):hover {
-      background: #27272c;
-      color: #ffffff;
-      border-color: #52525b;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
-
-    .form-control {
+    .gallery-card img {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid #323238;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: #f4f4f6;
-      background: #0e0e11;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: #a1a1aa;
-      box-shadow: 0 0 0 3px rgba(161, 161, 170, 0.16);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .copy-feedback {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .copy-feedback.show {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
       display: block;
     }
 
-    .footer {
-      background: #070709;
-      color: #94a3b8;
-      padding: 40px 0;
-      font-size: 0.88rem;
-      border-top: 1px solid #27272c;
+    .gallery-card .cap {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
     }
 
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer strong {
-      color: #ffffff;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a:hover {
-      color: #ffffff;
-    }
-
-    .lightbox {
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(0, 0, 0, 0.78);
       align-items: center;
       justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-box {
-      position: relative;
-      max-width: 960px;
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
     }
 
-    .lightbox-box img {
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
       width: 100%;
-      max-height: 78vh;
-      object-fit: contain;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      background: #141418;
+      color: #fff;
+      border: 1px solid rgba(34, 197, 94, 0.45);
       border-radius: 10px;
-      display: block;
-      background: #020617;
-    }
-
-    .lightbox-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 12px;
-      color: #e2e8f0;
-      font-size: 0.9rem;
-    }
-
-    .lightbox-close {
-      background: var(--brand-red);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 7px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-      align-items: center;
-    }
-
-    .preset-chip {
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid #323238;
-      cursor: pointer;
-    }
-
-    .preset-chip:hover,
-    .preset-chip.active {
-      background: var(--brand-red);
-      color: #ffffff;
-      border-color: var(--brand-red);
-    }
-
-    .lightbox-nav {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .lightbox-nav-btn {
-      background: #1e293b;
-      color: #ffffff;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 6px 12px;
+      padding: 11px 14px;
       font-size: 0.82rem;
       font-weight: 700;
-      cursor: pointer;
-    }
-
-    .lightbox-nav-btn:hover {
-      background: #334155;
-    }
-
-    .schedule-table-wrap {
-      overflow-x: auto;
-      margin-top: 22px;
-      border: 1px solid #27272c;
-      border-radius: var(--radius-md);
-      background: #141417;
-    }
-
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      text-align: left;
-    }
-
-    .schedule-table th,
-    .schedule-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #222227;
-      color: var(--text-secondary);
-    }
-
-    .schedule-table th {
-      background: #18181c;
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .schedule-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .mobile-quick-bar {
+      box-shadow: var(--shadow);
       display: none;
+      max-width: 340px;
     }
+
+    .toast.show { display: block; }
 
     @media (max-width: 960px) {
-      .hero-grid,
-      .contact-grid,
-      .rate-panel.active,
-      .rate-panel.three-col.active {
+      .booking-layout, .grid-2, .grid-3, .gallery-grid {
         grid-template-columns: 1fr;
-      }
-
-      .grid-3,
-      .pax-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .steps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 720px) {
-      body {
-        padding-bottom: 64px;
-      }
-
-      .hero-rally-strip {
-        height: 60px;
-        max-width: 230px;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        background: #141417;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 16px 20px;
-        gap: 14px;
-        border-bottom: 1px solid #27272c;
-        box-shadow: var(--shadow-md);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-
-      .nav-actions .btn-fb-theme {
-        padding: 9px 12px;
-        font-size: 0.82rem;
-      }
-
-      .hero-meta-strip,
-      .grid-3,
-      .pax-grid,
-      .steps-grid,
-      .form-row-2 {
+    @media (max-width: 640px) {
+      .form-grid, .pay-methods {
         grid-template-columns: 1fr;
-      }
-
-      .mobile-quick-bar {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 45;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        padding: 8px 10px;
-        background: rgba(10, 10, 11, 0.96);
-        backdrop-filter: blur(8px);
-        border-top: 1px solid #27272c;
-      }
-
-      .mobile-quick-bar a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 8px 6px;
-        border-radius: 8px;
-        font-size: 0.78rem;
-        font-weight: 800;
-        background: #1c1c20;
-        color: #f4f4f6;
-        border: 1px solid #323238;
-        text-align: center;
-      }
-
-      .mobile-quick-bar a.quick-primary {
-        background: var(--brand-red);
-        border-color: var(--brand-red);
-        color: #ffffff;
       }
     }
   </style>
 </head>
 <body>
-
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="brand" href="#top" aria-label="Pickleholic Taguig Home">
-        <span class="brand-badge" aria-hidden="true">
-          <img src="Pickleholic%20Logo.png" alt="Pickleholic Logo" />
-        </span>
-        <span class="brand-text">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" title="Back to Pickleholic Taguig Home">
+        <img class="brand-logo" src="Pickleholic%20Logo.png" alt="Pickleholic Logo" />
+        <span class="brand-title">
           PICKLEHOLIC
-          <span>Taguig City</span>
+          <span>Taguig Arena Web App</span>
         </span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#facility">Courts &amp; Facility</a>
-        <a href="#rates">Court Rental &amp; Play</a>
-        <a href="#how-to-book">How to Book</a>
-        <a href="#faq">FAQ</a>
-        <a href="#location">Location &amp; Contact</a>
-        <a href="./pickleholic-taguig-webapp.html" class="nav-webapp-pill">Live Web App</a>
+      <nav class="app-tabs" aria-label="App Sections">
+        <button type="button" class="app-tab active" data-view="booking">1. Booking &amp; Pay</button>
+        <button type="button" class="app-tab" data-view="queue">2. Open Play Queue</button>
+        <button type="button" class="app-tab" data-view="waiver">3. Waiver</button>
+        <button type="button" class="app-tab" data-view="guide">4. Arena &amp; Guide</button>
+        <button type="button" class="app-tab" data-view="admin">5. Admin &amp; Demo</button>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-fb-theme" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Message FB</a>
-        <a class="btn btn-primary" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join Reclub</a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">Menu</button>
+      <div class="top-actions">
+        <a class="btn btn-secondary btn-sm" href="./index.html">Landing Page</a>
+        <a class="btn btn-primary btn-sm" href="https://m.me/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Messenger</a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
+  <div class="status-strip">
+    <div class="container status-strip-inner">
+      <div class="status-badges">
+        <span class="pill green">3 Indoor Courts &bull; Shell Cayetano Blvd, Taguig</span>
+        <span class="pill amber">Peak (6PM–11PM): &#8369;900/hr</span>
+        <span class="pill">Non-Peak: &#8369;700/hr &bull; Exceeding Pax: &#8369;50/head</span>
+        <span class="pill blue">On-Site Paddles &amp; Next-Door Shell Store</span>
+      </div>
+      <div>
+        <span style="color:var(--dim);">Shortcut: <code>Ctrl+Shift+A</code> for Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: BOOKING & PAY -->
+    <section class="tab-view active" id="view-booking">
+      <div class="section-head">
         <div>
-          <div class="hero-badge-stack">
-            <div class="hero-rally-strip" id="heroRallyStrip" aria-hidden="true">
-              <img id="heroRallyGif" src="pickleholic_transparent_hard_rally.gif" alt="Pickleholic rally animation" />
-            </div>
-            <div class="eyebrow" style="margin-bottom: 0;">
-              <svg class="eyebrow-pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/>
-              </svg>
-              Shell Cayetano Boulevard, Taguig City
-            </div>
-          </div>
-          <p class="hero-tagline">Faster serves. Louder rallies. Stronger players.</p>
-          <h1>Play in Style on <span class="highlight">Three Standard Courts.</span></h1>
-          <p class="hero-lead">
-            Indoor pickleball facility at Pickleholic Taguig. Book private court rentals or join Open Play and Graveyard Open Play sessions with our 5,187-member Reclub community.
-          </p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Join on Reclub</a>
-            <a class="btn btn-secondary" href="#rates">View Court Rental Rates</a>
-            <a class="btn btn-secondary" href="#location">Location &amp; Contact</a>
-          </div>
-          <div class="hero-meta-strip">
-            <div class="meta-item">
-              <strong>3 Standard Courts</strong>
-              <span>Covered Indoor Arena</span>
-            </div>
-            <div class="meta-item">
-              <strong>&#8369;700 / &#8369;900 per hr</strong>
-              <span>Non-Peak &amp; Peak (6PM–11PM)</span>
-            </div>
-            <div class="meta-item">
-              <strong>Always Open</strong>
-              <span>Reclub: @pickleholic-taguig</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="arena-card" aria-label="Pickleholic Taguig Indoor Courts">
-          <div class="arena-card-header">
-            <span class="arena-tag">Pickleholic Taguig Indoor Courts</span>
-            <span class="status-pill">&bull; Always Open</span>
-          </div>
-
-          <div class="court-photo-frame" id="mainPhotoBox" title="Click to enlarge">
-            <img id="mainCourtImg" src="court.jpg" alt="Pickleholic Taguig main indoor pickleball court" />
-            <img class="court-logo-stamp" src="Pickleholic%20Logo.png" alt="" aria-hidden="true" />
-            <button type="button" class="expand-btn" id="expandMainBtn" aria-label="View larger photo">View Larger</button>
-          </div>
-
-          <div class="court-thumbs" aria-label="Court photos">
-            <div>
-              <button type="button" class="thumb-btn active" data-src="court.jpg" data-caption="Main Indoor Court (court.jpg)">
-                <img src="court.jpg" alt="Main indoor court thumbnail" />
-              </button>
-              <span class="thumb-label">Main Court</span>
-            </div>
-            <div>
-              <button type="button" class="thumb-btn" data-src="court2.jpg" data-caption="Second Court View (court2.jpg)">
-                <img src="court2.jpg" alt="Second court view thumbnail" />
-              </button>
-              <span class="thumb-label">Court View 2</span>
-            </div>
-            <div>
-              <button type="button" class="thumb-btn" data-src="side court.jpg" data-caption="Side Court View (side court.jpg)">
-                <img src="side court.jpg" alt="Side court view thumbnail" />
-              </button>
-              <span class="thumb-label">Side Court</span>
-            </div>
-          </div>
-
-          <div class="arena-specs">
-            <div class="spec-box">
-              <small>Courts Available</small>
-              <strong>3 Standard Indoor Courts</strong>
-            </div>
-            <div class="spec-box">
-              <small>Peak Rental (6PM–11PM)</small>
-              <strong>&#8369;900 / hour</strong>
-            </div>
-            <div class="spec-box">
-              <small>Non-Peak Rental</small>
-              <strong>&#8369;700 / hour</strong>
-            </div>
-            <div class="spec-box">
-              <small>Exceeding Pax</small>
-              <strong>&#8369;50 / head</strong>
-            </div>
-          </div>
-
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="facility">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">The Facility</span>
-          <h2>Indoor Courts Built for All-Weather Play</h2>
-          <p>Located along Shell Cayetano Boulevard, Taguig City—equipped with three standard indoor courts, overhead lights, and divider nets.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-icon blue">01</div>
-            <h3>Three Standard Indoor Courts</h3>
-            <p>Covered indoor venue with blue, red, and gray court markings so games stay on schedule regardless of weather.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">02</div>
-            <h3>Divider Nets &amp; Arena Lighting</h3>
-            <p>Court divider nets help keep balls in play while overhead lighting supports daytime, evening, and graveyard sessions.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon green">03</div>
-            <h3>5,187+ Reclub Community</h3>
-            <p>Active community on Reclub (<strong>PICKLEHOLIC TAGUIG</strong>) with 351+ activities, Open Play with levelling, and Graveyard Open Play.</p>
-          </article>
+          <h1>Book Indoor Courts &amp; Confirm Slot</h1>
+          <p>Select available slots, review &amp; confirm your details first, then proceed to payment reference hold.</p>
         </div>
       </div>
-    </section>
 
-    <section class="section section-alt" id="rates">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Rates &amp; Sessions</span>
-          <h2>Court Rental Rates &amp; Open Play</h2>
-          <p>Official court rental rates per hour and player limits for Pickleholic Taguig.</p>
-        </div>
-
-        <div class="tab-bar" role="tablist" aria-label="Rate categories">
-          <button type="button" class="tab-btn active" data-tab="rental" role="tab" aria-selected="true">Court Rental Rates</button>
-          <button type="button" class="tab-btn" data-tab="sessions" role="tab" aria-selected="false">Open Play &amp; Sessions</button>
-        </div>
-
-        <div class="rate-panel active" id="panel-rental">
-          <article class="pricing-card">
-            <span class="pricing-tier">Daytime / Off-Peak</span>
-            <h3>Non-Peak Hours Rental</h3>
-            <div class="price-tag">&#8369;700 <small>/ per hour</small></div>
-            <p class="pricing-desc">Private indoor court rental outside peak evening hours.</p>
-            <ul class="check-list">
-              <li><span class="check-mark">&#10003;</span> Hourly court rental at &#8369;700/hr</li>
-              <li><span class="check-mark">&#10003;</span> 1 Court: Max 8 players | 2 Courts: Max 16 players</li>
-              <li><span class="check-mark">&#10003;</span> 3 Courts: No maximum players</li>
-              <li><span class="check-mark">&#10003;</span> Exceeding pax: &#8369;50 per head</li>
-            </ul>
-            <a class="btn btn-secondary" href="#location">Inquire Non-Peak Slot</a>
-          </article>
-
-          <article class="pricing-card featured">
-            <span class="badge-popular">6:00 PM – 11:00 PM</span>
-            <span class="pricing-tier">Prime Time</span>
-            <h3>Peak Hours Rental</h3>
-            <div class="price-tag">&#8369;900 <small>/ per hour</small></div>
-            <p class="pricing-desc">Private indoor court rental during peak evening hours (6:00 PM – 11:00 PM).</p>
-            <ul class="check-list">
-              <li><span class="check-mark">&#10003;</span> Hourly court rental at &#8369;900/hr (6PM–11PM)</li>
-              <li><span class="check-mark">&#10003;</span> 1 Court: Max 8 players | 2 Courts: Max 16 players</li>
-              <li><span class="check-mark">&#10003;</span> 3 Courts: No maximum players</li>
-              <li><span class="check-mark">&#10003;</span> Exceeding pax: &#8369;50 per head</li>
-            </ul>
-            <a class="btn btn-primary" href="#location">Book Peak Court Slot</a>
-          </article>
-        </div>
-
-        <div class="rate-panel three-col" id="panel-sessions">
-          <article class="pricing-card">
-            <span class="pricing-tier">Reclub Schedule</span>
-            <h3>Open Play (With Levelling)</h3>
-            <div class="price-tag">Via Reclub</div>
-            <p class="pricing-desc">Scheduled community Open Play sessions posted on PICKLEHOLIC TAGUIG.</p>
-            <ul class="check-list">
-              <li><span class="check-mark">&#10003;</span> Open play with levelling</li>
-              <li><span class="check-mark">&#10003;</span> Slot &amp; fee details listed per Reclub event</li>
-            </ul>
-            <a class="btn btn-primary" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">View on Reclub</a>
-          </article>
-
-          <article class="pricing-card featured">
-            <span class="badge-popular">Late-Night</span>
-            <span class="pricing-tier">Late-Night Play</span>
-            <h3>Graveyard Open Play</h3>
-            <div class="price-tag">Via Reclub / FB</div>
-            <p class="pricing-desc">Late-night Open Play sessions announced on Pickleholic Taguig channels.</p>
-            <ul class="check-list">
-              <li><span class="check-mark">&#10003;</span> Indoor covered courts for late-night rallies</li>
-              <li><span class="check-mark">&#10003;</span> Session schedules posted on FB &amp; Reclub</li>
-              <li><span class="check-mark">&#10003;</span> Message page for slot confirmation</li>
-            </ul>
-            <a class="btn btn-secondary" href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Check FB Updates</a>
-          </article>
-
-          <article class="pricing-card">
-            <span class="pricing-tier">Groups &amp; Events</span>
-            <h3>1, 2, or 3 Courts Rental</h3>
-            <div class="price-tag">&#8369;700 – &#8369;900 <small>/ hr</small></div>
-            <p class="pricing-desc">Reserve 1, 2, or all 3 standard courts depending on group size.</p>
-            <ul class="check-list">
-              <li><span class="check-mark">&#10003;</span> 1 Court: Max 8 players</li>
-              <li><span class="check-mark">&#10003;</span> 2 Courts: Max 16 players</li>
-              <li><span class="check-mark">&#10003;</span> 3 Courts: No maximum players (&#8369;50/head over limit on 1–2 courts)</li>
-            </ul>
-            <a class="btn btn-secondary" href="#location">Build Booking Message</a>
-          </article>
-        </div>
-
-        <div class="pax-strip">
-          <h4>Court Rental Player Limits &amp; Exceeding Pax Policy</h4>
-          <div class="pax-grid">
-            <div class="pax-item">
-              <strong>1 Court Rental</strong>
-              <span>Max. of 8 players</span>
-            </div>
-            <div class="pax-item">
-              <strong>2 Courts Rental</strong>
-              <span>Max. of 16 players</span>
-            </div>
-            <div class="pax-item">
-              <strong>3 Courts Rental</strong>
-              <span>No maximum players</span>
-            </div>
-            <div class="pax-item">
-              <strong>Exceeding Pax</strong>
-              <span>&#8369;50 per head</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="schedule-table-wrap" aria-label="Session Schedule &amp; Booking Channels">
-          <table class="schedule-table">
-            <thead>
-              <tr>
-                <th>Session / Rental</th>
-                <th>Rate / Policy</th>
-                <th>Where Posted &amp; Booked</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Non-Peak Court Rental</strong></td>
-                <td>&#8369;700/hr &bull; Max 8 (1 court) / Max 16 (2 courts) / No max (3 courts)</td>
-                <td>FB Page (<code>Pickleholic Taguig</code>) or Quick Booking Builder</td>
-              </tr>
-              <tr>
-                <td><strong>Peak Court Rental (6:00 PM – 11:00 PM)</strong></td>
-                <td>&#8369;900/hr &bull; &#8369;50/head exceeding pax on 1–2 courts</td>
-                <td>FB Page (<code>Pickleholic Taguig</code>) or Quick Booking Builder</td>
-              </tr>
-              <tr>
-                <td><strong>Open Play (With Levelling)</strong></td>
-                <td>Per Reclub event</td>
-                <td>Reclub (<code>reclub.co/clubs/@pickleholic-taguig</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>Graveyard Open Play</strong></td>
-                <td>Late-night indoor sessions &bull; Check active event slot</td>
-                <td>Reclub &amp; FB (<code>Pickleholic Taguig</code>)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
+      <div class="notice-box">
+        <strong>Court Assignment Note:</strong> Exact court numbers shown or requested are subject to live floor availability and staff/admin confirmation prior to play to avoid schedule conflicts.
       </div>
-    </section>
 
-    <section class="section" id="how-to-book">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Booking Guide</span>
-          <h2>How to Join Open Play or Rent a Court</h2>
-          <p>Use Reclub for scheduled Open Play sessions or message Pickleholic Taguig for court rentals.</p>
-        </div>
+      <div class="booking-layout">
+        <!-- Left: Matrix -->
+        <div class="card">
+          <div class="card-title">
+            <span>Court Availability Matrix</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="date" class="input" id="bookingDate" style="width:auto; padding:5px 8px; font-size:0.78rem;" />
+              <button type="button" class="btn btn-secondary btn-sm" id="clearSelectionBtn">Clear Slots</button>
+            </div>
+          </div>
+          <p class="card-sub">Green = Available private slot &bull; Blue = Sample Open Play block (can be toggled/cleared in Admin &amp; Demo)</p>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h3>Open Reclub or FB</h3>
-            <p>Visit <strong>PICKLEHOLIC TAGUIG</strong> on Reclub or message <strong>Pickleholic Taguig</strong> on Facebook.</p>
+          <div class="legend">
+            <span class="legend-item"><i class="dot avail"></i> Available</span>
+            <span class="legend-item"><i class="dot selected"></i> Selected</span>
+            <span class="legend-item"><i class="dot openplay"></i> Open Play</span>
+            <span class="legend-item"><i class="dot reserved"></i> Reserved</span>
           </div>
 
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h3>Choose Slot or Hours</h3>
-            <p>Select an Open Play / Graveyard OP event or pick Non-Peak (&#8369;700/hr) or Peak (&#8369;900/hr, 6PM–11PM) hours.</p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3>Check Player Count</h3>
-            <p>Up to 8 pax for 1 court, up to 16 pax for 2 courts, no max for 3 courts; &#8369;50 per head for exceeding pax.</p>
-          </div>
-
-          <div class="step-card">
-            <span class="step-num">4</span>
-            <h3>Head to Taguig</h3>
-            <p>Go to Shell Cayetano Boulevard, Taguig City and get ready for play.</p>
+          <div class="table-wrap">
+            <table class="matrix" id="matrixTable">
+              <thead>
+                <tr>
+                  <th>Time Slot</th>
+                  <th>Rate Tier</th>
+                  <th>Court 1</th>
+                  <th>Court 2</th>
+                  <th>Court 3</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <div style="margin-top:24px; background:#141417; border:1px solid rgba(239,68,68,0.45); border-radius:14px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-          <div>
-            <strong style="display:block; font-size:0.98rem; color:#f4f4f6;">Interactive Court Matrix, Queue Board &amp; Digital Waiver</strong>
-            <span style="font-size:0.86rem; color:#b4b4bc;">Open the live web app to select court slots, split ambagan per head, check the Open Play queue, or sign the waiver.</span>
+        <!-- Right: Details -> Confirmation Gate -> Payment -->
+        <div class="card">
+          <div class="card-title">
+            <span>Reservation, Confirmation &amp; Payment</span>
+            <span class="pill" id="selectedCountPill">0 slots selected</span>
           </div>
-          <a class="btn btn-primary" href="./pickleholic-taguig-webapp.html">Open Live Web App</a>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-alt" id="faq">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Quick Answers</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Where is Pickleholic Taguig located?</summary>
-            <div class="faq-answer">
-              <strong>Shell Cayetano Boulevard, Taguig City.</strong>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custName">Player / Group Name *</label>
+              <input type="text" class="input" id="custName" placeholder="e.g. Marco Reyes" maxlength="80" />
             </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How many courts does Pickleholic Taguig have?</summary>
-            <div class="faq-answer">
-              <strong>Three standard indoor courts</strong> with court divider nets and overhead lighting.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What are the hourly court rental rates and peak hours?</summary>
-            <div class="faq-answer">
-              <strong>Non-Peak Hours:</strong> &#8369;700 per hour. <strong>Peak Hours (6:00 PM – 11:00 PM):</strong> &#8369;900 per hour. 1 Court allows a max of 8 players, 2 Courts allow a max of 16 players, 3 Courts have no maximum players, and exceeding pax is &#8369;50 per head.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Where can I join Open Play sessions?</summary>
-            <div class="faq-answer">
-              Join <strong>PICKLEHOLIC TAGUIG</strong> on Reclub (<code>reclub.co/clubs/@pickleholic-taguig</code>) or check updates on Facebook (<code>Pickleholic Taguig</code>).
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What should I bring (paddles, balls, and shoes)?</summary>
-            <div class="faq-answer">
-              Bring comfortable athletic wear and proper indoor/court shoes. For paddle availability, balls, or gear requests during your slot, include a note in the booking message or confirm with <strong>Pickleholic Taguig</strong> on Facebook/Reclub.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>Are beginners welcome, and how do Open Play &amp; rotation work?</summary>
-            <div class="faq-answer">
-              Yes—sessions on <strong>PICKLEHOLIC TAGUIG</strong> include Open Play with levelling as well as private court rentals for groups. Check each Reclub event listing for levelling notes and rotation flow.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>What are the court etiquette, house rules, and payment reminders?</summary>
-            <div class="faq-answer">
-              Keep indoor courts clean and safe: avoid leaving trash or spills on the playing surface, wait for rallies on adjacent courts to pause before crossing, and coordinate payment/reservation confirmation directly with <strong>Pickleholic Taguig</strong> via Messenger or Reclub.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>How do I get to Shell Cayetano Boulevard, Taguig City?</summary>
-            <div class="faq-answer">
-              Located along <strong>Shell Cayetano Boulevard, Taguig City</strong>. Tap the <strong>Google Maps</strong> button in the Location &amp; Contact section for turn-by-turn directions from your current location.
-            </div>
-          </details>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="location">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Contact &amp; Location</span>
-          <h2>Visit Pickleholic Taguig</h2>
-          <p>Official channels and quick booking message generator.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Pickleholic Taguig</h3>
-            <div class="info-list">
-              <div class="info-row">
-                <small>Location</small>
-                <span>Shell Cayetano Boulevard, Taguig City</span>
-              </div>
-              <div class="info-row">
-                <small>Operating Hours</small>
-                <span>Always Open (Peak Court Rental: 6:00 PM – 11:00 PM)</span>
-              </div>
-              <div class="info-row">
-                <small>Email</small>
-                <a href="mailto:pickleholic.taguig@gmail.com">pickleholic.taguig@gmail.com</a>
-              </div>
-              <div class="info-row">
-                <small>Reclub Club</small>
-                <a href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">reclub.co/clubs/@pickleholic-taguig</a>
-              </div>
-            </div>
-
-            <div class="social-pills">
-              <a class="social-pill fb-pill" href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="11" fill="#1877f2"/>
-                  <path fill="#ffffff" d="M13.5 19.5v-6.7h2.2l.3-2.6h-2.5V8.5c0-.8.2-1.3 1.3-1.3h1.4V4.9c-.2 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2H8.5v2.6h2.2v6.7h2.8z"/>
-                </svg>
-                <span>FB: Pickleholic Taguig</span>
-              </a>
-              <a class="social-pill tt-pill" href="https://www.tiktok.com/@pickleholic_taguig" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#25f4ee" d="M16.6 3.5c.6 1.4 1.7 2.4 3.1 2.7v2.7c-1.2 0-2.3-.4-3.2-1v6.2a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.8a2.8 2.8 0 1 0 1.9 2.7V3.5h2.8z"/>
-                  <path fill="#fe2c55" d="M17.3 3.5c.6 1.4 1.7 2.4 3.1 2.7v1.4c-1.3-.2-2.4-.8-3.1-1.7v7.5a5.5 5.5 0 0 1-5.5 5.5 5.5 5.5 0 0 1-4.8-2.8 5.5 5.5 0 0 0 7.6-2.7V3.5h2.7z"/>
-                  <path fill="#ffffff" d="M16.6 3.5h.7v10.7a5.5 5.5 0 0 1-5.5 5.5c-.8 0-1.6-.2-2.3-.5a5.5 5.5 0 0 0 4.4-5.4V5.6c.8.6 1.8 1 2.9 1.1V3.5z"/>
-                </svg>
-                <span>TikTok: @pickleholic_taguig</span>
-              </a>
-              <a class="social-pill reclub-pill" href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" fill="#10b981"/>
-                  <path fill="#052e16" d="M8.5 7.5h4.4c2.1 0 3.4 1.1 3.4 2.8 0 1.3-.7 2.2-1.9 2.6l2.2 3.6h-2.5l-1.9-3.2h-1.8v3.2H8.5v-9zm2.3 1.9v2.2h1.9c.9 0 1.4-.4 1.4-1.1s-.5-1.1-1.4-1.1h-1.9z"/>
-                </svg>
-                <span>Reclub Club</span>
-              </a>
-              <a class="social-pill maps-pill" href="https://maps.google.com/?q=Shell+Cayetano+Boulevard+Taguig+City" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#60a5fa" d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 12.5 6.5 12.5s6.5-7.6 6.5-12.5A6.5 6.5 0 0 0 12 2.5zm0 8.8a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6z"/>
-                </svg>
-                <span>Google Maps</span>
-              </a>
-              <a class="social-pill mail-pill" id="emailUsPill" href="https://mail.google.com/mail/?view=cm&fs=1&to=pickleholic.taguig@gmail.com" target="_blank" rel="noopener noreferrer" title="Open Gmail compose or copy email">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#fca5a5" d="M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6zm8 6.2L4.8 7.8v8.4h14.4V7.8L12 12.2zm0-1.7 7.1-3H4.9l7.1 3z"/>
-                </svg>
-                <span>Email Us</span>
-              </a>
+            <div class="field">
+              <label for="custContact">Mobile / Viber / Messenger *</label>
+              <input type="text" class="input" id="custContact" placeholder="0917-XXX-XXXX" maxlength="60" />
             </div>
           </div>
 
-          <div class="contact-card">
-            <h3>Quick Booking Message Builder</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
-              Generate a clean booking message and copy it for Messenger.
+          <div class="form-grid">
+            <div class="field">
+              <label for="custPax">Total Players (Pax)</label>
+              <input type="number" class="input" id="custPax" min="1" max="80" value="4" />
+            </div>
+            <div class="field">
+              <label for="extraBalls">Extra Balls / Gear Note</label>
+              <input type="text" class="input" id="extraBalls" placeholder="e.g. Need 2 paddle rentals" maxlength="100" />
+            </div>
+          </div>
+
+          <div class="summary-box" id="bookingSummary">
+            <div class="summary-line"><span>Selected Slots</span><strong id="sumSlots">None</strong></div>
+            <div class="summary-line"><span>Court Subtotal</span><strong id="sumCourtTotal">&#8369;0</strong></div>
+            <div class="summary-line"><span>Exceeding Pax Fee (&#8369;50/head)</span><strong id="sumPaxFee">&#8369;0</strong></div>
+            <div class="summary-line summary-total"><span>Estimated Total</span><span id="sumGrandTotal">&#8369;0</span></div>
+            <div style="margin-top:6px; font-size:0.75rem; color:var(--muted);">
+              Ambagan / Split-Bill per player: <strong id="sumSplit" style="color:var(--text);">&#8369;0 / head</strong>
+            </div>
+          </div>
+
+          <!-- Step 1: Explicit Confirmation Button Before Proceeding to Payment -->
+          <div class="confirm-gate" id="confirmGateBox">
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:5px; color:#fca5a5;" id="confirmStatusLabel">
+              Step 1: Confirm Booking Details Before Payment
+            </div>
+            <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">
+              Check your selected time, court, and player count. Final court assignment is confirmed by Pickleholic Taguig staff/admin.
             </p>
-
-            <form id="inquiryForm">
-              <div class="form-group">
-                <label for="playerName">Your Name / Group</label>
-                <input class="form-control" type="text" id="playerName" placeholder="e.g. Carlo Santos" required />
-              </div>
-              <div class="form-group">
-                <label for="bookingType">Session / Rental Type</label>
-                <select class="form-control" id="bookingType">
-                  <option value="Court Rental - Non-Peak (P700/hr)">Non-Peak Court Rental (&#8369;700/hr)</option>
-                  <option value="Court Rental - Peak 6PM-11PM (P900/hr)">Peak Court Rental 6PM–11PM (&#8369;900/hr)</option>
-                  <option value="Open Play (Reclub)">Open Play (Reclub)</option>
-                  <option value="Graveyard Open Play">Graveyard Open Play</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="playDate">Preferred Date</label>
-                <input class="form-control" type="date" id="playDate" />
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="playStartTime">Start Time</label>
-                  <input class="form-control" type="time" id="playStartTime" />
-                </div>
-                <div class="form-group">
-                  <label for="playDuration">Hours</label>
-                  <select class="form-control" id="playDuration">
-                    <option value="">Select hours...</option>
-                    <option value="1 hr">1 hr</option>
-                    <option value="2 hrs" selected>2 hrs</option>
-                    <option value="3 hrs">3 hrs</option>
-                    <option value="4 hrs">4 hrs</option>
-                    <option value="5 hrs">5 hrs</option>
-                    <option value="Open Play Session">Open Play Session</option>
-                  </select>
-                  <div class="preset-row" aria-label="Quick hour and time presets">
-                    <button type="button" class="preset-chip" data-preset-hrs="1 hr">1 hr</button>
-                    <button type="button" class="preset-chip" data-preset-hrs="2 hrs">2 hrs</button>
-                    <button type="button" class="preset-chip" data-preset-hrs="3 hrs">3 hrs</button>
-                    <button type="button" class="preset-chip" data-preset-start="18:00" data-preset-hrs="2 hrs">6:00 PM (2h)</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="courtCount">Courts Needed</label>
-                  <select class="form-control" id="courtCount">
-                    <option value="1 Court (Max 8 pax)" selected>1 Court (Max 8 pax)</option>
-                    <option value="2 Courts (Max 16 pax)">2 Courts (Max 16 pax)</option>
-                    <option value="3 Courts (No max pax)">3 Courts (No max pax)</option>
-                    <option value="Open Play / N/A">Open Play / N/A</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="playerCount">Number of Players (Pax)</label>
-                  <input class="form-control" type="number" id="playerCount" min="1" max="60" placeholder="e.g. 8" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="playerNotes">Gear / Custom Request / Payment Note</label>
-                <input class="form-control" type="text" id="playerNotes" placeholder="e.g. Paddle inquiry, beginner group, ready for payment confirmation" />
-              </div>
-
-              <div style="margin-bottom: 14px; background: var(--bg-subtle); border: 1px solid #323238; border-radius: 10px; padding: 12px;">
-                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; gap:8px;">
-                  <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Live Message Preview</span>
-                  <button type="button" id="resetBuilderBtn" style="background:transparent; border:1px solid #3f3f46; color:var(--text-secondary); border-radius:6px; padding:3px 9px; font-size:0.74rem; font-weight:700; cursor:pointer;">Reset</button>
-                </div>
-                <pre id="liveMsgPreview" style="white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:0.82rem; color:var(--text-primary); line-height:1.45; margin:0;"></pre>
-              </div>
-
-              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="submit" class="btn btn-primary">Copy &amp; Open FB Page</button>
-                <button type="button" class="btn btn-secondary" id="copyOnlyBtn">Copy Message Only</button>
-              </div>
-
-              <div class="copy-feedback" id="copyFeedback">
-                Message copied to clipboard! Opening Messenger—paste it into the Pickleholic Taguig chat box.
-              </div>
-            </form>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="confirmDetailsBtn">
+              Confirm Booking Details &amp; Unlock Payment
+            </button>
           </div>
+
+          <!-- Step 2: Payment & Reference Hold -->
+          <div class="payment-panel locked" id="paymentPanel">
+            <div style="font-size:0.8rem; font-weight:800; margin-bottom:8px; color:#86efac;">
+              Step 2: Payment Mode &amp; Reference Hold
+            </div>
+            <div class="pay-methods" id="payMethods">
+              <button type="button" class="pay-btn active" data-pay="QRPh / InstaPay">QRPh / InstaPay QR</button>
+              <button type="button" class="pay-btn" data-pay="GCash / Maya Direct">GCash / Maya Direct</button>
+              <button type="button" class="pay-btn" data-pay="Bank Transfer">Bank Transfer (BDO / BPI)</button>
+              <button type="button" class="pay-btn" data-pay="Pay at Venue / Admin">Pay at Venue / Admin Chat</button>
+            </div>
+
+            <div class="field">
+              <label for="payRef">Payment Reference No. / Note</label>
+              <input type="text" class="input" id="payRef" placeholder="Enter GCash/InstaPay ref or 'For admin confirm'" maxlength="60" />
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-success" style="flex:1;" id="submitHoldBtn">Submit &amp; Hold Slot</button>
+              <button type="button" class="btn btn-secondary" id="copySummaryBtn">Copy Summary</button>
+            </div>
+          </div>
+
+          <div id="recentHoldsBox" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OPEN PLAY QUEUE -->
+    <section class="tab-view" id="view-queue">
+      <div class="section-head">
+        <div>
+          <h2>Open Play Queue &amp; Rotation Board</h2>
+          <p>Manage waiting players by level/rotation and assign 4-player doubles groups across Courts 1–3.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Add Player to Queue</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="qName">Player Name</label>
+              <input type="text" class="input" id="qName" placeholder="e.g. Alex Cruz" maxlength="50" />
+            </div>
+            <div class="field">
+              <label for="qLevel">Skill / Levelling</label>
+              <select class="select" id="qLevel">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="addQueueBtn">+ Add to Waiting Stack</button>
+
+          <div style="margin-top:14px;" id="queueList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Active Court Matches (4 Players Each)</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="autoAssignBtn">Auto-Fill Next 4</button>
+          </div>
+          <div class="grid-3" style="grid-template-columns:1fr; gap:10px;" id="courtMatchesBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WAIVER -->
+    <section class="tab-view" id="view-waiver">
+      <div class="section-head">
+        <div>
+          <h2>Player Waiver &amp; House Rules</h2>
+          <p>Indoor court safety, paddle/gear etiquette, and booking confirmation acknowledgment.</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:780px;">
+        <div class="card-title"><span>Pickleholic Taguig Acknowledgment</span></div>
+        <p class="card-sub">
+          Players participate at their own discretion on covered indoor courts at Shell Cayetano Boulevard, Taguig City. Please wear proper court shoes, keep courts dry and clean, pause when balls roll onto adjacent courts, and confirm final court numbers with staff/admin.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="waiverName">Full Name *</label>
+            <input type="text" class="input" id="waiverName" placeholder="Full Name" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="waiverEmergency">Emergency Contact *</label>
+            <input type="text" class="input" id="waiverEmergency" placeholder="Name &amp; Mobile Number" maxlength="80" />
+          </div>
+        </div>
+
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.82rem; color:var(--muted); margin-bottom:12px; cursor:pointer;">
+          <input type="checkbox" id="waiverAgree" style="margin-top:3px;" />
+          <span>I agree to follow indoor court safety rules, respect floor/admin court assignments, and accept personal responsibility during play.</span>
+        </label>
+
+        <button type="button" class="btn btn-primary" id="signWaiverBtn">Sign Digital Waiver</button>
+        <div id="signedWaiversList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ARENA & GUIDE -->
+    <section class="tab-view" id="view-guide">
+      <div class="section-head">
+        <div>
+          <h2>Arena Photos, Rates &amp; Player Notes</h2>
+          <p>Three covered indoor courts, on-site paddle rental support, and convenience right beside Shell station.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Indoor Courts &amp; Venue Highlights</span>
+          <img src="pickleholic_transparent_hard_rally.gif" alt="Rally" style="height:36px; width:auto; object-fit:contain;" />
+        </div>
+        <p class="card-sub">
+          Located at Shell Cayetano Boulevard, Taguig City. Paddles can be rented on-site, and drinks, snacks, or coffee are right next door at Shell.
+        </p>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="court.jpg" alt="Main Indoor Court" />
+            <div class="cap">Main Indoor Court (Court 1)</div>
+          </div>
+          <div class="gallery-card">
+            <img src="court2.jpg" alt="Second Court View" />
+            <div class="cap">Indoor Court View 2</div>
+          </div>
+          <div class="gallery-card">
+            <img src="side%20court.jpg" alt="Side Court View" />
+            <div class="cap">Side Court &amp; Arena Layout</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ADMIN & DEMO -->
+    <section class="tab-view" id="view-admin">
+      <div class="section-head">
+        <div>
+          <h2>Admin Controls &amp; Sample Data Settings</h2>
+          <p>Toggle sample Open Play slots, clear demo bookings, or manage holds safely.</p>
+        </div>
+      </div>
+
+      <div id="adminLockedBox" class="card" style="max-width:440px;">
+        <div class="card-title"><span>Admin PIN Unlock</span></div>
+        <p class="card-sub">Default local demo PIN is <code>7429</code>. For production multi-user security, wire bookings to a protected server database.</p>
+        <div class="field">
+          <label for="adminPinInput">Enter Admin PIN</label>
+          <input type="password" class="input" id="adminPinInput" placeholder="••••" maxlength="12" />
+        </div>
+        <button type="button" class="btn btn-primary" id="unlockAdminBtn">Unlock Admin Panel</button>
+      </div>
+
+      <div id="adminUnlockedBox" style="display:none;" class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Sample Open Play Slots</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="lockAdminBtn">Lock Admin</button>
+          </div>
+          <p class="card-sub">
+            The blue Open Play slots in the matrix are sample placeholder blocks (6PM–8PM, Courts 1–2). You can toggle or remove them anytime.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleSampleOpenPlayBtn">Toggle Sample Open Play</button>
+            <button type="button" class="btn btn-primary btn-sm" id="resetDemoStateBtn">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Recorded Holds &amp; Bookings</span></div>
+          <div id="adminBookingsList" style="font-size:0.82rem;"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>PICKLEHOLIC TAGUIG</strong> &mdash; Shell Cayetano Boulevard, Taguig City
-      </div>
-      <div class="footer-links">
-        <a href="#facility">Facility</a>
-        <a href="#rates">Rates</a>
-        <a href="#how-to-book">Booking</a>
-        <a href="https://www.facebook.com/PickleholicTaguig" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.tiktok.com/@pickleholic_taguig" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Reclub</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged Court Photo">
-    <div class="lightbox-box">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-bar">
-        <span id="lightboxCaption"></span>
-        <div class="lightbox-nav">
-          <button type="button" class="lightbox-nav-btn" id="prevPhotoBtn">Prev</button>
-          <button type="button" class="lightbox-nav-btn" id="nextPhotoBtn">Next</button>
-          <button type="button" class="lightbox-close" id="closeLightboxBtn">Close (Esc)</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mobile-quick-bar" aria-label="Quick Actions">
-    <a href="https://reclub.co/clubs/@pickleholic-taguig" target="_blank" rel="noopener noreferrer">Reclub</a>
-    <a href="./pickleholic-taguig-webapp.html">Web App</a>
-    <a class="quick-primary" href="#location">Book Now</a>
-  </div>
+  <div class="toast" id="toastBox"></div>
 
   <script>
-    // Keep rally GIF visible with steady opacity and zero border
-    (() => {
-      const rallyImg = document.getElementById("heroRallyGif");
-      if (!rallyImg) return;
-      rallyImg.style.opacity = "1";
-    })();
+    const STORAGE_KEY = "pickleholic_taguig_app_v2";
+    const ADMIN_PIN = "7429";
 
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const navLinks = document.getElementById("navLinks");
+    const TIME_SLOTS = [
+      { label: "08:00 AM - 09:00 AM", peak: false },
+      { label: "09:00 AM - 10:00 AM", peak: false },
+      { label: "10:00 AM - 11:00 AM", peak: false },
+      { label: "02:00 PM - 03:00 PM", peak: false },
+      { label: "03:00 PM - 04:00 PM", peak: false },
+      { label: "04:00 PM - 05:00 PM", peak: false },
+      { label: "05:00 PM - 06:00 PM", peak: false },
+      { label: "06:00 PM - 07:00 PM", peak: true },
+      { label: "07:00 PM - 08:00 PM", peak: true },
+      { label: "08:00 PM - 09:00 PM", peak: true },
+      { label: "09:00 PM - 10:00 PM", peak: true },
+      { label: "10:00 PM - 11:00 PM", peak: true },
+      { label: "11:00 PM - 12:00 AM", peak: false }
+    ];
 
-    if (mobileMenuBtn && navLinks) {
-      mobileMenuBtn.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-        mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function buildDefaultState() {
+      const today = getTodayISO();
+      return {
+        date: today,
+        includeSampleOpenPlay: true,
+        bookings: [
+          { id: "DEMO-OP-1", date: today, slot: "06:00 PM - 07:00 PM", court: 1, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-2", date: today, slot: "06:00 PM - 07:00 PM", court: 2, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-3", date: today, slot: "07:00 PM - 08:00 PM", court: 1, status: "openplay", customer: "Sample Open Play", isDemo: true },
+          { id: "DEMO-OP-4", date: today, slot: "07:00 PM - 08:00 PM", court: 2, status: "openplay", customer: "Sample Open Play", isDemo: true }
+        ],
+        queue: [
+          { id: "Q1", name: "Renz Santos", level: "Intermediate", games: 1 },
+          { id: "Q2", name: "Mika Lim", level: "Intermediate", games: 1 },
+          { id: "Q3", name: "Paolo Tan", level: "Beginner", games: 0 },
+          { id: "Q4", name: "Jules Reyes", level: "Advanced", games: 2 }
+        ],
+        courtsMatch: { 1: [], 2: [], 3: [] },
+        waivers: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return buildDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(buildDefaultState(), parsed);
+      } catch (_) {
+        return buildDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    let selectedSlots = []; // array of { slot, court, rate }
+    let detailsConfirmed = false;
+    let selectedPaymentMode = "QRPh / InstaPay";
+    let adminUnlocked = false;
+    let lastSubmitTs = 0;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function invalidateConfirmation() {
+      detailsConfirmed = false;
+      updateConfirmationUI();
+    }
+
+    function updateConfirmationUI() {
+      const gate = document.getElementById("confirmGateBox");
+      const label = document.getElementById("confirmStatusLabel");
+      const btn = document.getElementById("confirmDetailsBtn");
+      const payPanel = document.getElementById("paymentPanel");
+
+      if (detailsConfirmed) {
+        gate.classList.add("confirmed");
+        label.style.color = "#86efac";
+        label.textContent = "Step 1 Complete: Booking Details Confirmed";
+        btn.textContent = "Details Confirmed (Click to Re-Edit)";
+        btn.className = "btn btn-success";
+        payPanel.classList.remove("locked");
+      } else {
+        gate.classList.remove("confirmed");
+        label.style.color = "#fca5a5";
+        label.textContent = "Step 1: Confirm Booking Details Before Payment";
+        btn.textContent = "Confirm Booking Details & Unlock Payment";
+        btn.className = "btn btn-primary";
+        payPanel.classList.add("locked");
+      }
+    }
+
+    function getSlotBooking(dateStr, slotLabel, courtNum) {
+      return appState.bookings.find((b) => {
+        if (b.date !== dateStr || b.slot !== slotLabel || Number(b.court) !== Number(courtNum)) return false;
+        if (b.status === "openplay" && !appState.includeSampleOpenPlay && b.isDemo) return false;
+        return true;
+      });
+    }
+
+    function renderMatrix() {
+      const dateInput = document.getElementById("bookingDate");
+      if (!dateInput.value) dateInput.value = appState.date || getTodayISO();
+      const activeDate = dateInput.value;
+      appState.date = activeDate;
+
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = "";
+
+      TIME_SLOTS.forEach((ts) => {
+        const rate = ts.peak ? 900 : 700;
+        const tr = document.createElement("tr");
+
+        const tdTime = document.createElement("td");
+        tdTime.innerHTML = "<strong>" + escapeHTML(ts.label) + "</strong>";
+        tr.appendChild(tdTime);
+
+        const tdRate = document.createElement("td");
+        tdRate.innerHTML = ts.peak
+          ? '<span class="rate-badge peak">Peak &#8369;900</span>'
+          : '<span class="rate-badge nonpeak">Non-Peak &#8369;700</span>';
+        tr.appendChild(tdRate);
+
+        [1, 2, 3].forEach((courtNum) => {
+          const td = document.createElement("td");
+          const existing = getSlotBooking(activeDate, ts.label, courtNum);
+          const isSel = selectedSlots.some((s) => s.slot === ts.label && s.court === courtNum);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+
+          if (existing && existing.status === "openplay") {
+            btn.className = "slot-btn openplay";
+            btn.textContent = "Open Play";
+            btn.disabled = true;
+          } else if (existing) {
+            btn.className = "slot-btn reserved";
+            btn.textContent = existing.status === "held" ? "Held" : "Booked";
+            btn.disabled = true;
+          } else if (isSel) {
+            btn.className = "slot-btn selected";
+            btn.textContent = "Selected";
+            btn.addEventListener("click", () => toggleSlot(ts.label, courtNum, rate));
+          } else {
+            btn.className = "slot-btn avail";
+            btn.textContent = "Available";
+            btn.addEventListener("click", () => toggleSlot(ts.label, courtNum, rate));
+          }
+
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
       });
 
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          mobileMenuBtn.setAttribute("aria-expanded", "false");
-        });
-      });
+      updateSummary();
     }
 
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const ratePanels = document.querySelectorAll(".rate-panel");
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        tabButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        ratePanels.forEach((panel) => {
-          panel.classList.toggle("active", panel.id === "panel-" + target);
-        });
-      });
-    });
-
-    const inquiryForm = document.getElementById("inquiryForm");
-    const copyOnlyBtn = document.getElementById("copyOnlyBtn");
-    const copyFeedback = document.getElementById("copyFeedback");
-
-    function formatTime12h(time24) {
-      if (!time24 || !time24.includes(":")) return "";
-      const parts = time24.split(":");
-      const hours24 = parseInt(parts[0], 10);
-      const mins = parts[1].slice(0, 2);
-      if (Number.isNaN(hours24)) return "";
-      const period = hours24 >= 12 ? "PM" : "AM";
-      const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
-      return hours12 + ":" + mins + " " + period;
+    function toggleSlot(slotLabel, courtNum, rate) {
+      const idx = selectedSlots.findIndex((s) => s.slot === slotLabel && s.court === courtNum);
+      if (idx >= 0) {
+        selectedSlots.splice(idx, 1);
+      } else {
+        selectedSlots.push({ slot: slotLabel, court: courtNum, rate });
+      }
+      invalidateConfirmation();
+      renderMatrix();
     }
 
-    function computeEndTime12h(time24, durationStr) {
-      if (!time24 || !time24.includes(":") || !durationStr) return "";
-      const match = durationStr.match(/^(\d+)\s*hr/i);
-      if (!match) return "";
-      const addHours = parseInt(match[1], 10);
-      const parts = time24.split(":");
-      const startH = parseInt(parts[0], 10);
-      const startM = parseInt(parts[1].slice(0, 2), 10);
-      if (Number.isNaN(startH) || Number.isNaN(startM) || Number.isNaN(addHours)) return "";
-      const totalMinutes = (startH * 60 + startM + addHours * 60) % (24 * 60);
-      const endH24 = Math.floor(totalMinutes / 60);
-      const endM = String(totalMinutes % 60).padStart(2, "0");
-      const period = endH24 >= 12 ? "PM" : "AM";
-      const endH12 = endH24 % 12 === 0 ? 12 : endH24 % 12;
-      return endH12 + ":" + endM + " " + period;
+    function computePaxSurcharge(courtsSelectedCount, pax) {
+      if (!pax || pax <= 0 || courtsSelectedCount <= 0) return 0;
+      const cap = courtsSelectedCount >= 3 ? Infinity : courtsSelectedCount * 8;
+      if (!Number.isFinite(cap) || pax <= cap) return 0;
+      return (pax - cap) * 50;
     }
 
-    function overlapsPeakHours(time24, durationStr) {
-      if (!time24 || !time24.includes(":")) return false;
-      const parts = time24.split(":");
-      const startH = parseInt(parts[0], 10);
-      const startM = parseInt(parts[1].slice(0, 2), 10);
-      if (Number.isNaN(startH) || Number.isNaN(startM)) return false;
-      const startMin = startH * 60 + startM;
-      const match = durationStr ? durationStr.match(/^(\d+)\s*hr/i) : null;
-      const spanMin = match ? parseInt(match[1], 10) * 60 : 60;
-      const endMin = startMin + spanMin;
-      const peakStart = 18 * 60;
-      const peakEnd = 23 * 60;
-      for (let m = startMin; m <= endMin; m += 15) {
-        const modM = ((m % 1440) + 1440) % 1440;
-        if (modM >= peakStart && modM < peakEnd) return true;
+    function updateSummary() {
+      const countEl = document.getElementById("selectedCountPill");
+      const slotsEl = document.getElementById("sumSlots");
+      const courtTotalEl = document.getElementById("sumCourtTotal");
+      const paxFeeEl = document.getElementById("sumPaxFee");
+      const grandEl = document.getElementById("sumGrandTotal");
+      const splitEl = document.getElementById("sumSplit");
+
+      countEl.textContent = selectedSlots.length + " slot(s) selected";
+
+      if (!selectedSlots.length) {
+        slotsEl.textContent = "None";
+        courtTotalEl.textContent = "₱0";
+        paxFeeEl.textContent = "₱0";
+        grandEl.textContent = "₱0";
+        splitEl.textContent = "₱0 / head";
+        return;
       }
-      const modEnd = ((endMin % 1440) + 1440) % 1440;
-      if (modEnd === peakEnd && spanMin > 0) return true;
-      return false;
+
+      const labels = selectedSlots.map((s) => "C" + s.court + " (" + s.slot + ")");
+      slotsEl.textContent = labels.join(", ");
+
+      const courtSubtotal = selectedSlots.reduce((sum, s) => sum + s.rate, 0);
+      const distinctCourts = new Set(selectedSlots.map((s) => s.court)).size;
+      const pax = Math.max(1, parseInt(document.getElementById("custPax").value, 10) || 1);
+      const paxFee = computePaxSurcharge(distinctCourts, pax);
+      const total = courtSubtotal + paxFee;
+      const perHead = Math.ceil(total / pax);
+
+      courtTotalEl.textContent = "₱" + courtSubtotal.toLocaleString();
+      paxFeeEl.textContent = "₱" + paxFee.toLocaleString();
+      grandEl.textContent = "₱" + total.toLocaleString();
+      splitEl.textContent = "₱" + perHead.toLocaleString() + " / head (" + pax + " pax)";
     }
 
-    function getPaxSurchargeInfo(courtVal, paxNum) {
-      if (!paxNum || Number.isNaN(paxNum) || paxNum <= 0) return { text: "", fee: 0 };
-      if (courtVal.indexOf("1 Court") === 0) {
-        if (paxNum > 8) {
-          const extra = paxNum - 8;
-          const fee = extra * 50;
-          return { text: " (Exceeds 8 pax limit by " + extra + " -> +P" + fee + " at P50/head)", fee };
-        }
-        return { text: " (Within 8 pax limit)", fee: 0 };
-      }
-      if (courtVal.indexOf("2 Courts") === 0) {
-        if (paxNum > 16) {
-          const extra = paxNum - 16;
-          const fee = extra * 50;
-          return { text: " (Exceeds 16 pax limit by " + extra + " -> +P" + fee + " at P50/head)", fee };
-        }
-        return { text: " (Within 16 pax limit)", fee: 0 };
-      }
-      if (courtVal.indexOf("3 Courts") === 0) {
-        return { text: " (No max player limit)", fee: 0 };
-      }
-      return { text: "", fee: 0 };
-    }
-
-    function getPaxReminder(courtVal, paxNum) {
-      return getPaxSurchargeInfo(courtVal, paxNum).text;
-    }
-
-    function getRentalEstimateLine(typeVal, courtVal, durationStr, paxNum, isPeakOverlap) {
-      if (typeVal.indexOf("Court Rental") !== 0) return "";
-      const match = durationStr ? durationStr.match(/^(\d+)\s*hr/i) : null;
-      const hrs = match ? parseInt(match[1], 10) : 0;
-      const courtsCount = courtVal.indexOf("3 Courts") === 0 ? 3 : (courtVal.indexOf("2 Courts") === 0 ? 2 : 1);
-      let hourlyRate = 700;
-      if (typeVal.indexOf("Peak") !== -1 && typeVal.indexOf("Non-Peak") === -1) {
-        hourlyRate = 900;
-      } else if (typeVal.indexOf("Non-Peak") !== -1) {
-        hourlyRate = 700;
-      } else if (explicitRateChoice === "peak" || isPeakOverlap) {
-        hourlyRate = 900;
-      }
-      const paxInfo = getPaxSurchargeInfo(courtVal, paxNum);
-      if (hrs > 0) {
-        const baseTotal = hourlyRate * hrs * courtsCount;
-        const grandTotal = baseTotal + paxInfo.fee;
-        const extraLabel = paxInfo.fee > 0 ? " + P" + paxInfo.fee + " pax surcharge = P" + grandTotal : "";
-        return "\n- Estimated Rate: P" + hourlyRate + "/hr x " + hrs + " hr(s) x " + courtsCount + " court(s) = P" + baseTotal + extraLabel + " (Subject to admin confirmation)";
-      }
-      return "\n- Hourly Rate: P" + hourlyRate + "/hr per court" + (paxInfo.fee > 0 ? " (+P" + paxInfo.fee + " pax surcharge)" : "");
-    }
-
-    function buildInquiryMessage() {
-      const name = document.getElementById("playerName").value.trim() || "Player";
-      const typeSelect = document.getElementById("bookingType");
-      let type = typeSelect.value;
-      const date = document.getElementById("playDate").value || "Flexible date";
-      const rawStart = document.getElementById("playStartTime").value;
-      const duration = document.getElementById("playDuration").value;
-      const courtVal = document.getElementById("courtCount").value;
-      const paxRaw = parseInt(document.getElementById("playerCount").value, 10);
-      const notes = document.getElementById("playerNotes").value.trim() || "None";
-
-      const isRentalType = type.indexOf("Court Rental") === 0;
-      const isPeakOverlap = isRentalType && overlapsPeakHours(rawStart, duration);
-      if (isPeakOverlap && type.indexOf("Peak") === -1 && !manualPeakOverride && explicitRateChoice !== "nonpeak") {
-        type = "Court Rental - Peak 6PM-11PM (P900/hr)";
-        typeSelect.value = type;
-      }
-
-      const start12 = formatTime12h(rawStart);
-      const end12 = computeEndTime12h(rawStart, duration);
-
-      let time = "Flexible time";
-      if (start12 && end12 && duration) {
-        time = start12 + " - " + end12 + " (" + duration + ")";
-      } else if (start12 && duration) {
-        time = start12 + " (" + duration + ")";
-      } else if (start12) {
-        time = start12;
-      } else if (duration) {
-        time = duration;
-      }
-
-      const paxDisplay = !Number.isNaN(paxRaw) && paxRaw > 0
-        ? paxRaw + " pax" + getPaxReminder(courtVal, paxRaw)
-        : "Not specified";
-
-      const peakNote = isPeakOverlap
-        ? "\n- Peak Rate Reminder: Includes Peak Hours (6:00 PM - 11:00 PM @ P900/hr)"
-        : "";
-      const estimateLine = getRentalEstimateLine(type, courtVal, duration, paxRaw, isPeakOverlap);
+    function buildBookingText() {
+      const name = document.getElementById("custName").value.trim() || "Player";
+      const contact = document.getElementById("custContact").value.trim() || "N/A";
+      const pax = parseInt(document.getElementById("custPax").value, 10) || 1;
+      const notes = document.getElementById("extraBalls").value.trim() || "None";
+      const ref = document.getElementById("payRef").value.trim() || "Pending Reference";
+      const dateStr = document.getElementById("bookingDate").value || getTodayISO();
+      const slotsStr = selectedSlots.length
+        ? selectedSlots.map((s) => "Court " + s.court + " @ " + s.slot + " (₱" + s.rate + ")").join("; ")
+        : "No slots selected";
 
       return [
-        "Hi Pickleholic Taguig! Booking inquiry:",
-        "- Name / Group: " + name,
-        "- Type: " + type,
-        "- Date: " + date,
-        "- Time / Hours: " + time + peakNote,
-        "- Courts: " + courtVal,
-        "- Players: " + paxDisplay,
-        "- Notes / Gear / Payment: " + notes + estimateLine
-      ].join("\n");
+        "Pickleholic Taguig Booking Request",
+        "Date: " + dateStr,
+        "Name: " + name + " | Contact: " + contact,
+        "Slots: " + slotsStr,
+        "Pax: " + pax + " | Notes: " + notes,
+        "Payment Mode: " + selectedPaymentMode + " | Ref: " + ref,
+        "Note: Subject to live court availability & staff/admin confirmation."
+      ].join("
+");
     }
 
-    const startTimeInput = document.getElementById("playStartTime");
-    const durationSelectInput = document.getElementById("playDuration");
-    let manualPeakOverride = false;
-    let explicitRateChoice = null;
-    const bookingTypeSelect = document.getElementById("bookingType");
-    if (bookingTypeSelect) {
-      bookingTypeSelect.addEventListener("change", () => {
-        if (bookingTypeSelect.value === "Court Rental - Peak 6PM-11PM (P900/hr)") {
-          explicitRateChoice = "peak";
-          manualPeakOverride = true;
-        } else if (bookingTypeSelect.value === "Court Rental - Non-Peak (P700/hr)") {
-          explicitRateChoice = "nonpeak";
-          manualPeakOverride = false;
-        } else {
-          explicitRateChoice = null;
-          manualPeakOverride = false;
-        }
-        refreshLivePreview();
-      });
-    }
-
-    function syncPeakDropdownOnTimeChange() {
-      const typeSelect = document.getElementById("bookingType");
-      if (!typeSelect || !startTimeInput || !durationSelectInput) return;
-      const val = typeSelect.value;
-      if (val.indexOf("Court Rental") !== 0) return;
-      if (overlapsPeakHours(startTimeInput.value, durationSelectInput.value)) {
-        if (explicitRateChoice !== "nonpeak") {
-          typeSelect.value = "Court Rental - Peak 6PM-11PM (P900/hr)";
-        }
-      } else if (explicitRateChoice !== "peak") {
-        typeSelect.value = "Court Rental - Non-Peak (P700/hr)";
-      }
-    }
-    if (startTimeInput) {
-      startTimeInput.addEventListener("change", () => {
-        syncPeakDropdownOnTimeChange();
-        refreshLivePreview();
-      });
-    }
-    if (durationSelectInput) {
-      durationSelectInput.addEventListener("change", () => {
-        syncPeakDropdownOnTimeChange();
-        refreshLivePreview();
-      });
-    }
-
-    document.querySelectorAll(".preset-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const hrs = chip.getAttribute("data-preset-hrs");
-        const startVal = chip.getAttribute("data-preset-start");
-        const durEl = document.getElementById("playDuration");
-        const startEl = document.getElementById("playStartTime");
-        if (hrs && durEl) durEl.value = hrs;
-        if (startVal && startEl) startEl.value = startVal;
-        if (startVal) {
-          explicitRateChoice = "peak";
-          manualPeakOverride = true;
-        } else if (hrs) {
-          manualPeakOverride = false;
-          explicitRateChoice = null;
-        }
-        syncPeakDropdownOnTimeChange();
-        refreshLivePreview();
+    // Navigation Tabs
+    document.querySelectorAll(".app-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-view");
+        document.querySelectorAll(".app-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        document.querySelectorAll(".tab-view").forEach((v) => v.classList.toggle("active", v.id === "view-" + target));
+        if (target === "admin") renderAdminBookings();
       });
     });
 
-    async function copyInquiryToClipboard() {
-      const msg = buildInquiryMessage();
-      try {
-        await navigator.clipboard.writeText(msg);
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = msg;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      if (copyFeedback) {
-        copyFeedback.classList.add("show");
-      }
-    }
-
-    const liveMsgPreview = document.getElementById("liveMsgPreview");
-    const resetBuilderBtn = document.getElementById("resetBuilderBtn");
-
-    function refreshLivePreview() {
-      if (liveMsgPreview) {
-        liveMsgPreview.textContent = buildInquiryMessage();
-      }
-    }
-
-    if (inquiryForm) {
-      inquiryForm.addEventListener("input", refreshLivePreview);
-      inquiryForm.addEventListener("change", refreshLivePreview);
-    }
-
-    document.querySelectorAll(".preset-chip").forEach((chip) => {
-      chip.addEventListener("click", refreshLivePreview);
+    // Booking Events
+    document.getElementById("bookingDate").addEventListener("change", () => {
+      selectedSlots = [];
+      invalidateConfirmation();
+      renderMatrix();
     });
 
-    if (resetBuilderBtn && inquiryForm) {
-      resetBuilderBtn.addEventListener("click", () => {
-        inquiryForm.reset();
-        manualPeakOverride = false;
-        explicitRateChoice = null;
-        if (copyFeedback) copyFeedback.classList.remove("show");
-        refreshLivePreview();
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      selectedSlots = [];
+      invalidateConfirmation();
+      renderMatrix();
+    });
+
+    ["custName", "custContact", "custPax", "extraBalls"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        invalidateConfirmation();
+        updateSummary();
       });
-    }
+    });
 
-    refreshLivePreview();
+    document.getElementById("confirmDetailsBtn").addEventListener("click", () => {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
 
-    if (copyOnlyBtn) {
-      copyOnlyBtn.addEventListener("click", () => {
-        refreshLivePreview();
-        copyInquiryToClipboard();
-      });
-    }
-
-    if (inquiryForm) {
-      inquiryForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        await copyInquiryToClipboard();
-        window.open("https://m.me/PickleholicTaguig", "_blank", "noopener,noreferrer");
-      });
-    }
-
-    const mainPhotoBox = document.getElementById("mainPhotoBox");
-    const mainCourtImg = document.getElementById("mainCourtImg");
-    const expandMainBtn = document.getElementById("expandMainBtn");
-    const thumbButtons = document.querySelectorAll(".thumb-btn");
-    const photoLightbox = document.getElementById("photoLightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
-    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
-    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
-
-    const thumbArray = Array.from(thumbButtons);
-    let activePhotoIdx = 0;
-    let currentCaption = "Main Indoor Court (court.jpg)";
-
-    function selectPhotoByIndex(idx) {
-      if (!thumbArray.length) return;
-      activePhotoIdx = (idx + thumbArray.length) % thumbArray.length;
-      const btn = thumbArray[activePhotoIdx];
-      const nextSrc = btn.getAttribute("data-src");
-      currentCaption = btn.getAttribute("data-caption") || nextSrc;
-      if (mainCourtImg && nextSrc) {
-        mainCourtImg.src = nextSrc;
-        mainCourtImg.alt = currentCaption;
+      if (!selectedSlots.length) {
+        showToast("Pumili muna ng kahit isang Available slot sa matrix.");
+        return;
       }
-      thumbArray.forEach((b, i) => b.classList.toggle("active", i === activePhotoIdx));
-      if (photoLightbox && photoLightbox.classList.contains("open") && lightboxImg) {
-        lightboxImg.src = nextSrc;
-        lightboxImg.alt = currentCaption;
-        if (lightboxCaption) lightboxCaption.textContent = currentCaption;
+      if (!name || !contact) {
+        showToast("Ilagay muna ang Name at Mobile/Viber/Messenger bago mag-confirm.");
+        return;
       }
-    }
 
-    thumbArray.forEach((btn, idx) => {
+      detailsConfirmed = !detailsConfirmed;
+      updateConfirmationUI();
+      showToast(detailsConfirmed ? "Booking details confirmed. Payment unlocked." : "Confirmation reset for editing.");
+    });
+
+    document.querySelectorAll(".pay-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        selectPhotoByIndex(idx);
+        document.querySelectorAll(".pay-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPaymentMode = btn.getAttribute("data-pay");
       });
     });
 
-    if (prevPhotoBtn) {
-      prevPhotoBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectPhotoByIndex(activePhotoIdx - 1);
-      });
-    }
-
-    if (nextPhotoBtn) {
-      nextPhotoBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        selectPhotoByIndex(activePhotoIdx + 1);
-      });
-    }
-
-    function openLightbox() {
-      if (!photoLightbox || !lightboxImg || !mainCourtImg) return;
-      lightboxImg.src = mainCourtImg.currentSrc || mainCourtImg.src;
-      lightboxImg.alt = currentCaption;
-      if (lightboxCaption) lightboxCaption.textContent = currentCaption;
-      photoLightbox.classList.add("open");
-    }
-
-    function closeLightbox() {
-      if (photoLightbox) photoLightbox.classList.remove("open");
-    }
-
-    if (mainPhotoBox) mainPhotoBox.addEventListener("click", openLightbox);
-    if (expandMainBtn) {
-      expandMainBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openLightbox();
-      });
-    }
-    if (closeLightboxBtn) closeLightboxBtn.addEventListener("click", closeLightbox);
-    if (photoLightbox) {
-      photoLightbox.addEventListener("click", (e) => {
-        if (e.target === photoLightbox) closeLightbox();
-      });
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    ["playDate", "playStartTime"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && typeof el.showPicker === "function") {
-        el.addEventListener("click", () => {
-          try {
-            el.showPicker();
-          } catch (_) {}
-        });
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const text = buildBookingText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Booking summary copied to clipboard.");
+      } catch (_) {
+        showToast("Hindi na-copy nang awtomatiko; kopyahin mula sa preview.");
       }
     });
 
-    const emailUsPill = document.getElementById("emailUsPill");
-    if (emailUsPill) {
-      emailUsPill.addEventListener("click", () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("pickleholic.taguig@gmail.com").catch(() => {});
-        }
-        if (copyFeedback) {
-          copyFeedback.textContent = "Opening Gmail compose for pickleholic.taguig@gmail.com (email address also copied).";
-          copyFeedback.classList.add("show");
-        }
+    document.getElementById("submitHoldBtn").addEventListener("click", () => {
+      if (!detailsConfirmed) {
+        showToast("I-confirm muna ang Booking Details sa Step 1.");
+        return;
+      }
+      if (!selectedSlots.length) {
+        showToast("Walang napiling slot.");
+        return;
+      }
+      const now = Date.now();
+      if (now - lastSubmitTs < 1500) {
+        showToast("Sandali lang—pinoproseso ang slot hold.");
+        return;
+      }
+      lastSubmitTs = now;
+
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const pax = parseInt(document.getElementById("custPax").value, 10) || 1;
+      const ref = document.getElementById("payRef").value.trim() || "For Admin Confirm";
+      const dateStr = document.getElementById("bookingDate").value;
+
+      selectedSlots.forEach((s) => {
+        appState.bookings.push({
+          id: "HOLD-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+          date: dateStr,
+          slot: s.slot,
+          court: s.court,
+          status: "held",
+          customer: name,
+          contact: contact,
+          pax: pax,
+          paymentMode: selectedPaymentMode,
+          ref: ref
+        });
       });
+
+      saveState();
+      selectedSlots = [];
+      invalidateConfirmation();
+      renderMatrix();
+      renderRecentHolds();
+      showToast("Slot hold recorded! Final court assignment is confirmed by staff/admin.");
+    });
+
+    function renderRecentHolds() {
+      const box = document.getElementById("recentHoldsBox");
+      const holds = appState.bookings.filter((b) => b.status === "held").slice(-4).reverse();
+      if (!holds.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = '<div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:6px;">Recent Holds (Subject to Admin Confirmation)</div>' +
+        holds.map((h) => (
+          '<div class="queue-item"><div><strong>' + escapeHTML(h.customer) + '</strong> &bull; Court ' + escapeHTML(h.court) + ' (' + escapeHTML(h.slot) + ')<br><span style="color:var(--dim); font-size:0.74rem;">' + escapeHTML(h.paymentMode || "") + ' &bull; Ref: ' + escapeHTML(h.ref || "") + '</span></div><span class="pill amber">Held</span></div>'
+        )).join("");
     }
+
+    // Queue Logic
+    function renderQueue() {
+      const qList = document.getElementById("queueList");
+      if (!appState.queue.length) {
+        qList.innerHTML = '<p style="font-size:0.82rem; color:var(--dim);">No players waiting in queue.</p>';
+      } else {
+        qList.innerHTML = appState.queue.map((p, idx) => (
+          '<div class="queue-item"><div><strong>#' + (idx + 1) + ' ' + escapeHTML(p.name) + '</strong> <span class="pill">' + escapeHTML(p.level) + '</span> <span style="color:var(--dim); font-size:0.74rem;">Games: ' + escapeHTML(p.games) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="removeQueuePlayer('' + escapeHTML(p.id) + '')">Remove</button></div>'
+        )).join("");
+      }
+
+      const board = document.getElementById("courtMatchesBoard");
+      board.innerHTML = [1, 2, 3].map((cNum) => {
+        const players = appState.courtsMatch[cNum] || [];
+        return (
+          '<div class="court-match-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong>Court ' + cNum + '</strong><button type="button" class="btn btn-secondary btn-sm" onclick="clearMatchCourt(' + cNum + ')">Finish Match</button></div><div style="font-size:0.82rem; color:' + (players.length ? "var(--text)" : "var(--dim)") + ';">' + (players.length ? players.map((pl) => escapeHTML(pl.name)).join(" • ") : "Vacant — ready for next 4 players") + '</div></div>'
+        );
+      }).join("");
+    }
+
+    window.removeQueuePlayer = function (id) {
+      appState.queue = appState.queue.filter((p) => p.id !== id);
+      saveState();
+      renderQueue();
+    };
+
+    window.clearMatchCourt = function (cNum) {
+      const current = appState.courtsMatch[cNum] || [];
+      current.forEach((pl) => {
+        appState.queue.push({ id: pl.id, name: pl.name, level: pl.level, games: (pl.games || 0) + 1 });
+      });
+      appState.courtsMatch[cNum] = [];
+      saveState();
+      renderQueue();
+      showToast("Court " + cNum + " match finished; players rotated back to queue.");
+    };
+
+    document.getElementById("addQueueBtn").addEventListener("click", () => {
+      const nameInput = document.getElementById("qName");
+      const levelInput = document.getElementById("qLevel");
+      const name = nameInput.value.trim();
+      if (!name) {
+        showToast("Ilagay ang pangalan ng player.");
+        return;
+      }
+      appState.queue.push({
+        id: "Q-" + Date.now().toString(36),
+        name,
+        level: levelInput.value,
+        games: 0
+      });
+      nameInput.value = "";
+      saveState();
+      renderQueue();
+    });
+
+    document.getElementById("autoAssignBtn").addEventListener("click", () => {
+      const targetCourt = [1, 2, 3].find((c) => !(appState.courtsMatch[c] && appState.courtsMatch[c].length));
+      if (!targetCourt) {
+        showToast("Lahat ng 3 courts ay may active match na.");
+        return;
+      }
+      if (appState.queue.length < 4) {
+        showToast("Kailangan ng at least 4 players sa waiting stack.");
+        return;
+      }
+      appState.courtsMatch[targetCourt] = appState.queue.splice(0, 4);
+      saveState();
+      renderQueue();
+      showToast("Assigned 4 players to Court " + targetCourt + ".");
+    });
+
+    // Waiver Logic
+    function renderWaivers() {
+      const wrap = document.getElementById("signedWaiversList");
+      if (!appState.waivers.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = '<div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:6px;">Signed Waivers</div>' +
+        appState.waivers.slice(-5).reverse().map((w) => (
+          '<div class="queue-item"><div><strong>' + escapeHTML(w.name) + '</strong> <span style="color:var(--dim); font-size:0.76rem;">(' + escapeHTML(w.emergency) + ')</span></div><span class="pill green">Signed</span></div>'
+        )).join("");
+    }
+
+    document.getElementById("signWaiverBtn").addEventListener("click", () => {
+      const name = document.getElementById("waiverName").value.trim();
+      const emergency = document.getElementById("waiverEmergency").value.trim();
+      const agreed = document.getElementById("waiverAgree").checked;
+      if (!name || !emergency || !agreed) {
+        showToast("Kumpletuhin ang pangalan, emergency contact, at i-check ang agreement.");
+        return;
+      }
+      appState.waivers.push({ name, emergency, signedAt: new Date().toLocaleString() });
+      document.getElementById("waiverName").value = "";
+      document.getElementById("waiverEmergency").value = "";
+      document.getElementById("waiverAgree").checked = false;
+      saveState();
+      renderWaivers();
+      showToast("Waiver signed for " + name + ".");
+    });
+
+    // Admin Logic
+    function renderAdminBookings() {
+      const box = document.getElementById("adminBookingsList");
+      if (!appState.bookings.length) {
+        box.innerHTML = '<p style="color:var(--dim);">No bookings or blocks recorded.</p>';
+        return;
+      }
+      box.innerHTML = appState.bookings.map((b) => (
+        '<div class="queue-item"><div><strong>' + escapeHTML(b.customer) + '</strong> &bull; ' + escapeHTML(b.date) + ' &bull; C' + escapeHTML(b.court) + ' (' + escapeHTML(b.slot) + ') <span class="pill">' + escapeHTML(b.status) + '</span></div><button type="button" class="btn btn-secondary btn-sm" onclick="deleteBookingEntry('' + escapeHTML(b.id) + '')">Delete</button></div>'
+      )).join("");
+    }
+
+    window.deleteBookingEntry = function (id) {
+      appState.bookings = appState.bookings.filter((b) => b.id !== id);
+      saveState();
+      renderMatrix();
+      renderRecentHolds();
+      renderAdminBookings();
+    };
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showToast("Maling Admin PIN.");
+        return;
+      }
+      adminUnlocked = true;
+      document.getElementById("adminLockedBox").style.display = "none";
+      document.getElementById("adminUnlockedBox").style.display = "grid";
+      renderAdminBookings();
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      adminUnlocked = false;
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminUnlockedBox").style.display = "none";
+      document.getElementById("adminLockedBox").style.display = "block";
+    });
+
+    document.getElementById("toggleSampleOpenPlayBtn").addEventListener("click", () => {
+      appState.includeSampleOpenPlay = !appState.includeSampleOpenPlay;
+      saveState();
+      renderMatrix();
+      showToast(appState.includeSampleOpenPlay ? "Sample Open Play slots shown." : "Sample Open Play slots hidden.");
+    });
+
+    document.getElementById("resetDemoStateBtn").addEventListener("click", () => {
+      appState = buildDefaultState();
+      selectedSlots = [];
+      invalidateConfirmation();
+      saveState();
+      renderMatrix();
+      renderQueue();
+      renderWaivers();
+      renderRecentHolds();
+      renderAdminBookings();
+      showToast("Demo data reset to default state.");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        const adminTab = document.querySelector('.app-tab[data-view="admin"]');
+        if (adminTab) adminTab.click();
+      }
+    });
+
+    // Initial render
+    renderMatrix();
+    renderQueue();
+    renderWaivers();
+    renderRecentHolds();
+    updateConfirmationUI();
   </script>
 </body>
 </html>
